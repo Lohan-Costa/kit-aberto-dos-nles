@@ -338,6 +338,13 @@ autor: o Nest do Premiere vira **um Collapse por ocorrência** (o Collapse vive 
   preto cobre a trilha de baixo): mosaico no Avid é o **PIP** (escala de fábrica 50 % — escrever 100). O PIP tem DUAS
   trilhas internas (a 1ª = fundo que olha embaixo, a 2ª = o clipe); o Resize, uma. Cópia de efeito do MC: zerar o
   `left_bob` (com `= None`, apagar a propriedade quebra o write) e o `bob_data` das trilhas internas.
+- ✅ **Resize/Position são do QUADRO ENCAIXADO, não dos pixels do arquivo** (2026-11-27, MC 25.12 Mac, LAB COR MC): o
+  proxy 960×540 da B30 com Resize 150 % + Position X 100, relinkado pelo conform pelo MAPA da Carta ao original
+  1920×1080 (`MAPA PROXY 1` → `MAPA RELINK 2`), dá o MESMO quadro na Source (proxy) e na Record (original): diferença
+  média 2,4/255 alinhado (a maciez do proxy). O MC encaixa o arquivo no quadro pelo Reformat do segmento e o efeito age
+  depois ⇒ trocar o proxy pelo original de MESMA proporção NÃO pede compensar escala (ao contrário do Scale do Premiere,
+  em % dos pixels da mídia). Exceção não medida: Reformat "Keep Size" (o proxy apareceria em ¼). Fotos:
+  `MIDIAS DE TESTES/9 SAIDAS DOS APPS/_CICLO ASSIST/2026-11-27 ESCALA PELO MAPA/`.
 - ✅ **Collapse DENTRO de Collapse existe** (2026-10-12, v8): colapsar V1 + V2 quando cada uma já tinha um Collapse dá
   um Submaster cujas trilhas internas contêm os Submasters de antes (três níveis: fundo / Collapse do FUNDO / Collapse
   do mosaico com os dois PIPs). Mesmo render, fora as 2 colunas da borda suavizada do PIP: o Collapse de dentro é

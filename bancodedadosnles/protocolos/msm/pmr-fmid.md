@@ -380,3 +380,18 @@ tags do **stream de áudio** (`11:42:00:00`), não no formato nem num stream de 
 Resultado contra o DRT que o Resolve 19 montou do AAF da mesma timeline: vídeo 108/108 e o
 som no MESMO take e TC em todos os 628 clipes que o nativo tinha online; os 140 que o nativo
 deixou offline (música e efeitos fora da `Avid MediaFiles` daqui), o export também deixa.
+
+### 11. ⭐⭐ De QUAL disco o MC toca um master que está em dois: a coluna oculta `Drive` pela API (2026-11-29, MC 25.12 Mac) — `confirmado` (1 master, 2 volumes)
+
+O `a001_03170214_C001` (PRODUCAO-A) tem a OP-Atom em `SSD/Avid MediaFiles/MXF/0200230405` e em
+`V-001/Avid MediaFiles/MXF/0200230405` (o mesmo UMID). `GetMobInfo(mob_id, only_visible_columns=False,
+includes_empty_columns=True)` devolve ~200 colunas, entre elas **`Drive` = `SSD`** — o rótulo do volume de onde
+o MC toca. `Media File Path` vem VAZIA para mídia gerenciada; há também `Disk Label`, `Media Status`, `Offline`.
+- ⚠️ **Só com a BIN ABERTA**: fechada, a resposta é uma coluna vazia, sem erro. Abrir e fechar a bin pela API para
+  perguntar mexe na tela do editor (e carregar → consultar → fechar colados já derrubou o MC — Ciclo Assist CLAUDE.md).
+- ⚠️ O `mob_id` na forma da API (`26-6-16-12-4`, `mcapi.mob_id_da_api`); os 64 hex corridos voltam vazios, calados.
+- ⚠️ O `GetListOfBinItems` com o padrão `masterClips` devolve 0 numa bin só de subclipes/sequência (não é "bin fechada").
+- Custo: ~0,7 s por pergunta. Uso: Ciclo Assist, Carta — a cópia de ORIGEM do master arrastado
+  (`rotas_carta._drives_do_mc`/`_origens`); os masters que a timeline puxa (bin fechada) vão pela vizinhança.
+- ⬜ Windows; ⬜ dois discos com o MESMO rótulo; ⬜ o que o MC escolhe quando as duas cópias estão na `MXF` (a regra
+  dele não foi medida — só a resposta).

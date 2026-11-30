@@ -160,5 +160,18 @@
   ],
   "acao_em_palavras": "Mount All Volumes",
   "regra": "autor, 2026-11-19 (MC 2024.6, Windows): clicar em \"Mount All Volumes\" — o MC só lê os discos e o projeto abre. Nunca \"Load Another Project\"."
+ },
+ {
+  "nome": "sair do MC (Mac)",
+  "foto": "sair_do_mc_macos.png",
+  "texto": "Leave the application? [Leave] [Cancel]",
+  "quando": "SEMPRE depois do Quit (menu Avid Media Composer › Quit) — autor; Mac MC 25.12, 2026-11-27",
+  "clique": [
+   105,
+   136
+  ],
+  "acao_em_palavras": "Leave",
+  "so_quando": "fechar",
+  "regra": "Não é diálogo desconhecido: use apps.fechar_mc() (gesto só). A foto tem 50 pt de margem em volta do diálogo."
  }
 ]

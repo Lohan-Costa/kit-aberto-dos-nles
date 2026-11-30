@@ -95,6 +95,60 @@ def abrir(chave: str, ambiente_extra: dict | None = None) -> None:
     subprocess.run(cmd + ["-a", APLICATIVOS_MACOS[chave]], env=env, check=True)
 
 
+LEAVE_NO_DIALOGO = (55, 86)      # o "Leave" DENTRO do "Leave the application?" (198×115 pt), Mac MC 25.12, 2026-11-27
+
+
+def fechar_mc(prazo_s: float = 300) -> dict:
+    """⛔⛔ Fecha o MC no Mac num GESTO SÓ (autor, várias vezes: "ele SEMPRE aparece no quit"): Quit pelo menu → o
+    "Leave the application?" (SEMPRE vem, não é diálogo desconhecido) → Leave → espera o PROCESSO sair → falhas do
+    sistema. Devolve {segundos, falhas}. Fechar só com o MC OCIOSO. Medido 2026-11-27 (MC 25.12): 6,1 s, sem falhas.
+    O ponto do Leave sai do retângulo do diálogo (pequeno, com dono, título "Avid Media Composer"), não de coordenada fixa;
+    o app da frente é conferido por `lsappinfo` antes do clique (nunca teclar/clicar com o Terminal na frente)."""
+    import subprocess
+    import time
+    from . import falhas, maos, olhos
+    if SISTEMA != "macos":
+        raise NotImplementedError("fechar_mc: no Windows é File → Exit → Leave (Ciclo Assist avid/abrir.py)")
+    exe = processo("avid")
+    vivo = lambda: subprocess.run(["pgrep", "-x", exe], capture_output=True).returncode == 0  # noqa: E731
+    if not vivo():
+        return {"segundos": 0.0, "falhas": [], "ja_fechado": True}
+    pid = int(subprocess.run(["pgrep", "-x", exe], capture_output=True, text=True).stdout.split()[0])
+    marca = falhas.agora()
+    sev = 'tell application "System Events" to '
+    frente = f'{sev}set frontmost of (first process whose unix id is {pid}) to true'
+    subprocess.run(["osascript", "-e", frente], check=True)
+    time.sleep(1.5)
+    subprocess.run(["osascript", "-e", f'{sev}tell (first process whose unix id is {pid}) to click menu item '
+                    '"Quit Avid Media Composer" of menu 1 of menu bar item 2 of menu bar 1'], check=True, capture_output=True)
+    t0 = time.time()
+    dialogo = None
+    while time.time() - t0 < 15 and not dialogo:
+        time.sleep(0.5)
+        for j in olhos.janelas(exe):
+            x0, y0, x1, y1 = j["ret"]
+            if j.get("tem_dono") and j["titulo"].strip() == "Avid Media Composer" and (x1 - x0) < 400 and (y1 - y0) < 200:
+                dialogo = j
+                break
+    if not dialogo:
+        raise RuntimeError("o 'Leave the application?' não apareceu em 15 s — foto e parar")
+    time.sleep(1.0)
+    subprocess.run(["osascript", "-e", frente], check=True)
+    time.sleep(1.0)
+    nome = subprocess.run('lsappinfo info -only name "$(lsappinfo front)"', shell=True, capture_output=True, text=True).stdout
+    if "Avid" not in nome:
+        raise RuntimeError(f"o app da frente é {nome.strip()!r}, não o MC — não clico")
+    x0, y0, *_ = dialogo["ret"]
+    maos.clicar(x0 + LEAVE_NO_DIALOGO[0], y0 + LEAVE_NO_DIALOGO[1])
+    while vivo() and time.time() - t0 < prazo_s:
+        time.sleep(2)
+    if vivo():
+        raise RuntimeError(f"o MC não saiu em {prazo_s:.0f} s depois do Leave — foto e conferir")
+    segundos = round(time.time() - t0, 1)
+    time.sleep(3)
+    return {"segundos": segundos, "falhas": [falhas.frase(f) for f in falhas.desde(marca, ["Avid"])]}
+
+
 def app(chave: str) -> dict:
     return APPS[chave]
 

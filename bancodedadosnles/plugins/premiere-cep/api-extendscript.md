@@ -897,3 +897,32 @@ ficavam de fora "sem molde". Conserto (Ciclo Assist `nle/premiere/host.jsx::cicl
 e, como reserva, o nome da `getVideoEffectList()` que CONTÉM a marca ("lumetri", "procamp") — vale em qualquer idioma.
 Depois: 7/7 clipes com a cor (3 ProcAmp + Lumetri, 4 só Lumetri — o ProcAmp entra só com a saturação mexida).
 ⚠️ O diálogo "Resolver fontes" (fonte do molde de título faltando, só OK) trava a ponte até alguém clicar OK.
+
+## ⭐⭐ O `importSequences` abre um PREMIERE INVISÍVEL (`PProHeadless`) e o progresso se mede de FORA (2026-11-29, 23.6.0 Mac arm64) — `confirmado`
+
+Investigado com o REA (Frida anexado ao 23.6 vivo + `sample` do macOS + `lsof`), 6 importações da C07 (60 clipes,
+56 mídias OP-Atom) pela ponte CEP, 26–45 s cada.
+- **O Premiere não mede progresso nenhum nessa etapa.** Ganchos em 17 funções de progresso exportadas
+  (`dvaappsupport::ProgressItem::SetProgress`, `dvaui::UI_ProgressBar::SetProgress` — valor em `s0`, máximo `s1`=10000 —,
+  `UI_ProgressDialog::SetProgress`, `BE::ProgressImpl::UpdateProgress`, `CProgressDlg::ProgressStep`…): todas andam no
+  `saveProject` de antes e NENHUMA nos 25,7 s do `importSequences`. Por isso ele "parece travado".
+- **A pilha (thread principal, 100 % das amostras):** `SL::ProjectLiveObject::ImportSequences` → `FE::Document::ImportSequences`
+  → `MZ::ProjectActions::ImportDynamicLinkSequencesIntoProject` → `DynamicLinkMedia::GetProjectItemsFromProject` →
+  `dvacore::async::WaitForUntypedUntil` (esperando). Quem trabalha é OUTRO PROCESSO: o servidor de Dynamic Link
+  `Contents/PProHeadless.app` (pai = launchd), aberto NA HORA por cada chamada.
+- **O que o `PProHeadless` faz:** (1) ~5,6 s carregando os plugins (`ML::PluginSupport::LoadAllPlugins`, de 154 para
+  484 módulos abertos); (2) `PProDynamicLinkServer::LoadProjectAsync` → `BE::Project::PostProcessLoad` → master a master
+  `BE::Media::CheckMediaInfo` — ABRE cada arquivo de mídia do `.prproj` (e os irmãos OP-Atom `_A01/_A02` do vídeo), um a
+  cada ~0,25 s, em ritmo constante; (3) termina junto com o retorno do `importSequences`.
+- ⭐ **Porcentagem real, sem injetar nada:** `lsof -Fn -p <pid do PProHeadless novo>` a cada 0,25–0,5 s (≈ 50 ms cada);
+  feito = caminhos do `ActualMediaFilePath` do `.prproj` importado que já apareceram abertos ÷ total deles (medido:
+  56 de 56 no fim; os 20 a mais eram os `_A01/_A02`). Antes da 1ª mídia: a fase "abrindo" (sem fração). O pid novo =
+  o `PProHeadless` que não existia antes da chamada.
+- ⚠️ **Ele NÃO fecha depois** — fica vivo, ocioso (às vezes ~4 % de CPU), 16–550 MB. Um por `importSequences`: 14
+  vivos numa sessão do Premiere (todos nascidos depois da abertura dela, 14:02). Se saem com o Premiere: `pendente`.
+- ⛔ **NÃO matar o do nosso chamado** (medido, 1 vez): SIGTERM no headless depois do retorno ok → o Dynamic Link abriu
+  OUTRO na hora (98 % de CPU por ~12 s, 540 MB), e ele RELEU o projeto importado (as mídias da C07 abertas de novo).
+  Fechar custa mais que deixar. Jeito educado (fechar a sessão do Dynamic Link): `pendente`.
+- ✅ Em produção (Ciclo Assist `nle/premiere/headless.py`, `Vigia`): a barra do "Importar para o Premiere" anda de
+  "1 de 56" a "55 de 56" (0,5 s por leitura) e o relato guarda `pid`, `primeira_midia_s` (~6 s), `conferidas`.
+- ⬜ `pendente`: Windows (sem `lsof` — os handles do processo); 25.x/26.x/27.x (usam o mesmo headless?).

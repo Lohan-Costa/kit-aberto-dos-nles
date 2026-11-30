@@ -414,6 +414,10 @@
     ],
     [
      "fica",
+     "docs/plano/*/dados.json"
+    ],
+    [
+     "fica",
      "*.jpg"
     ],
     [

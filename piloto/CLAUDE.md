@@ -40,5 +40,8 @@ Regras desta pasta:
   `.venv/` daqui (Pillow + pytest; não vai para o Git). MC 25.12 e Premiere 2026 medidos em 2026-10-24 (os três NLEs abertos juntos; abrir sempre por `apps.abrir`, sem
   o `LANG` da sessão; arrasto entre apps funciona; sonda `sondas/arrasto_nativo_mac.swift`). Falta: tela Retina e as
   fotos dos diálogos do MC do Mac no catálogo.
+- ⚠️ **Mac, janela WebKit (a do Ciclo Assist; 2026-11-28):** depois de `frente()`, o 1º clique só ATIVA a janela — a página
+  não o recebe (o botão "não fez nada"). Clicar antes na barra de título. Duplo clique: `clicar(x, y, duplo=True)` (dois
+  `clicar` seguidos NÃO viram duplo: falta o `clickState` 2).
 - Testes: `py -m pytest tests` (Windows) · `.venv/bin/python -m pytest tests` (Mac) — não clicam em nada. O teste ao
   vivo é o exemplo do MC.

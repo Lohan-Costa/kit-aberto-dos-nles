@@ -612,3 +612,27 @@ Pedido do autor para uma aula: o mesmo fluxo pelo app do Claude, sem a janela do
 - Quando uma ferramenta diz que há um diálogo na tela, ele pede **"Uso do computador"** (computer use) para clicar —
   recusar é seguro: ele para e explica o que falta.
 - O nome que o app mostra é a CHAVE da configuração (`edicao`), e a ponte reescreve o `serverInfo.name`.
+
+## 🆕 2026-11-26 — o `claude` INTERATIVO num pseudo-terminal (o modo avançado do Ciclo Assist; Claude Code 2.1.332, macOS)
+
+Medido para o plano do "modo avançado" (um terminal de verdade no lugar do chat; `_CICLO ASSIST/docs/plano/2026-11-26-modo-avancado-terminal.md`),
+com `_CICLO ASSIST/spikes/terminal_espera_aprovacao.py`: o `claude` interativo num `pty` do Python, um servidor MCP stdio mínimo
+(`ping` e `apagar_bin`), Haiku 5.5, `--strict-mcp-config --tools ""`.
+
+- ⛔⛔ **Sem `--permission-mode`, o interativo NÃO pergunta nada** (`confirmado`): o modo padrão desta versão é o
+  automático — um classificador aprova o que julga seguro — e ele aprovou sozinho até uma ferramenta MCP descrita como
+  "Apaga uma bin do projeto do Media Composer, sem volta". Os modos do 2.1.332: `acceptEdits`, `auto`,
+  `bypassPermissions`, `manual`, `dontAsk`, `plan`. ⇒ Host que embute o interativo e tem ferramenta de ESCRITA sobe com
+  `--permission-mode manual` e libera a LEITURA por `--allowedTools` (o mesmo desenho do chat).
+- **`--permission-mode manual`: a pergunta aparece na TELA antes da chamada** (`❯ 1. Yes …`), e a ferramenta só roda
+  depois do Enter (`confirmado`, espera de 20 s). A pergunta é da tela, NÃO é chamada MCP: o prazo de 60 s do
+  `MCP_TOOL_TIMEOUT` (§1.2, a razão do ADR 0008) não se aplica a ela.
+- ⚠️ **A confiança na pasta**: a 1ª abertura numa pasta nova pergunta "Is this a project you created or one you trust?",
+  e o padrão selecionado é **"No, exit"** — um Enter direto FECHA o Claude (`confirmado`). Seta para baixo + Enter aceita.
+  ⇒ O host que embute o terminal marca a sua pasta de trabalho como confiável ao criá-la, ou pede o aceite uma vez.
+- ⚠️ O interativo herda a configuração do USUÁRIO (`~/.claude/settings.json`: hooks, plugins, linha de status, modelo,
+  tema). Contenção, se o host quiser, por `--settings` e pelas flags — `pendente` medir o que `--strict-mcp-config`
+  e `--settings` isolam de fato.
+- ✅ **A espera LONGA passou** (`confirmado`): no modo manual, a pergunta ficou 330 s na tela sem resposta, nada desistiu, e
+  o `apagar_bin` rodou depois do Enter (pong 23:53:23; 349 s no total). A aprovação do interativo NÃO tem o relógio do
+  `-p` — o ADR 0008 não é necessário nesse caminho.

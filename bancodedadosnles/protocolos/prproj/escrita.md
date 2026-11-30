@@ -1066,6 +1066,13 @@ dados que temos. Medido (projetos em `MIDIAS DE TESTES/1 PRODUCOES/PRODUCAO-A/SA
     depois de religar. Conserto: a entrada no 1º ponto da grade >= o quadro (lendo de volta) → 500, 777, 1234 exatos,
     antes e depois de religar. O vídeo offline não tem isso (2000 exato).
   - ⬜ Pendentes: Premiere mais antigo que o molde vazio (26.0.2) importando o auxiliar.
+  - ⛔⛔ **O item offline do 26 DERRUBA o `importSequences` do 23.6, CALADO** (`confirmado`, 23.6.0 Mac, 2026-11-29,
+    Ciclo Assist): a cópia de um projeto do 23.6 com UM item offline enxertado (o `<Media>` Version 30, `OfflineReason 5`)
+    → `importSequences(cópia, [uid])` devolveu `true` e o projeto ficou IGUAL (91 → 91 clipes: nem a timeline, nem os
+    merged, nem os subclipes — o "true calado" do §11). A mesma timeline sem o offline entrou inteira (a sequência, 15
+    merged, o subclipe, o marker, 54 s). ⇒ offline no lugar só onde foi MEDIDO (26+); abaixo, o plano sem mídia fica
+    de fora, contado e dito; e todo `importSequences` confere a sequência NOVA pela diferença antes/depois — `true` não
+    prova nada. ⬜ 25.x não medido; ⬜ o offline no formato que o próprio 23.6 grava (o diálogo dele) não medido.
 - ⭐⭐ **Som de MAIS DE 2 CANAIS (o som direto polifônico) — `confirmado` (26.0.2 Mac, 2026-11-25):** o Premiere guarda
   o WAV de 5 canais importado (`PRODUCAO-A - 05-04 C4 P1-T001.WAV`, `LAB OFFLINE MULTICANAL v01`) como **N canais
   MONO**: N `AudioComponentChain`, N `AudioClip` mono (um `SecondaryContent`, `ChannelIndex 0`), N `AudioMediaSource`,
@@ -1100,6 +1107,16 @@ dados que temos. Medido (projetos em `MIDIAS DE TESTES/1 PRODUCOES/PRODUCAO-A/SA
   Código que acha parâmetro pelo `Name` quebra noutro idioma — achar pela forma (o `ArbVideoComponentParam` com
   `StartKeyframeValue` é o texto; o 1º `PointComponentParam`, a posição) ou aceitar os nomes medidos. ⬜ O mesmo vale
   para o Motion ("Scale Width"…) — sem molde em português medido.
+
+- ⭐ **No 23.6.0 (2026-11-29, Mac) — `confirmado`:** o item do gerador (o do 26.0.2) num projeto do 23.6 fazia o
+  `importSequences` responder ok e NÃO trazer nada (nem a timeline). Medido o que o PRÓPRIO 23.6 grava (Arquivo ▸ Novo ▸
+  Arquivo offline… pilotado, 1920×1080 23,976 estéreo, fita/arquivo `a002_03170813_C004`, TC 08:12:41:20–08:16:16:21):
+  os mesmos 17 objetos, com as `Version` do 23 (MasterClip 11, ClipLoggingInfo 8, AudioComponentChain 3, VideoClip 11,
+  AudioClip 8, Media 27, AudioStream 7, VideoStream 19) e SÓ duas diferenças de campo: o `VideoStream` sem o
+  `OriginalColorSpace` (do sistema de cor novo) e com `InputLUTID` zerado, `InputLUTSpecified false`,
+  `OverriddenColorSpace {}` e `SelectedColorSpace {}`; a `AudioComponentChain` com `AutomationMode 1` e
+  `FrameRate 5292000`. Só a `Version` trocada NÃO basta (medido). Com os campos: a C07 com um plano forçado offline
+  entrou inteira, o plano na V1 no lugar e na duração. Ciclo Assist `entrega_prproj._campos_da_versao`. ⬜ 24 e 25.
 
 ### 11p. ⭐⭐ ARQUIVO COM MAIS DE UM FLUXO DE SOM (o MOV de pares estéreo): o canal do arquivo é a SOMA dos fluxos anteriores (2026-11-25, 26.0.2 Mac) — `confirmado`
 

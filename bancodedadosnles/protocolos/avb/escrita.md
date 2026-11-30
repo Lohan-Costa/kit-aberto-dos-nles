@@ -1403,6 +1403,12 @@ banco de mídia** (`msmMMOB.mdb`), não pela bin. Validado por um editor na GUI:
 **online e tocando**, e um `Find in Bin` a partir dela leva ao clipe **na bin original dele** — que
 é o comportamento esperado por quem trabalha no Avid.
 
+⛔⛔ **CORREÇÃO (MC 25.12 Mac, 2026-11-27, Ciclo Assist — C4):** isso funcionou porque o editor JÁ TINHA os masters numa
+bin carregada do projeto. O banco de mídia resolve os mobs de ARQUIVO; o **MasterMob precisa estar numa bin**. Medido:
+a PRODA_CORTE com 85 masters de mídia gerenciada referenciados só pelo MobID, nenhum deles em bin deste projeto →
+`LoadMobsIntoViewer` = "PlayPipe::DoComp() encountered a missing mob". O caminho que funciona sem o master à mão:
+`CreateClipsFromAvidMediaFilesFolder` (abaixo, "Trazer o master da mídia gerenciada").
+
 Tamanho, no mesmo material (13 câmeras + som): **6 KB** contra **212 KB** da bin autossuficiente.
 
 ### ⚠️⚠️ A rede anti-"leak" APAGA a timeline neste modo
@@ -1719,3 +1725,104 @@ Provas: `Ciclo Assist spikes/ida_e_volta_canais.py` (+ a bancada `tools/bancada_
   certas e a −23 dB cada. Os masters estavam certos o tempo todo (exportados sozinhos, trilha a trilha). Método de
   OUVIR no MC (o export do preset do lab sai como a MISTURA em 2 trilhas mono iguais; uma trilha por vez = cópia da bin
   com só ela em `_ENBLSTATE 1`, o preset com `iUseEnabledTracks`): Ciclo Assist `spikes/ouvido_mc/`.
+
+## "Sequence refers to non-existent track in clip" pode ser o TEMPO, não a trilha (MC 25.12 Mac, 2026-11-27)
+
+Medido na C4 do Ciclo Assist (a timeline da Carta → a montagem da rota Premiere → Avid do Conformar):
+- ✅ **confirmado** — uma sequência escrita com **1 h de `Filler` antes do 1º plano** (o escritor recebeu o tempo dos
+  segmentos em TC ABSOLUTO, `01:00:00:00`, em vez de relativo ao início) faz o `LoadMobsIntoViewer` recusar com
+  "Sequence refers to non-existent track in clip … clip: B30_SOM_WAV-BWF.wav, missingTrack: V1" — o clipe e a trilha
+  citados são ENGANOSOS (o WAV não era referenciado como imagem em lugar nenhum). Com o tempo relativo (o TC de início
+  só no `Timecode` da sequência), a mesma bin carrega no Record.
+- ✅ **confirmado** — no escritor do Conformar (`translate.tracks_from_segments`) o som é a trilha **1000 + n** (A1 =
+  1000): os segmentos são agrupados pelo NÚMERO, e som numerado 1..n cai na trilha do V1 (mesma mensagem do MC).
+- Método que achou: escrever a MESMA timeline pela rota que já funciona, no mesmo projeto, e comparar as duas bins
+  trilha a trilha (classe e `length` de cada componente).
+- ✅ **confirmado** (MC 25.12 Mac, 2026-11-27) — o **ganho do clipe por CIMA de um AudioSuite** (`PanVolumeEffect` com o
+  `AudioSuitePluginEffect` Time Shift como trilha de dentro) carrega no Record: a timeline mostra o "+6.0 dB" e o ícone
+  do AudioSuite no mesmo clipe. O escritor do Conformar fazia OU um OU outro (o ganho sumia calado: 40 de 152 na
+  PRODA_CORTE.00.2 levada pela Carta).
+- ✅ **confirmado** (idem) — o `LinkFile` da API **recusa OP-Atom de `Avid MediaFiles`** ("cannot be linked",
+  `ErrorType` 66): a mídia gerenciada não se linka, ela já é conhecida pelo MobID. Na PRODA_CORTE pela Carta, 8 mídias
+  (45 planos) que a Carta só tinha na forma OP-Atom entraram offline por isso. ✅ Resolvido pelo
+  `CreateClipsFromAvidMediaFilesFolder` (seção abaixo).
+
+
+## ⭐⭐ Trazer o master da mídia GERENCIADA sem `LinkFile`: `CreateClipsFromAvidMediaFilesFolder` (MC 25.12 Mac, 2026-11-27)
+
+Medido no Ciclo Assist (C4, a Carta → MC; `prproj_avid.gerenciados`/`trazer_gerenciados` do Conformar), projeto LAB COR MC:
+- ✅ **confirmado** — `CreateClipsFromAvidMediaFilesFolder{bin_path, media_folder_path, media_file_path[]}` cria na bin o
+  master **com o MobID da bin de origem** (o mesmo que o `msmFMID.pmr` da pasta lista): os 5 canais OP-Atom do
+  "C11 P1-T002" viraram UM master, em 1 s, ONLINE. Formas: `bin_path` RELATIVO ao projeto; `media_folder_path` ABSOLUTO
+  (o relativo ao volume, como o `GetMediaVolumeItems` fala, dá "Media file folder doesn't exist"); `media_file_path` só
+  os NOMES dos arquivos.
+- ⛔ **confirmado** — ele traz **TODO master do banco de mídia que usa os arquivos pedidos**, não só um: 1 arquivo → 2
+  masters; os 211 arquivos da PRODA_CORTE → **931 masters** (17 versões do mesmo clipe sobre os mesmos arquivos). Quem usa
+  tira da bin os que não pediu (o Conformar: `_so_os_pedidos`, pelo MobID).
+- ⛔ **confirmado** — um master cujos arquivos o MC não monta (PRAIA 03-04 001: 3 OP-Atom indexados no `.pmr` sob ele) não
+  vem nem pela pasta inteira (dos 5 masters da pasta, vieram 4) nem pelo `LinkFile`: é a mídia, não a chamada.
+- ⭐ Resultado: a PRODA_CORTE.00.2 (866 planos) na bin em **~60 s** (antes, com o `LinkFile` de cada OP-Atom, 234–568 s).
+- ⛔ **"Drive preenchido" NÃO é online** (`GetMobInfo`): o master offline que o pyavb escreve mostra Drive "AVB-MEDIA",
+  volume que não existe. Online = o Drive é um dos volumes do `GetMediaVolumeList`.
+
+
+## ⭐⭐ A CÓPIA FIEL de um efeito do Avid: o nó da bin serializado e recriado em volta de outro clipe (MC 25.12 Mac, 2026-11-28)
+
+Medido no Ciclo Assist (C4, a Carta → MC; decisão do autor: "cópia fiel" em vez de reconstruir pelos valores). Quando a
+timeline veio do próprio Avid, o efeito volta IGUAL: o leitor guarda o nó (`avb_export.merge.efeito_bruto`) e o escritor o
+recria em volta do clipe novo (`efeito_de_bruto`, entry `"bruto"` do `translate`).
+- ✅ **confirmado** — na PRODA_CORTE.00.2 os **30** efeitos que ficavam de fora voltaram: 21 AudioSuite **D-Verb**,
+  7 **Color Correction**, 2 **Stabilize** (com o tracker); a sequência carrega no Record e os ícones aparecem nos clipes.
+  O nó serializado: D-Verb ~2 KB, Color Correction ~6 KB, **Stabilize ~300 KB** (o tracker quadro a quadro).
+- ⛔ O que NÃO pode ir junto: o **`precomputed`** (o render: um mob que a bin nova não tem → "missing mob"; vai `None`, o
+  editor renderiza) e o **componente das faixas** (o clipe e os efeitos de baixo da origem — o de dentro é trocado).
+- ⛔ **`ASPIPlugin` (o plugin dentro do `AudioSuitePluginEffect`) é classe "helper" do pyavb: o construtor pede o
+  ARQUIVO** (`ASPIPlugin(root)`). Um `materialize` que só tenta `cls()` e `cls(edit_rate, media_kind)` falha
+  (`takes 2 positional arguments`) e o D-Verb sumia calado; com `cls(f)` como mais uma tentativa, ele se recria igual
+  (conferido: o nó recriado serializa idêntico ao guardado, nos 3 tipos).
+- Ordem: os efeitos vêm do leitor de FORA para DENTRO; recria-se o de dentro primeiro. O ganho do clipe
+  (`PanVolumeEffect`) fica por FORA de todos (a trilha só liga o `_TRK_CLIP_G` olhando o componente de cima).
+
+## ⛔⛔ Nome de master fora do MacRoman: o pyavb RECUSA gravar — e um master pulado vira plano VAZIO (2026-11-28)
+
+- ✅ **confirmado** — o pyavb lê e grava os nomes da bin em **MacRoman** (`ioctx.read_string`/`write_string`): ler e
+  regravar uma bin nunca perde nada. Mas nome vindo de FORA da bin (arquivo, outro programa, a Carta) pode ter caractere
+  que o MacRoman não tem — e o `encode` estoura (`'charmap' codec can't encode`).
+- ⛔ No Conformar, o master offline com esse nome era PULADO (`build_offline_masters`, só um `print`) e o plano dele
+  virava **vazio** na timeline, sem aviso: 4 mídias / 4 planos na PRODA_CORTE pela Carta (dois em A9/A10 com D-Verb).
+- Os 4 eram **UTF-8 lido como Latin-1** antes de chegar à bin ("PATÃ\x83O" = "PATÃO", "Carâ\x80¦" = "Car…"):
+  `s.encode("latin-1").decode("utf-8")` desfaz quando a volta é exata. O que ainda não couber no MacRoman vira "_" —
+  o master SEMPRE entra (`avb_export.media_bin.nome_para_bin`). ⬜ De onde vem a dupla leitura na Carta: não medido.
+
+## ⭐⭐ O som de TAXA MISTA como o MC o grava: o adaptador `AUDIO_TIME_WARP` e o comprimento de dentro (MC 25.12, 2026-11-28)
+
+Medido nos 30 adaptadores distintos da PRODA_CORTE.00.2 (03_OC_EDIT VALENDO.avb; 58 clipes) e na volta da Carta ao MC:
+- ✅ **confirmado** — o som de fonte a 24 numa timeline de 23,976 SEM velocidade do editor é, na bin:
+  `MotionEffect{EFF_TIMEWARP.AUDIO_TIME_WARP}` (edit rate da TIMELINE, `length` = o plano, `speed_ratio` [1000, 1001],
+  `_MIXMATCH_MOTIONADAPTER 2`) > `Sequence` (edit rate do MASTER, 24) `[Filler 0 | SourceClip | Filler 0]`. O MC toca a
+  100 % (ver `edl/README.md`): é o "como o Avid tem", nada a renderizar. ⛔ Escrever isso como AudioSuite TIME SHIFT (o
+  gesto da velocidade escolhida) põe efeito que o editor não pôs: eram 58 na PRODA pela Carta.
+- ✅ **confirmado (30/30)** — o `SourceClip` de dentro: `start_time` = ⌊S × 1/razão⌋ e `length` = ⌈(S + plano) ×
+  1/razão⌉ − start, com **S = o ponto do editor em quadros da TIMELINE** (a fonte vista com fração). ⌈plano / razão⌉
+  acerta só 25 de 30 (285 → 287, não 286). No leitor do Conformar, S = −(1º ponto da `speed_curve`).
+- ⛔ Master na taxa da TIMELINE (som autorado, offline do pyavb): o clipe simples — o adaptador só onde as taxas diferem.
+
+## ⛔ Fade de som na BORDA do vazio: `[Clipe, Transition, Filler]` e `[Filler, Transition, Clipe]` (2026-11-28)
+
+- ✅ **confirmado** — o MC grava o fade de som para o vazio / a partir do vazio como uma `TransitionEffect` entre o clipe
+  e um `Filler` (159 transições de som na PRODA_CORTE, 33 delas assim). Quem escreve uma timeline a partir de uma lista
+  SEM segmentos de vazio (a Carta) tem de reconhecer o lado vazio pelo TEMPO (o vizinho não encosta na transição):
+  sem isso os 33 sumiam calados. Com o conserto, 159/159 iguais ao original (posição, duração, corte).
+
+## ⭐ O master OFFLINE de som na taxa da MÍDIA (a 24 numa timeline de 23,976) — 2026-11-28, MC 25.12 Mac
+
+- ✅ **confirmado** — um som a 24 feito pelo MC (MOTO_68 na PRODA) tem TUDO a 24: as trilhas do master, do mob de arquivo
+  e do de fita (TC); só o `PCMADescriptor` fica na taxa de amostragem, com o comprimento em amostras (quadros ÷ 24 × 48000).
+- Os moldes offline do Conformar têm 23,976 gravado. Feito: o offline do som usado SÓ com o conform nasce com o
+  comprimento em quadros da mídia (`clone_offline(fps=24)` conta as amostras certas) e a taxa 24 posta na CÓPIA que vai à
+  bin de mídia (`media_bin.spec_do_offline`, no `serialize` → `materialize`). O MC aceita (a PRODA carrega no Record) e os
+  48 adaptadores sobre offline ficam iguais aos do original (+ a folga H constante no início).
+- ⛔ **Mexer no objeto do pyavb aberto NÃO pega** (o `edit_rate` voltou 23,976 depois do `write`): a leitura preguiçosa
+  entrega cópia em parte dos componentes. Mude o dado SERIALIZADO e materialize.
+- A taxa da mídia que não está na máquina sai do próprio conform: timeline ÷ `speed_ratio` (23,976 ÷ 0,999 = 24),
+  arredondada à taxa padrão mais perto (`carta/para_mc._taxa_do_conform`). Só para som: no vídeo o offline não muda.

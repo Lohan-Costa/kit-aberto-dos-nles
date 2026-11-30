@@ -237,3 +237,39 @@ Três detalhes que só aparecem tentando:
 6. Antes de coletar, calcular a identidade de volume (§4) e escolher o mecanismo (§5) — e **prever
    para o usuário** o que vai virar link e o que vai virar cópia, porque a diferença é entre
    instantâneo e horas de rede.
+
+---
+
+## 7. Muitos arquivos PEQUENOS em SSD, HD e NAS por SMB — medido (`confirmado`, Mac, 2026-11-28)
+
+Por que importa: um banco do app feito de **um arquivo por registro** (a Carta Aberta do Ciclo Assist: um `.ref.json` por
+mídia, um `.item.json` por item, um diário `.jsonl` por máquina) é instantâneo em disco local e **inutilizável numa pasta
+de rede** — e a pasta de uma produção costuma morar na rede. A banda de um arquivo grande não diz nada sobre isso.
+
+Medido no Mac mini M4 (macOS 15.6), cada disco por USB ou rede gigabit, Python 3.12 (`scratchpad/velocidade.py` da
+sessão; a medida da Carta: `tools/carta_sintetica.py` + `navegador.lista/filhos_de`, Ciclo Assist):
+
+| disco | escrita de 1 arquivo de 2 GB (fsync) | arquivos de 1,5 KB gravados | ler um arquivo (já lido) | Carta de 5.000 mídias (12.500 arquivos): gravar · 1ª leitura · página de grupo |
+|---|---|---|---|---|
+| SSD exFAT (USB) | 673 MB/s | 2.149/s (0,47 ms) | 0,02 ms | ~1 min · **2,9 s** · 0,13 s |
+| HD HFS+ (V-001, USB) | 80 MB/s | 7.826/s (0,13 ms) | 0,35 ms | 5,4 s · 4,0 s (0,4 s com o cache do sistema) · 0,08 s |
+| NAS por SMB (`smbfs`, gigabit) | 87 MB/s | **13/s (76 ms)** | **13 ms — sem cache** | **838 s · 227 s (duas vezes) · 2,4–2,9 s** |
+
+- ⛔ **SMB não guarda em cache a abertura de arquivo**: reler os mesmos 12.500 arquivos custa o mesmo que da 1ª vez
+  (233 s → 227 s). Toda operação "abrir N arquivos" na rede custa N × ~13–18 ms.
+- ⛔ **Conferir se mudou também custa**: a Carta confere a data de CADA pasta a cada pedido (`projeto.assinatura`, um
+  `os.walk`) e relê o diário — na rede isso sozinho põe 2,4 s em cada clique de grupo.
+- ⭐ **O que é barato e o que é caro na rede** (mesmo NAS, 12.500 arquivos em 3 pastas, `confirmado` 2026-11-28):
+  a data de uma PASTA, 3 ms; listar só os NOMES (`listdir`/`os.walk`), 0,55 s (depois, cache: 0,00 s); listar com a
+  data e o tamanho de CADA arquivo (`scandir` + `stat`), **67 s, sem cache** (três vezes); gravar um arquivo de 3,7 MB
+  (parcial + `fsync` + troca), 0,18 s; lê-lo, 0,02 s. Regravar como a Carta grava (parcial + `os.replace`) **muda a data
+  da pasta**; abrir e fechar sem escrever não muda. ⇒ conferir mudança pela data das pastas, nunca pela de cada arquivo.
+  A `assinatura` da Carta (um `os.walk` por pedido, 0,55 s, várias vezes por clique) explica os 2,4 s do clique.
+  Proposta do índice: `2 ATIVOS/_CICLO ASSIST/docs/plano/2026-11-28-carta-na-rede/proposta.md`.
+- ⚠️ **exFAT é mais lento que HFS+ para muitos arquivos pequenos** (2.149/s × 7.826/s gravando; 2,9 s × 0,4 s lendo com
+  cache), mesmo o SSD sendo 8× mais rápido no arquivo grande.
+- ⚠️ No NAS cada arquivo gravado ganha a sombra `._` (AppleDouble): `find -name '*.json'` contou o dobro.
+- Consequência de desenho: dado de app que mora na rede precisa de um **índice num arquivo só** (ou poucos), lido de uma
+  vez e atualizado por acréscimo; o arquivo por registro fica como fonte, não como leitura do dia a dia.
+- `pendente`: o mesmo NAS pelo Windows (SMB nativo; o cache de cliente do Windows é outro) e uma leitura a frio de
+  verdade no HD (sem `sudo purge` não se limpa o cache do sistema).

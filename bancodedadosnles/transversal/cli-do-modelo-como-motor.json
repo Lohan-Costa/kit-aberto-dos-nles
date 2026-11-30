@@ -3,7 +3,7 @@
     "protocolo": "transversal",
     "titulo": "O CLI do modelo como motor do plugin — flags, eventos do stream, limites e custo",
     "confianca": "confirmado",
-    "atualizado": "2026-09-16",
+    "atualizado": "2026-11-26",
     "fontes": [
       "_CICLO ASSIST/docs/adr/0001-backend-do-modelo.md",
       "_CICLO ASSIST/docs/adr/0003-modelo-de-permissao.md",
@@ -19,7 +19,8 @@
       "_CICLO ASSIST/cicloassist/motor/sessao.py",
       "_CICLO ASSIST/spikes/o_modelo_local_decupa.py",
       "_CICLO ASSIST/docs/spec/2026-09-13-servidor-de-percepcao-mac.md",
-      "_CICLO ASSIST/spikes/o_ollama_como_motor.py"
+      "_CICLO ASSIST/spikes/o_ollama_como_motor.py",
+      "_CICLO ASSIST/spikes/terminal_espera_aprovacao.py"
     ],
     "nle": "independente de NLE — medido com Media Composer 25.6 ao lado",
     "motor": "Claude Code CLI 2.1.267 → 2.1.269, Windows 11",
@@ -229,6 +230,23 @@
     "mesmo_id_em_mais_de_uma_pasta": {
       "confianca": "confirmado",
       "nota": "o CLI indexa por cwd; escolher por ordem alfabética pega a errada em silêncio"
+    },
+    "interativo_sem_permission_mode_aprova_sozinho": {
+      "confianca": "confirmado",
+      "versao": "Claude Code 2.1.332, macOS",
+      "nota": "o modo padrão é o automático (classificador): aprovou sem perguntar uma ferramenta MCP descrita como destrutiva; host com escrita sobe com --permission-mode manual + --allowedTools para a leitura",
+      "fonte": "_CICLO ASSIST/spikes/terminal_espera_aprovacao.py"
+    },
+    "interativo_pergunta_de_permissao_e_da_tela": {
+      "confianca": "confirmado",
+      "versao": "Claude Code 2.1.332, macOS",
+      "nota": "no modo manual a pergunta aparece antes da chamada e não é chamada MCP: o MCP_TOOL_TIMEOUT de 60 s não se aplica a ela (330 s sem resposta medidos: nada desistiu, a ferramenta rodou depois do Enter)",
+      "fonte": "_CICLO ASSIST/spikes/terminal_espera_aprovacao.py"
+    },
+    "confianca_na_pasta_padrao_e_sair": {
+      "confianca": "confirmado",
+      "versao": "Claude Code 2.1.332, macOS",
+      "nota": "a 1ª abertura numa pasta nova pergunta se confia, com 'No, exit' selecionado: Enter direto fecha o Claude; seta para baixo + Enter aceita"
     }
   },
   "custo": {

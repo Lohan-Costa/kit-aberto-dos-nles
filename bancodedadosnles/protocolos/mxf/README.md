@@ -525,3 +525,11 @@ indexer/extractor).
   amostra fora convertida pelo DaVinci Resolve, que preenche o Reel com o nome do clipe — ela é
   incapaz de testar a semântica do campo.
 - **Laboratório de Mídia 2026-10-06** — §MXF escrito pelo ffmpeg. ffmpeg 8.1.1 (Homebrew, Mac mini M4), caso B01 (10 s, 1080p25) relido pelo `ffprobe` e pelo `lab/verificar.py` (código de barras, tom e claque por canal; 8 arquivos, 0 falhas; o verificador acusou canais trocados, TC deslocado e 1 quadro a menos em arquivos estragados de propósito).
+
+## 🆕 Os canais de uma OP-Atom de som: um ARQUIVO por canal — `confirmado` (Ciclo Assist, Carta 5.6, 2026-11-28, Mac, MC 25.12)
+
+Quem sonda só o arquivo principal de uma mídia OP-Atom de som (`…_A01.mxf`) lê **1 canal**; a mídia tem tantos canais
+quantos arquivos `_A01`, `_A02`… Medido nos sons da PRODUCAO-A ("PATÃO DRONE", "69 Chemisches… Flüssigkeiten"): a
+identidade da Carta guarda `canais_de_som: [1]` e `trilhas: {audio: 2}`, e o WAV recriado do mesmo som tem 2 canais.
+Comparar canais com outra forma (WAV, MOV) exige contar as TRILHAS da OP-Atom (ou somar os arquivos), nunca o primeiro.
+⚠️ E o TC do WAV mora no `time_reference` do BWF: o `tags.timecode` do ffprobe vem vazio (comparar TC pedia lê-lo de lá).

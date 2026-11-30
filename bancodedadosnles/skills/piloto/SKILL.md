@@ -93,8 +93,11 @@ Na primeira ação das mãos sobe uma faixa em volta de cada monitor, com uma et
 `falhas.frase(f)` ao autor. **Por quê:** o macOS mostrou "Relatório de Problemas" na tela do autor (MC abortou ao abrir,
 Baselight caiu ao sair com a FLAPI conectada) e a sessão não viu — "mesmo que inofensivas pro usuário algo está errado".
 - **Fechar só com o programa OCIOSO** (render terminado, scene fechada, a API desligada há uns segundos).
-- **MC: o "Leave the application?" aparece SEMPRE ao pedir para fechar.** Não é diálogo desconhecido: 3 s depois do
-  Quit, foto, clique em Leave (a posição pela foto) e espere o PROCESSO sair.
+- ⛔⛔ **MC: o "Leave the application?" aparece SEMPRE ao pedir para fechar** (o autor já repetiu várias vezes). Não
+  é diálogo desconhecido e NÃO se trata em dois comandos (Quit, foto, outro comando para o Leave — o que ainda se fez em
+  27/11). No Mac: **`apps.fechar_mc()`**, num gesto só (Quit pelo menu → acha o diálogo → Leave pela posição dentro dele
+  → espera o processo → falhas), 6,1 s medidos no 25.12. Foto do diálogo no Mac: `catalogos/avid/sair_do_mc_macos.png`.
+  No Windows: File → Exit → Leave (`cicloassist/avid/abrir.py`).
 - ⛔⛔ **MC que cai ao abrir pelo terminal (Mac) = o `LANG` da sessão**, não o `AvidIdentityHandler`: o `open -a` repassa
   `LANG=pt_BR.UTF-8` e a DekoLibrary aborta (`PRESETS_DOC::Init` → `k_double` "Number required"). Abrir por
   `apps.abrir(chave)` ou `env -u LANG -u LC_ALL open -a …` (regra abaixo; matriz de plataforma). Redescoberto TRÊS vezes
@@ -403,6 +406,17 @@ o Claude numa tarefa) — e morrem junto. Nunca um processo de fundo que sobrevi
   DESABILITADO com o foco nos Controles de efeitos — clique na aba do painel Projeto e confira `enabled of menu item`.
 - O diálogo "Selecionar uma Pasta" (osascript `choose folder`, dono "Eventos do Sistema"): `frente` + Cmd+Shift+G +
   `digitar(caminho)` + Enter entra na pasta; **Escolher** escolhe a pasta ATUAL (sem nada selecionado).
+  ⛔ **Com um item selecionado, o Escolher pega o ITEM, não a pasta atual** (2026-11-28, Ciclo Assist 5.4): o diálogo
+  reabriu já dentro da última pasta, o clique de foco na lista selecionou a 1ª subpasta e o relink procurou NELA ("não
+  achei", calado). Firme: Cmd+Shift+G para a pasta de CIMA + Enter, digitar o nome da pasta (a busca da lista a
+  seleciona; "MXF" pegou o "MXF" e não o "MXF--desconectar"), FOTO conferindo o realce, e só então Escolher.
+  ⛔⛔ **O teclado do seletor (2026-11-29, Ciclo Assist 5.6):** o diálogo (camada 8) fica POR CIMA do Terminal, mas
+  `frente(hwnd)` devolveu True com o TECLADO ainda no Terminal (barra de menus "Terminal"), e um clique num vazio dele
+  também não o ativou. O que pega: `osascript -e 'tell application "System Events" to activate'` + conferir
+  `lsappinfo front` = "Eventos do Sistema" ANTES de cada tecla (o `devolver_ao_terminal()` entre comandos o tira de
+  novo). ARQUIVO: Cmd+Shift+G + o caminho INTEIRO do arquivo + Enter = a pasta aberta com o arquivo SELECIONADO (não
+  escolhe); o Escolher fica azul e pega ele. O "ü" digitado (`digitar`) achou o arquivo. ⚠️ O app espera a escolha num
+  pedido: seletor aberto > 60 s quebrava a janela do Ciclo Assist (consertado com o respiro, matriz de plataforma).
 - MC 25.12 (Mac, 2026-11-26): NÃO há "New Sequence" no menu Clip, e carregar um MASTER no Record pela API não cria
   sequência; o que cria: clipe selecionado na bin (clique no ícone) + **Clip › AutoSequence** (menu pelo nome). O
   "Save All Bins" pelo System Events falhou com o MC na frente (o item some da consulta): salvar pela API

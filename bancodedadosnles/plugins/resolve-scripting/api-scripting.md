@@ -152,6 +152,7 @@ material — WAV estéreo vira uma trilha `stereo`; uma câmera com 4 mono vira 
 | operação | chamada |
 |---|---|
 | importar | `mediaStorage.AddItemListToMediaPool(arquivos)` |
+| ⚠️ importar com acento (Mac) | aceita NFC e NFD; o `GetClipProperty("File Path")` volta em NFC — compare em NFC (2026-11-27, 21.1; matriz de plataforma) |
 | ⭐ ler seleção | `mediaPool.GetSelectedClips()` — ⛔ **NÃO existe no 19.0.0b** (Windows, 2026-10-12: `TypeError 'NoneType' object is not callable`, e fora do `dir()` do MediaPool); de que versão em diante: `pendente` (o Órbita o usa — medir no 21 do Mac mini) |
 | mover entre bins | `mediaPool.MoveClips(itens, pastaDestino)` |
 | apagar | `mediaPool.DeleteClips(itens)` |

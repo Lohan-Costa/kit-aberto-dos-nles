@@ -155,6 +155,16 @@ Em SMB **lock não é confiável**. O desenho que dispensa trava:
   banco, nunca na pasta de trabalho do app (que pode estar noutro disco). Nome do
   temporário com o **PID**, senão dois processos consolidando disputam o mesmo arquivo.
 
+⭐ **O que É confiável no SMB: criar um arquivo só se não existir** (`O_CREAT | O_EXCL`), `confirmado` no Mac
+(NAS `nas`, `smbfs`, 2026-11-28): 4 processos ao mesmo tempo, 30 de 30 rodadas com um vencedor só; renovar por
+parcial + `os.replace` leva 80–87 ms e outro processo lê o novo na hora. Base do cadeado de bin com renovação (quem olha
+vê se o contador PAROU, sem comparar relógios) — proposta `2 ATIVOS/_CICLO ASSIST/docs/plano/2026-11-28-bin-com-cadeado/`.
+`pendente`: entre DUAS máquinas (Mac × Windows) e o atraso do cache do cliente; a trava do SISTEMA continua não confiável.
+Construído e medido no mesmo NAS (Ciclo Assist `carta/cadeado.py` + `bins.py`, 2026-11-28): uma bin de 5.000 entradas
+num arquivo (2,3–4,1 MB) se lê em 0,03 s (os mesmos dados em 12.500 arquivos soltos: 227 s); pegar o cadeado 50 ms,
+conferir 7–11 ms, renovar 110 ms, gravar com a cópia de versão 0,5–0,65 s. O dono que morre sem liberar aparece
+"parado" para quem olha (contador sem mudar no relógio do observador) e a bin é assumida.
+
 ⚠️ **`mtime` em segundos INTEIROS.** exFAT e SMB divergem no sub-segundo; comparar
 nanossegundo entre máquinas invalidaria o cache inteiro a cada leitura.
 
@@ -169,6 +179,26 @@ errado sobrevive ao conserto e o defeito volta calado na leitura do cache.
 - ⚠️ **Caminho vindo do banco é ENTRADA DE REDE**, não dado seu: uma URL disfarçada de
   caminho chegando ao ffmpeg ou ao MediaInfo é SSRF (ver `seguranca/README.md`). Valide
   antes de qualquer uso.
+
+### 5b. 🆕 ⭐⭐ O relink em lote pela ordem barata → cara — `confirmado` (Ciclo Assist, Carta 5.4, 2026-11-28, Mac)
+
+Medido na Carta da PRODUCAO-A (110 mídias; 109 com a forma OP-Atom do MC, 25.12), numa cópia com o volume do NAS
+renomeado no diário (o "HD com outro nome"): **o mesmo relativo em cada volume montado** (só `stat`) religou **22 de
+22** — 20 pelo SSD, 2 pelo NAS —, 0,8 s (4,0 s na primeira vez, calculando a impressão das cópias pelo SMB). Três
+mídias com o caminho perdido de vez, numa pasta de **2.418 MXF** (a mídia gerenciada inteira): **o mesmo NOME de
+arquivo** primeiro (a pasta movida mantém o nome; a OP-Atom tem nome único) e o casador só nesses → 3 de 3 pelo UMID,
+0,3–0,5 s. Sem esse passo, as formas antigas (sem tamanho gravado) mandariam o casador abrir as 2.418 (dois `ffprobe`
+cada).
+
+- A ordem: o mesmo relativo em outro volume → a cópia (tamanho igual + impressão de começo e fim) → o mesmo nome +
+  identidade → o casador geral, só nos arquivos com a extensão da forma e o tamanho na faixa.
+- ⚠️ **A faixa de tamanho tem de ser larga:** o mesmo vídeo em mpeg4 `-q:v 3` → `8` = **0,46×** (medido); a 0,5–2× o
+  convertido refeito ficava "não achei", calado. Usado 0,2–5× (o original de câmera, ~10× o convertido, segue fora).
+- ⚠️ O mesmo relativo em dois volumes: impressão igual = cópia (fica uma, sem perguntar); diferente, ou sem impressão
+  para comparar = **empate do editor**. Impressão gravada que não bate = o mesmo caminho com OUTRO arquivo: recusa.
+- ⛔ O relativo vem de dentro de um arquivo de terceiro: `..`, absoluto ou UNC é recusado ANTES do `stat` (ver a
+  matriz, "caminho UNC"); a busca não desce em pasta oculta (`.sync/`).
+- Implementação: `_CICLO ASSIST/cicloassist/carta/relink.py`.
 
 ## 6. Onde a configuração vive
 

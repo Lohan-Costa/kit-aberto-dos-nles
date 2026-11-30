@@ -530,6 +530,57 @@ automatizado que **nunca poderia** ter funcionado, e sair caçando defeito num c
 
 ---
 
+## 🆕 ⭐⭐ Arrastar DE FORA para a bin do MC (outro programa → bin) — `confirmado` (2026-11-27, MC 25.12, macOS 15.6.1)
+
+Medido com uma janela nativa que INICIA o arrasto (`NSDraggingSession`, spike da Carta bilateral; o piloto faz o gesto
+com a janela da origem na frente e a bin do MC — e não o Terminal — sob o ponto de soltar). Bin de destino vazia, criada
+pela API (`CreateBin` "CARTA DESTINO"), solta, no layout livre.
+
+| o que vai no arrasto | o MC (bin) | resultado |
+|---|---|---|
+| o XML do PRÓPRIO MC (`com.trolltech.anymime.application--x-dnditemdata`, `<mobIDDragObjectList local="true">` com o MobID de uma sequência de OUTRA bin aberta) | recusa (operação 0) | nada |
+| os 3 JSON (`mc-api-asset-list`, `asset-list-extended`, `panel-sdk-plugin-asset-list`) | — | ⛔ não saem: o macOS recusa o UTI com "+" (`is not a valid UTI string`); o MC os anuncia só como PROMESSA |
+| um ARQUIVO `.avb` (URL de arquivo) | aceita o gesto (operação 1, cópia) | **nada acontece**: nenhuma bin nova, nenhum item, nenhum aviso |
+| um ARQUIVO `.aaf` (URL de arquivo; o AAF exportado pelo MC, 15 masters + 1 sequência) | aceita (operação 1) | ✅ **importado PARA DENTRO da bin onde se soltou**: os 16 itens, à vista, sem modal |
+| (banco, 2026-10-24) um arquivo de MÍDIA do Finder | aceita | ✅ link AMA |
+
+⇒ O caminho de fora para a bin é o **ARQUIVO**: AAF para timeline, a mídia para mídia solta. O MobID do arrasto interno
+do MC não vale vindo de outro processo. A API tem `CopyBinItems`/`MoveBinItems` (origem, destino, mob) — a alternativa
+sem arrasto (o botão "Importar"). `pendente`: Windows (OLE `CF_HDROP`); AAF com áudio e velocidade/efeitos do nosso
+escritor; esconder os masters online depois do soltar.
+
+### ⭐⭐ O AAF como ENVELOPE (decisão do autor, 2026-11-27; medido no mesmo MC) — o arrasto entrega a bin, a API entrega o conteúdo
+
+1. O app escreve um AAF MÍNIMO (pyaaf2: uma `CompositionMob` "CARTA ENVELOPE 1", 1 slot de imagem com 24 q de filler,
+   23,976) e o editor o arrasta para a bin → a sequência vazia entra NAQUELA bin.
+2. ⚠️ **O MC dá MobID NOVO à sequência importada** (não é o do AAF): o envelope se acha pelo NOME (um nome-senha único),
+   varrendo as bins abertas (`GetListOfBinItems`).
+3. `CopyBinItems` da sequência COMPLETA (a bin escrita por nós, com o Resize) e dos masters para a bin do envelope;
+   `MoveBinItems` do envelope para uma bin do app ("CARTA ABERTA ENVELOPES"). 3,0 s.
+4. ⚠️ A cópia nasce "<nome>.Copy.01": `SetMobInfo(mob_id, column={"column_name": "Name", "column_value": <nome>})` devolve o nome.
+5. Esconder o master online: `CloseBin` → `user_placed=False` no item (pyavb, `mob.mob_type == "MasterMob"`) → escrever ao
+   lado com o mesmo `uid` → `os.replace` → `OpenBin`. À vista: só a sequência. Carregada na Record: online, com o efeito.
+
+⛔⛔ **Armadilha calada de `CopyBinItems`/`MoveBinItems`/`DuplicateBinItems`: `mob_id` é campo REPETIDO.** Passado como
+texto solto, o protobuf o toma como LISTA DE LETRAS e a API responde `Completed` sem fazer nada (medido: 3 rodadas "Completed"
+e as bins iguais). Sempre `mob_id=[...]`. Os caminhos das bins vão ABSOLUTOS (a rota `_DLPC`, `export-presets.json`).
+
+### ✅ Saindo da janela do APP (Tauri/WKWebView) — provado ponta a ponta (2026-11-27, Ciclo Assist, MC 25.12 Mac)
+
+- ⛔ **A página não inicia o arrasto de ARQUIVO**: o `dataTransfer.setData('text/uri-list', 'file://…')` de uma página http
+  sai como `dyn.…` + texto simples — o WebKit não publica `public.file-url` (a sonda viu). ⇒ a página ARMA (pede o envelope
+  ao serviço e o guarda numa variável) e a janela NATIVA arrasta: `NSEvent addLocalMonitorForEventsMatchingMask` (arrasto do
+  botão esquerdo), `evaluateJavaScript` lê a variável, `beginDraggingSessionWithItems` com um `NSURL` de arquivo e uma fonte
+  própria (`NSDraggingSource`). Fim da sessão (operação 1) → a página chama o serviço, que completa. App
+  `app/src-tauri/src/arrasto_saida_mac.rs` + `cicloassist/carta/arrasto_saida.py`.
+- ⚠️ Armar levava 0,8 s só para perguntar a taxa do projeto ao MC (`GetOpenProjectInfo`), mais que o gesto: a taxa fica guardada
+  e a página arma no PASSAR do mouse sobre a timeline.
+- ⛔⛔ **`GetListOfBinItems` quer o caminho RELATIVO ao projeto**: com o absoluto (o que `GetBins` devolve) TODA bin responde
+  "Bin is not open" (ErrorType 50) — e cada resposta custa ~0,75 s (42 bins = 32 s). `GetBins` com `request_flag =
+  [BinType, OnlyOpen]` dá só as ABERTAS (`OnlyOpen` sozinho vem vazio). ⭐ **`GetListOfWindows`** lista as janelas das
+  bins (`type "Bins"`, `id "Bin-N"`) e a bin MODIFICADA vem com **"* "** no nome — a que acabou de receber o AAF: procurar
+  por ela primeiro acha na 1ª pergunta. Do soltar à bin completa: **2,7 s**.
+
 ## Fontes
 
 Mecanismo lido no painel do **ESION Studio 25.1.0** (Acclaim Audio, `.avpi` assinado pela
