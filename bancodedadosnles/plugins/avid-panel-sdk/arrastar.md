@@ -1111,6 +1111,10 @@ injeção é mais invasiva que o gRPC (pasta do sistema, visto com desconfiança
 versões antigas e para os buracos (a seleção), com o gRPC como caminho principal no MC moderno (filosofia da família:
 REA e injeção como ferramenta de desenvolvimento, não a peça central do produto). O passo 2 já é o protótipo da tese.
 
+✅ **TESE CONFIRMADA NO MC 2021.12 WINDOWS (2026-11-30)** → [aro-windows.md](aro-windows.md): o 2021 tem o ARO (carrega
+`Common Files\Avid\ARO\AvidRemoteObjects364.dll`), o contrato é o do Mac com índice −1, e a DLL injetada (sem admin)
+recebe 655 funções; `ABartender.SelectMenuItem` executa qualquer item de menu com o MC em segundo plano.
+
 
 ## 🆕 ⭐⭐ Arrastar UM ARQUIVO de um app WebView2 (Tauri) para a bin do MC e o Premiere — `confirmado` (2026-11-30, Windows 11, MC 2024.6, Premiere 26.5.2)
 

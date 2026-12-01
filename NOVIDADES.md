@@ -4,6 +4,27 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-01 — o Media Composer 2021 por dentro, sem a API dos mais novos
+
+- **Adicionado:** o app trabalha com o **Media Composer 2021 no Windows**, que não tem a API dos MCs de 2023 em diante. Uma
+  biblioteca do app conversa com o MC por dentro, pelo servidor interno de automação que a própria Avid usa nos testes
+  dela — sem instalar nada como administrador e sem mexer na licença. Funciona no build medido (21.12.10); em outro, o app
+  recusa em vez de arriscar. Com ela, o assistente:
+  - lê a **seleção da timeline** (inclusive segmento com efeito, efeitos empilhados e Collapse);
+  - executa **comandos do MC pelo número**, com o MC atrás de outras janelas;
+  - **importa AAF** numa bin (e recusa se a bin não puder receber, em vez de importar na errada);
+  - **move itens entre bins** (e recusa o que duplicaria);
+  - **exporta AAF** de uma sequência.
+- **Adicionado:** o **Conformar no MC 2021**. "Carregar a seleção da timeline" confere a sequência e cada master contra as
+  bins do projeto, e o **relink** roda inteiro: os originais são linkados pelo Source Browser, dirigido por dentro (o
+  mouse e o teclado não são usados, e cada arquivo é conferido antes e depois do Link). No laboratório: 4 de 4 masters
+  online em 18,6 s, com a timeline no Record mostrando o original.
+- **Mudado:** **fechar o Media Composer**. A pergunta "Leave the application?" aparece sempre, e agora o app responde a
+  ela sem olhar a tela: 1,4 s depois de pedir para sair, e o MC fecha em ~10 s.
+- **Adicionado no banco:** `plugins/avid-panel-sdk/aro-windows.md` — o mapa do canal por dentro do MC 2021 (como ligá-lo,
+  as 655 funções, o que cada operação do relink usa, e as armadilhas medidas: o diálogo que trava o canal, o item linkado
+  que aparece antes de ganhar o nome, a bin que só se fecha pelo contêiner certo).
+
 ## 2026-11-30 — o Windows de ponta a ponta, e os avisos que não param mais o trabalho
 
 - **Corrigido:** levar uma timeline da Carta para o Media Composer no Windows deixava 30 mídias offline com o arquivo

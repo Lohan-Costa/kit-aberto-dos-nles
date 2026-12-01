@@ -97,7 +97,12 @@ Baselight caiu ao sair com a FLAPI conectada) e a sessão não viu — "mesmo qu
   é diálogo desconhecido e NÃO se trata em dois comandos (Quit, foto, outro comando para o Leave — o que ainda se fez em
   27/11). No Mac: **`apps.fechar_mc()`**, num gesto só (Quit pelo menu → acha o diálogo → Leave pela posição dentro dele
   → espera o processo → falhas), 6,1 s medidos no 25.12. Foto do diálogo no Mac: `catalogos/avid/sair_do_mc_macos.png`.
-  No Windows: File → Exit → Leave (`cicloassist/avid/abrir.py`).
+  ⭐⭐⭐ **REGRA ABSOLUTA, também no Windows (autor, 2026-12-01: "deu o comando de quit, espera só 3 segundos e busca a
+  janela pra dar o leave")**: fechar o MC é SEMPRE **`cicloassist.avid.abrir.fechar()`** — nunca à mão. Ela pede para
+  sair por `WM_CLOSE` na janela principal (sem foto, sem menu), acha a pergunta pelos TÍTULOS (a janela nova e pequena do
+  MC, a cada 0,5 s, esperada em até 3 s) e dá foco + ENTER (o Leave é o botão em foco; o diálogo do 2021 recusa clique por
+  mensagem). Medido no 21.12.10: pergunta em 0,5 s, Leave em 1,4 s, MC fora em 10 s, custo de modelo 0. ⛔ O que o autor
+  viu e não quer mais: dar o Exit, esperar, tirar foto e só então descobrir a pergunta na tela.
 - ⛔⛔ **MC que cai ao abrir pelo terminal (Mac) = o `LANG` da sessão**, não o `AvidIdentityHandler`: o `open -a` repassa
   `LANG=pt_BR.UTF-8` e a DekoLibrary aborta (`PRESETS_DOC::Init` → `k_double` "Number required"). Abrir por
   `apps.abrir(chave)` ou `env -u LANG -u LC_ALL open -a …` (regra abaixo; matriz de plataforma). Redescoberto TRÊS vezes
@@ -132,8 +137,8 @@ o Claude numa tarefa) — e morrem junto. Nunca um processo de fundo que sobrevi
 
 **Medir antes de executar, sempre.** Nenhum clique, tecla ou loop roda sem que a tela tenha sido olhada logo antes.
 
-- **Vigia visual de minuto em minuto é OBRIGATÓRIO em toda execução do piloto automático:** a cada ~60 s (e a cada
-  ação), foto da tela + leitura da imagem (subagente Sonnet para o tipo já validado; Opus para tela nova) + checagem
+- **Vigia visual a cada 20 s é OBRIGATÓRIO em toda execução do piloto automático** (autor, 2026-11-30: era 60 s,
+  "reduza para 20 segundos permanentemente"): a cada ~20 s (e a cada ação), foto da tela + leitura da imagem (subagente Sonnet para o tipo já validado; Opus para tela nova) + checagem
   dos processos. Rodada que não acompanha a tela não roda.
 - **Loop de clique/tecla sem foto entre as tentativas é proibido.** Ação que não surtiu efeito = foto e PARE para
   entender; nunca repetir o mesmo clique. (2026-10-17: o duplo-clique no Select Project repetiu 10× no vazio
