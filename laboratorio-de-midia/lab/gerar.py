@@ -111,9 +111,14 @@ def gerar(caminho_receita: str, saida: str | None = None, segundos: float | None
                     fh.write(";\n".join(partes))
                     script = fh.name
                 cor = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"] if arq.video else []
+                # ⛔ a taxa DECLARADA na saída, exata (30000/1001, não "29.97"): o grafo `loop`+`setpts` não a anuncia,
+                # e o ffmpeg 7.1 (Windows, 2026-11-30) então gravava o MP4 sem a trilha de TC, o `avg_frame_rate` errado
+                # e recusava o MXF drop-frame ("Drop frame is only allowed with multiples of 30000/1001 FPS"); o 8.x
+                # deduzia sozinho. Com ela, as duas versões geram igual.
+                taxa_saida = ["-r", f"{fps.numerator}/{fps.denominator}"] if arq.video else []
                 args = [ffmpeg.achar("ffmpeg"), "-hide_banner", "-v", "error", "-y",
                         *ffmpeg.opcao_script_de_filtro(script), *mapas,
-                        *arq.args_video, *cor, *arq.args_audio, *arq.args_saida, destino]
+                        *arq.args_video, *taxa_saida, *cor, *arq.args_audio, *arq.args_saida, destino]
                 avisar(f"gerando {arq.nome}")
                 try:
                     ffmpeg.rodar(args)

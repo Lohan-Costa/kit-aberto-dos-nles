@@ -31,6 +31,9 @@ começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atu
 - **Problema conhecido (máquina):** num notebook com placa de vídeo modesta, a análise automática de IA do Premiere
   2027 (vem LIGADA numa instalação nova) derrubou o Windows com tela azul. Desligue em Preferences › Media Analysis &
   Transcription antes de importar.
+- **Corrigido:** o laboratório gerava mídia diferente conforme a versão do ffmpeg: com o 7.1 (comum no Windows), o MP4
+  saía sem timecode e o MXF em 29,97 drop-frame não era gerado, e o diagnóstico B01 falhava. O gerador agora declara a
+  taxa exata na saída (30000/1001, e não "29.97"), e o 7.1 e o 8.1 geram o mesmo arquivo.
 - **Adicionado no banco**, contribuição de [@marcelodaros](https://github.com/marcelodaros): o pan do clipe no
   Media Composer (o centro é 16384, e o clipe sem pan gravado segue o pan padrão de quem abre a timeline — para mandar
   ao músico, grave o pan) e, no Resolve 21.1/21.2 pela API, a legenda SRT que cai no fim da timeline (e como pô-la no
