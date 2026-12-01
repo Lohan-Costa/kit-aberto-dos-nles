@@ -497,6 +497,11 @@ merged (`VideoClip`/`AudioClip`/`TranscriptClip` → `Clip/Node/Properties/asl.c
 componente (a câmera e os canais), cujo `asl.clip.label.color` (o RGB) fica o antigo. O índice é SEQUENCIAL a partir de 0
 na ordem da lista do Premiere (Violet 0, Iris 1, Caribbean 2, Lavender 3, **Cerulean 4**…). ⛔ Pintar só o (2) não muda o
 painel (ficou o 0, violeta, que veio do molde). Ciclo Assist: `merged_prproj._pintar`/`_pintar_item`, `COR_DO_MERGED`.
+- 🆕 **O SUBCLIPE se pinta pela API** (2026-11-30, 26.5.2 e 27.0.0 Windows) — `confirmado`: `projectItem.setColorLabel(4)`
+  (o mesmo índice sequencial) grava `Column.PropertyText.Label` = `BE.Prefs.LabelColors.4` no item da bin — lido no `.prproj`
+  salvo: os 8 subclipes da PRODA_CORTE em Cerulean, junto dos 36 merged (que a Carta já escreve pintados). Subclipe se
+  reconhece pelo `getProjectMetadata()` com `Column.Intrinsic.SubclipStart` (Ciclo Assist `host.jsx`
+  `cicloESubclipe`/`cicloImportarSequencias`).
 - O "Media Type" da coluna (Movie = vídeo com som, Video = sem som, Audio, Still Image, Merged Clip, Sequence) NÃO está no
   `.prproj`: sai do `getProjectMetadata()` do item, `Column.Intrinsic.MediaType` (`host.jsx` `cicloTipoDeMidia`).
 

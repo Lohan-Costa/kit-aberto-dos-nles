@@ -3,7 +3,7 @@
   "protocolo": "transversal",
   "titulo": "Bugs do mundo real — o que um app errou e todos os outros têm de conferir",
   "confianca": "confirmado",
-  "atualizado": "2026-10-31",
+  "atualizado": "2026-11-30",
   "fontes": [
    "2 ATIVOS/_DeLaPraCa/.dev/HANDOFF.md",
    "bancodedadosnles (varredura das marcas ⛔/CORRIGE, 2026-10-08)",
@@ -6420,6 +6420,17 @@
     "%USERPROFILE%/.claude/projects/D--PROGRAMAS-COM-CLAUDE--CICLO-ASSIST/memory/llm-local-so-no-mac.md (Windows)",
     "%USERPROFILE%/.claude/projects/D--PROGRAMAS-COM-CLAUDE--DeLaPraCa/memory/testes-pesados-no-mac-mini.md (Windows)",
     "_ZELADORIA/bugs-deixadas-para-depois.tsv: K19 (promovida: três apps)"
+   ],
+   "outros_casos": [
+    {
+     "data": "2026-11-30",
+     "onde": "Ciclo Assist, notebook Windows (RTX 4050 Laptop + Intel UHD), ao LANÇAR o Premiere 2026 (26.5.2)",
+     "sintoma": "o Windows 'reiniciou sozinho' DUAS vezes no mesmo dia: 12:29 (lançando o Premiere 26.5.2, logo depois de o 27.0.0 importar a PRODA_CORTE) e 14:59 (o 27.0.0 abrindo)",
+     "causa": "0x9F_3_DXG_POWER_IRP_TIMEOUT (pci.sys) nas duas: a GPU NVIDIA não respondeu à troca de energia. Causa provável (inferido): o Premiere 2027 recém-instalado veio com a análise AUTOMÁTICA de IA ligada (Media Analysis & Transcription; BE.Prefs.MediaIntelligence.AnalyzeImportedMediaForMISO) e analisava a mídia importada na GPU; o 2026, com ela desligada, não caía. O driver atualizado (32.0.16.2101 → .2140) NÃO impediu a 2ª queda. Dumps anteriores da máquina: 05/11 o mesmo 0x9F; 19/11 e 20/11 (2x) 0x113 em nvlddmkm.sys (10de:28e1).",
+     "conserto": "o autor desligou a análise e a transcrição automáticas no 27.0 (o 26.0 já estava); GPU NVIDIA fixada no painel e driver atualizado. Regra: toda instalação/atualização de Premiere numa ilha de GPU modesta, desligar as duas ANTES de importar. Se ainda cair: MUX/dGPU na BIOS. Ver transversal/ia-embarcada-nos-nles.md §2.1.",
+     "como_ler": "reinício inesperado = System Id 41/1001 + C:\\Windows\\Minidump; o .dmp só abre como ADMIN (copiar num PowerShell de administrador) e cdbX64.exe -z <dmp> -c \"!analyze -v; q\" (FAILURE_BUCKET_ID, IMAGE_NAME)",
+     "confianca": "confirmado"
+    }
    ]
   },
   "B104": {

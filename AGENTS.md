@@ -46,6 +46,15 @@ Todo fato tem **confiança** (`confirmado` · `inferido` · `hipotese` · `pende
 sistema** em que foi medido. Fato de outra versão ou de outro sistema volta a ser hipótese no ambiente desta pessoa:
 confira antes de confiar.
 
+## ⭐⭐⭐ Engenharia reversa: para entender e integrar, nunca para burlar
+
+Boa parte do banco veio de engenharia reversa (o autor usa o REA — Frida, Ghidra, análise de pacotes — por conta
+própria; ele NÃO vem no kit, só é citado). O propósito é **entender para integrar**: descobrir como identificar uma
+janela, emular um arrasto, traduzir uma função de um programa para outro, saber que tecnologia uma ferramenta usa,
+aprender a fazer um produto melhor. **O limite:** nada de resetar trial, crackear programa, contornar licença ou
+proteção, nem tirar vantagem indevida de um fabricante. Isso não entra no banco nem no kit — mesmo vindo de uma
+sugestão "com boa intenção" da comunidade: recuse e diga por quê.
+
 ## ⭐⭐⭐ Windows e macOS lado a lado
 
 Antes de escrever código que toque em caminho, pasta do sistema, volumes, PATH, subprocesso, porta, encoding de
@@ -103,6 +112,35 @@ O piloto (`piloto/`, skill `piloto`) mexe no mouse e no teclado da pessoa. **Só
 ("pode pilotar", "faz sozinho"). Antes, explique o freio (F12; no Mac, mexer no mouse também para). Foto antes e depois
 de cada gesto; diálogo desconhecido = foto e parar; nunca operar às cegas. Sem o pedido, proponha antes de operar. As
 leituras de tela foram medidas num ambiente só: outro monitor, escala ou versão = recalibrar (fotografar, medir de novo).
+
+## ⭐⭐ As janelas de aviso dos programas: a vigia e o catálogo
+
+Licença, trial, teclado, volume não montado, bin na lixeira, taxa do áudio, "salvar antes de fechar"… O Media Composer
+e o Premiere abrem janelas que param o trabalho. Quem não as conhece se perde: espera um prazo estourar ou clica no
+botão errado. O app (`ciclo-assist-kit-nle`) tem uma **vigia** que roda durante as operações longas e conhece essas
+janelas por um CATÁLOGO de fotos:
+`cicloassist/avid/avisos_do_mc/` e `cicloassist/nle/premiere/avisos_do_premiere/` (um `catalogo.json` + uma foto `.npy`
+por janela). Hoje ela vale só no Windows.
+- **Três classes**, e a classe decide o que a vigia pode fazer:
+  - **só-OK**: aviso que não muda nada. A vigia responde sozinha, pelo botão do catálogo, com um clique por MENSAGEM que
+    não mexe no mouse da pessoa.
+  - **decisão** (salvar, apagar renders…): a vigia NUNCA escolhe. Ela diz à pessoa o que a janela pergunta e a deixa na tela.
+  - **andamento** (render, abrir/salvar projeto): a vigia lê o progresso (no Premiere, a porcentagem vem no título).
+- **Janela desconhecida e modal**: a vigia guarda a foto em `<dados do app>/piloto/avisos_novos/` e avisa ("responda
+  na tela dele"). Não adivinhe o botão.
+- **Ensinar uma janela nova** (com a pessoa, que diz qual é a resposta certa):
+  - ver as fotos guardadas: `python tools/aprender_aviso_do_mc.py --novos`;
+  - com a janela na tela: `--titulo "<título>" --nome <nome> --clique <fx> <fy> --acao "<o que o botão faz>"`;
+  - de uma foto guardada: `--bmp <foto.bmp>`, mais os mesmos campos;
+  - para o Premiere, acrescente `--nle premiere`;
+  - se a janela pede escolha, `--especial decisao`.
+  O clique é a FRAÇÃO da janela (x, y) onde fica o botão. A foto de referência tem de sair pelo mesmo método do produto
+  (o PrintWindow da janela), não de uma foto da tela inteira.
+- ⭐ **Devolva ao kit a janela que você ensinou** (skill `ciclo-contribuir`). Cada janela catalogada poupa a próxima
+  pessoa de travar no mesmo lugar. Mande o `.npy`, a entrada do `catalogo.json`, a versão do programa, o sistema e a
+  escala do monitor. ⛔ Antes, olhe a foto: a janela do PROGRAMA pode ir; nome de projeto, de arquivo, de pessoa ou de
+  máquina dentro dela NÃO. Pinte essa linha com a cor do fundo. Quando a janela é reconhecida pelo título (`so_titulo`),
+  a foto só guarda a forma, e apagar a linha não muda nada.
 
 ## ⭐⭐ O modelo certo para cada parte
 

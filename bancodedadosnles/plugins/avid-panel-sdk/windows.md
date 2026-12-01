@@ -912,3 +912,99 @@ tela). A API descreve o projeto 50p como `type: "Custom"`. Causa `pendente`. Con
   mostra. `confirmado`. Quem decide "o projeto existe?" olhando só `Documents\Avid Projects` erra quando o editor mudou
   a Location — o Ciclo Assist pedia formato para CRIAR um projeto que estava na lista (`avid/abrir._location_do_mcstate`).
   ⚠️ Encerrar o MC à força NÃO atualiza o `MCState` (ficou o projeto anterior). Mac: `pendente`.
+
+
+## 🆕 16. Os diálogos MODAIS do MC lidos POR DENTRO (Frida no Qt) — `confirmado` (2026-11-30, MC 2024.6 Ultimate, Windows 11)
+
+**O problema:** o MC é Qt e não tem UIA (`qwindows.dll` sem acessibilidade): de fora só se vê o TÍTULO da janela
+(e o aviso de teclado, a barra de carregar e o menu aberto têm o mesmo título "AvidMediaComposer"). O texto e os
+botões de um modal só saíam pela FOTO — e com o modal aberto a API gRPC fica muda (`skills/piloto`).
+
+**O método (REA, Frida anexado ao processo vivo, sem reiniciar o MC):** `Qt5Widgets.dll` exporta (MSVC x64):
+- `?setVisible@QDialog@@UEAAX_N@Z` — com `a[1] & 1`, o diálogo vai APARECER (pega modal e não modal);
+- `?exec@QDialog@@UEAAHXZ` — é MODAL (o laço do `exec` prende a thread principal: é por isso que a API cala);
+- `?done@QDialog@@UEAAXH@Z` — fechou, e o `int` é o resultado (1 = aceito / OK);
+- leitura: classe = `vtable[0]` (`metaObject`) → `Qt5Core!?className@QMetaObject@@QEBAPEBDXZ`; título =
+  `?windowTitle@QWidget@@QEBA?AVQString@@XZ` chamada como `(this, &retorno)`; `QString` do Qt5 = ponteiro para
+  `QArrayData {int ref; int size; uint alloc; qptrdiff offset@+16}`, texto UTF-16 em `d + offset`;
+  filhos = `QObject+8` (`d_ptr`) → `QObjectData+24` (`children`, `QListData::Data {ref, alloc, begin@+8, end@+12,
+  array@+16}`); em cada filho cuja classe tem `Label` → `?text@QLabel@@…`, `Button|CheckBox` → `?text@QAbstractButton@@…`.
+
+**Medido:** Help › About → `mostrou` (classe `MCAboutDialogQt`, título, 9 rótulos inteiros, botões
+`["Clear Bin Memory", "OK"]`) em ~0,1 s, `exec (modal)`, e no clique em OK `fechou` com `resultado 1`. O MC seguiu
+respondendo; sessão desanexada no fim (nenhum `frida` vivo).
+
+**Para que serve:** o vigia de modais do piloto/produto deixa de depender de foto + modelo para SABER o que está na
+tela: nome da classe e textos exatos (o catálogo passa a casar por texto, não por imagem), e o `done` diz qual botão
+fechou. ⬜ Próximo: (1) o aviso de teclado e o "Leave the application?" — são `QMessageBox`? (2) responder POR
+DENTRO (`QAbstractButton::click()` no botão certo, na thread da GUI) em vez de clicar na tela; (3) diálogo nativo do
+Windows (`#32770`, seletor de arquivo) NÃO passa pelo `QDialog` — fica com o caminho de fora. ⚠️ Frida em produção
+é pesado (`transversal/ferramentas-de-desenvolvimento.md`): isto é instrumento de desenvolvimento até decidir.
+Mac `pendente` (MC 25.12 é Qt 6; o gadget já anexa — o layout do `QString` muda no Qt 6).
+
+
+## 🆕 17. As janelas da ABERTURA do MC, em ordem, e a resposta sem foco — `confirmado` (2026-11-30, MC 2024.6 Ultimate trial, Windows 11, 1 monitor 100 %)
+
+Do lançamento ao projeto (três aberturas medidas, as mesmas janelas):
+
+| ordem | título (exato) | tamanho | o que é | resposta |
+|---|---|---|---|---|
+| 0 | `AvidMediaComposer` | 318×247 | um instante, sem desenho (foto preta) | nada |
+| 1 | `Avid Media Composer Activation` (sem dono) | 538×423 | trial: "You have N days remaining…" — Trial Mode JÁ marcado | **Continue** (fração 0,872 · 0,939) |
+| 2 | `Avid Media Composer` | 626×120 | "In order to continue, you must connect to the internet to maintain your license" | **OK** (0,356 · 0,767) |
+| 3 | `Avid Media Composer Ultimate` | 680×492 | splash | esperar |
+| 4 | `Select Project` (com dono) | 1082×759 | — | o projeto pelo teclado |
+| 5 | `AvidMediaComposer` | 518×190 | teclado: "It is recommended that you activate the Keyboard Setting…" (nasce com o 1º FOCO) | **Don't warn me again** (0,597 · 0,816) |
+| 6 | `Avid Media Composer` | 876×117 | "This volume has not yet been mounted…" | **Mount All Volumes** (0,385 · 0,786) |
+| 7 | `AvidMediaComposer` | 402×125 | "Reading \"<usuário> Settings\"" + barra | esperar |
+| 8 | `Avid Media Composer` | 350×155 | "You cannot open bins in the trash. Move the bin out of the trash…" (bin na lixeira do projeto) | **OK** (0,5 · 0,839) |
+
+- ⭐ **Clique por MENSAGEM** (`PostMessage` `WM_LBUTTONDOWN/UP` à filha sob o ponto) responde a TODAS, sem foco e com
+  outra janela por cima. A tecla por mensagem (Tab) NÃO andou no aviso de teclado.
+- ⛔ **A edição entra no título da principal**: `Avid Media Composer Ultimate  - <projeto>` (dois espaços). Quem lia só
+  `Avid Media Composer  - <projeto>` não via o projeto aberto (o `abrir` do Ciclo Assist esperou 300 s à toa).
+- ⛔ Três títulos para nove janelas: o título não basta. O Ciclo Assist reconhece pela foto da janela (PrintWindow, cinza,
+  sem a barra de título, só escala de monitor) — `cicloassist/avid/avisos.py`.
+
+## 🆕 18. `LinkFile` para bin com caractere NÃO ASCII no caminho = "Bin not found" — `confirmado` (2026-11-30, MC 2024.6 Ultimate, Windows)
+
+A Carta montava a `_MIDIAS` em `CARTA ABERTA · 155600/CARTA ABERTA · 155600_MIDIAS.avb` (ponto médio U+00B7): a bin existia
+no disco, criada pelo próprio `CreateBin`, e TODO `LinkFile` para ela voltou `"Bin not found. Bin: …"` (ErrorType 9). O
+mesmo arquivo para `PROVA ASCII/PROVA_ASCII_MIDIAS.avb` achou a bin. É a mesma leitura MacRoman do UTF-8 já medida no
+CAMINHO DO ARQUIVO (acento/cedilha → "cannot be linked", ErrorType 66, 2026-10-18): vale também para o caminho da BIN.
+⇒ Nome de bin/pasta que o app cria no MC: só ASCII. No Mac (MC 25.12) o "·" passava. Ciclo Assist `arrasto_saida.PREFIXO_DE_TRABALHO`:
+PRODA_CORTE.00.2 pelo "Importar para o Media Composer" foi de 30 para 13 offline. Restam 6 MXF OP-Atom de ÁUDIO gerenciados
+(`…A01/A02.…mxf` em `MXF\1`, `MXF\2`, `MXF\0100000001`) que o `LinkFile` recusa ("cannot be linked") — `pendente`: trazê-los
+como mídia gerenciada (pelo MobID) em vez de linkar. ✅ Resolvido no mesmo dia: eram masters com DUAS cópias de arquivos (`protocolos/avb/escrita.md`, CORRIGE de
+30/11) — pela outra cópia vieram; a PRODA_CORTE ficou com 7 offline, só os caminhos com acento. E esses 7 também: o `CreateClips` aceita o nome com acento
+(o `LinkFile` não) — com o master lido do próprio MXF, a PRODA_CORTE chegou ao MC com **0 offline**.
+
+## 🆕 19. O MC 24.6 (Windows) NÃO tem `GetListOfWindows` — `confirmado` (2026-11-30, MC 2024.6 Ultimate)
+
+`GetListOfWindows` → "não existe nesta versão" (`McApiNaoImplementado`). No Mac 25.12 ela existe e dá o nome de cada janela
+de bin com "* " na MODIFICADA — o que achava em uma pergunta a bin que acabou de receber um AAF arrastado. Sem ela, quem
+procura um item recém-chegado lê as bins ABERTAS uma a uma (`GetListOfBinItems` ~0,8 s cada; 56 abertas = 49 s), e o
+`GetBins` não diz qual mudou (só `absolute_path`). ⇒ o prazo cresce com as bins abertas e a busca não recomeça do zero.
+E as janelas de bin SOLTAS se chamam "Bins.N" no Windows (o nome da bin não está no título): não servem de pista.
+Ciclo Assist `carta/arrasto_saida._trabalhar`: o arrasto da PRODA_CORTE achou o envelope em ~20 s e montou em 92 s, 0 offline.
+
+## 🆕 20. Um aviso MODAL no meio de uma chamada da API: ela espera o aviso — `confirmado` (2026-11-30, MC 2024.6 Ultimate)
+
+`OpenBin("Trash/C04.avb")` (bin na lixeira do projeto) abre "You cannot open bins in the trash…" [OK] e a chamada NÃO volta
+até alguém responder (com a vigia respondendo, voltou em 5,2 s com `Completed`). É o mesmo padrão do `GetAppInfo` mudo com
+um diálogo aberto: a API não diz que há um aviso — quem chama espera o prazo. ⇒ uma vigia das janelas do MC enquanto a
+chamada roda (Ciclo Assist `avid/avisos.vigiando`: o conhecido respondido, o desconhecido dito em ~2 s com a foto).
+⚠️ Nesse aviso o clique por MENSAGEM às vezes não pega (1 de 2): a reserva é o foco + clique real.
+
+## 🆕 21. "Audio Start-Time Options" respondido sem o editor — `confirmado` (2026-11-30, MC 2024.6 Ultimate, Windows, 1080p/23.976)
+
+O `LinkFile` de um BWF com start time FICA PENDURADO até a resposta (o mesmo desenho de 2021, `ativar-no-2021-ftf.md`).
+Medido hoje: título PRÓPRIO "Audio Start-Time Options" (382×239, habilitada); a lista "Select ▾" tem, em ordem,
+**Select · 23.98 · 24 · 25 · 29.97 DF · 29.97 NDF · 30 DF · 30 NDF** (sem 50/59.94/60); OK e OK to All CINZA até a escolha;
+escolhida a taxa, File TC/Start TC aparecem (ex. 09:59:26:00 (24)).
+- ⛔ A lista é um botão de menu do Avid: por MENSAGEM não abre; com a lista FECHADA, digitar "23" não escolhe.
+- ⭐ Com FOCO: o clique real abre um popup (`…QWindowPopup…`, 97×198) **sem item destacado**; a 1ª seta para baixo destaca
+  o 1º item ("Select" — visto pelo autor), então o item `i` (0 = Select) pede **i + 1 setas** + Enter. Depois o clique real
+  em OK to All (fração 0,477 · 0,900). Resposta inteira em ~2,3 s; o `LinkFile` voltou em 4,5 s.
+- ⛔ A TAXA DO PROJETO tem de ser lida ANTES: com o aviso na tela a API está muda. Ciclo Assist `avid/avisos.py`
+  (`_responder_start_time`, `taxa_da_lista`; a vigia lê `projeto()` ao começar).

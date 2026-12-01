@@ -1110,3 +1110,22 @@ está compilado naquela build (símbolos/strings). (4) O **Windows** (`AvidRemot
 injeção é mais invasiva que o gRPC (pasta do sistema, visto com desconfiança por TI) → o ARO como **ponte/plano B** para
 versões antigas e para os buracos (a seleção), com o gRPC como caminho principal no MC moderno (filosofia da família:
 REA e injeção como ferramenta de desenvolvimento, não a peça central do produto). O passo 2 já é o protótipo da tese.
+
+
+## 🆕 ⭐⭐ Arrastar UM ARQUIVO de um app WebView2 (Tauri) para a bin do MC e o Premiere — `confirmado` (2026-11-30, Windows 11, MC 2024.6, Premiere 26.5.2)
+
+O par do lado Mac (o AAF-envelope arrastado da janela da Carta, `NSDraggingItem` com o `NSURL`): no Windows a página
+http também não entrega arquivo, e o WebView2 é OUTRO processo — o mouse dentro dele não passa pela janela do app.
+- **Ver o gesto:** gancho de mouse de BAIXO NÍVEL (`WH_MOUSE_LL`) instalado na thread da interface do app (ela tem o
+  laço de mensagens): `WM_LBUTTONDOWN` com a janela do app sob o ponteiro (`GetAncestor(WindowFromPoint, GA_ROOT)`) e o
+  movimento passando de `SM_CXDRAG/SM_CYDRAG`. Nada demorado dentro do gancho: só agendar na thread da interface.
+  ✅ O gancho vê também o `SendInput` do piloto (o teste é pilotável).
+- **Perguntar à página:** `ICoreWebView2::ExecuteScript("window.<var> || ''")` (o resultado vem em JSON).
+- **Arrastar:** `SHCreateItemFromParsingName(arquivo)` → `IShellItem::BindToHandler(BHID_DataObject)` (o mesmo objeto
+  de dados que o Explorer arrasta: `CF_HDROP` + a lista do shell, com a imagem do arquivo) → `SHDoDragDrop(…, NULL,
+  DROPEFFECT_COPY)` FORA do tratador do WebView2 (o laço é modal). O `windows` crate engole o sucesso
+  `DRAGDROP_S_DROP` (0x40100) no `Ok`: ligar a função crua para saber se o alvo aceitou.
+- **Medido:** bin SOLTA do MC 24.6 aceitou (`hr 0x40100`, efeito COPY) e IMPORTOU o AAF na bin (a sequência-envelope
+  apareceu); o painel Project do Premiere 26.5.2 aceitou igual e importou. ⚠️ A janela de origem também é ALVO de
+  arrasto (`RegisterDragDrop`): durante o próprio arrasto ela tem de recusar, senão o arquivo cai de volta nela.
+- Implementação: Ciclo Assist `app/src-tauri/src/arrasto_saida_win.rs`. Mac: `arrasto_saida_mac.rs` (acima).

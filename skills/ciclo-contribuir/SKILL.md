@@ -14,6 +14,9 @@ when_to_use: Quando se descobriu algo que vale para outras pessoas (uma versão 
   `<pasta da mídia>`, `<projeto>`); e-mails; nomes de arquivo que identifiquem o trabalho.
 - Mídia, projeto de NLE e foto de tela de trabalho real **não vão**. Se o caso precisa de um arquivo, reproduza-o com
   uma receita do laboratório (skill `ciclo-laboratorio`) e mande a receita.
+- ⭐ Exceção que VAI: a foto de uma **janela de aviso do programa**, ensinada à vigia do app (o `.npy` e a entrada do
+  `catalogo.json`; ver "As janelas de aviso" no `AGENTS.md`). Antes, apague da foto qualquer nome de projeto, arquivo,
+  pessoa ou máquina, pintando a linha com a cor do fundo. Abra a foto e confira com os olhos, além da varredura.
 - Diga o que se mediu, como, com que confiança (`confirmado` / `inferido` / `hipotese`), em que versão do programa e em
   que sistema. O que não se mediu é dito como não medido.
 

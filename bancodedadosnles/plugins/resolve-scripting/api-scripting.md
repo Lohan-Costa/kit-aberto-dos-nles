@@ -1047,3 +1047,41 @@ Medido no Studio 21.1 (Mac), projetos de laboratório "LAB RELINK WAV PRODA 3" e
   (`123456__xxA01.1A2B3C4D5E6F7.mxf` — nome truncado + hash, `protocolos/mxf/README.md` armadilha 4), e o rótulo saía
   `…mxf.wav`: o religar por nome nunca acharia. Essência gerenciada não dá nome de original; o nome vem do reel ou do
   clipe. Confiança: `confirmado` (1 caso).
+
+## 🆕 Legendas SRT, burn-in, H.264 e o fim do script — relato de um colaborador (PR #5 do kit, 2026-11-27; NÃO reproduzido no lab)
+
+Medido pelo colaborador no Studio **21.1.1.10** (macOS 27.2.1, M2 Ultra, Python 3.9.6 do sistema) num longa real (~107 min,
+1998×1080 24p, três SRTs de ~1.200–1.400 legendas) e, no complemento, no **21.2.0.5** com **mídia sintética** (ProRes 10 s
+24p TC 01:00:00:00, WAV, SRT de 2 legendas). Aqui conta como `inferido` até rodar no laboratório (falta a receita).
+Relato inteiro: `contribuicoes/2026-11-27-resolve-2111-legendas-render/` no kit (com `negrito_srt.py` e o esqueleto
+`legenda_na_timeline.py`).
+- **SRT pela API cai no FIM do conteúdo da timeline** (+ o início do 1º evento): `ImportMedia([".srt"])` → item
+  `Subtitle`; `AppendToTimeline([{"mediaPoolItem": srt}])` cria a trilha de legenda, e o `recordFrame` (com `trackIndex`)
+  é IGNORADO — no 21.1.1 e no 21.2. No 21.1.1, com `startFrame`+`endFrame`+`recordFrame` o Resolve FECHOU (1 vez; no
+  21.2, 1 tentativa sem queda).
+  - Contorno 1 (21.1.1; 3 timelines, 3.885 legendas, 0 diferença de tempo): timeline VAZIA (`CreateEmptyTimeline` +
+    `SetStartTimecode`, ou `DuplicateTimeline` de uma estilizada e apagar os itens) → o SRT PRIMEIRO (cai no início + 1º
+    evento) → depois vídeo e áudio com `recordFrame`.
+  - ⭐ Contorno 2 (21.2, sintético): `Timeline.MoveItems(legendas, {"startFrame": início + 1º evento})` (existe desde o
+    21.1.2 pelo changelog) → `True`, as legendas no lugar, o vídeo intacto. `TimelineItem.SetPosition({"startFrame": n})`
+    também move uma legenda; `GetPosition()` dela dá `{'trackType': 'subtitle', 'trackIndex': 1, 'startFrame': …}`.
+  - O `endFrame` é EXCLUSIVO também aqui (0..240 → 240; confirma o §1).
+- **Estilo da trilha de legenda: a API não lê nem escreve.** `Project.DuplicateTimeline` leva o estilo (pixel a pixel).
+  Preset só pela interface: Inspector › aba Track › menu "…" › "Save Track as Preset…"/"Import Preset…"; o Export grava
+  um `.preset` binário (208 bytes, cabeçalho `PresetType: SubtitlePreset`). No Mac o "…" é pop-up: o piloto precisou de
+  controle de tela inteira (clique em segundo plano recusado). O `.pyi` do 21.2 não tem API de preset de legenda.
+- **`<i>` sem `<b>` perde o Bold da trilha** (Arial Bold → Italic de peso normal); `<b><i>…</i></b>` sai Bold Italic.
+  Contorno: cópia do SRT com `<b>` em toda legenda (`negrito_srt.py`).
+- **Burn-in:** `SetRenderSettings({"ExportSubtitle": True, "SubtitleFormat": "BurnIn"})` (`'EmbeddedCaptions'` e
+  `'SeparateFile'` são os outros valores pelo `.pyi`).
+- **H.264: `VideoQuality` numérico = "Restrict to N Kb/s", um TETO**, não taxa fixa: com 10000 sem multi-pass (encoder de
+  hardware), o filme inteiro deu 9,93–9,96 Mbps, mas 60 s escuros deram 1,6 Mbps; `"MultiPassEncode": True` → 10,0 Mbps
+  no trecho, render bem mais lento. AAC sem bitrate definido saiu 320 kbps/48 kHz.
+- **A Output Track do áudio do render não tem chave na API** (nem no `.pyi` do 21.2): o job herda a escolha ATUAL da
+  página Deliver. Master com 4 trilhas: "All Timeline Tracks" na interface + "Update Job".
+- **SIGSEGV ao sair do script externo (21.1.1):** código 139, `EXC_BAD_ACCESS` na thread `RemoteApp` de `fusionscript.so`
+  durante os finalizadores; nada no projeto. Contorno: `sys.stdout.flush(); os._exit(0)`. No 21.2, 6 execuções sem o
+  contorno saíram limpas (`inferido`: parece corrigido).
+- ⭐ **Documentação da API no 21.2:** em `Developer/Scripting/`, o `README.txt` virou `README.md` + `CHANGELOG.md` (20.0 →
+  21.2) + **`DaVinciResolveScript.pyi`** (os tipos, com os métodos e as chaves dos dicionários) — fonte para conferir
+  chave de render e método antes de medir.

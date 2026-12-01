@@ -4,6 +4,41 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-11-30 — o Windows de ponta a ponta, e os avisos que não param mais o trabalho
+
+- **Corrigido:** levar uma timeline da Carta para o Media Composer no Windows deixava 30 mídias offline com o arquivo
+  no disco. Eram três causas, todas consertadas: o nome da pasta de trabalho tinha um caractere que o MC do Windows lê
+  errado; a mídia do próprio Avid com DUAS cópias no disco era pedida pela cópia que o MC não usa; e o índice de mídia
+  atrasado escondia arquivos (com acento no nome) que o MC aceita. Agora o corte de um curta (866 planos) chega com
+  0 offline — pelo botão e pelo arrasto.
+- **Adicionado:** o app responde sozinho às janelas que o Media Composer abre no caminho — a do trial, a da licença,
+  a do teclado, a de volume não montado, a de bin na lixeira e a da taxa do áudio ("Audio Start-Time Options": a taxa
+  do projeto + OK to All) —, desde que o programa abre e durante as operações longas. A janela que ele não conhece
+  vira uma foto e um aviso na hora ("responda na tela dele"), em vez de o trabalho parar calado até um prazo estourar.
+- **Adicionado:** o mesmo para o Premiere: o render e a abertura de projeto aparecem como andamento (com a porcentagem
+  que o próprio Premiere mostra), e as perguntas (salvar ao fechar, apagar os renders) nunca são respondidas pelo app —
+  ele avisa você.
+- **Adicionado:** as fotos dessas janelas vão junto com o app. O `AGENTS.md` ensina o seu Claude a reconhecer cada
+  uma, a ensinar à vigia uma janela que ela ainda não conhece e a devolver essa janela ao kit, sem nome de projeto ou de
+  pessoa na foto. Cada janela catalogada poupa a próxima pessoa de travar no mesmo lugar.
+- **Adicionado:** o cursor do Ciclo Assist. Quando o app age na tela, uma seta verde-água com o nome dele mostra onde
+  — andando com movimento suave, entrando e saindo com animação —, sem tomar o seu mouse. O contorno verde-água de
+  "piloto em ação" também entra e sai com animação.
+- **Mudado:** as janelas do Premiere voltam ao painel Project no fim da importação, sem mouse e com o Premiere atrás.
+- **Adicionado no banco:** a sequência de janelas da abertura do MC no Windows; o MC 24.6 lendo nomes com acento
+  errado também no caminho da BIN; o "segundo mouse" de programas de acesso remoto é desenho + entrada no mesmo cursor
+  (o Windows tem um cursor só); os diálogos do Premiere vistos de fora (o progresso no título).
+- **Problema conhecido (máquina):** num notebook com placa de vídeo modesta, a análise automática de IA do Premiere
+  2027 (vem LIGADA numa instalação nova) derrubou o Windows com tela azul. Desligue em Preferences › Media Analysis &
+  Transcription antes de importar.
+- **Adicionado no banco**, contribuição de [@marcelodaros](https://github.com/marcelodaros): o pan do clipe no
+  Media Composer (o centro é 16384, e o clipe sem pan gravado segue o pan padrão de quem abre a timeline — para mandar
+  ao músico, grave o pan) e, no Resolve 21.1/21.2 pela API, a legenda SRT que cai no fim da timeline (e como pô-la no
+  lugar), o negrito perdido no itálico, a legenda queimada, o "Restrict to" do H.264 e a trilha de áudio do render que
+  a API não escolhe. Os relatos inteiros estão em `contribuicoes/` (ainda sem reprodução no laboratório).
+- **Mudado:** o crédito nas "Últimas atualizações" agora é um só para todo mundo — "contribuição de @…" —, inclusive
+  para quem mantém o kit. O kit é de quem contribui.
+
 ## 2026-11-29 — a timeline do Media Composer inteira no Premiere 2023
 
 - **Adicionado:** a espera do Premiere com porcentagem real. Quando o Premiere importa uma timeline ele parece travado
@@ -25,11 +60,15 @@ começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atu
 
 ## 2026-11-25 — o primeiro retorno da comunidade
 
+Contribuição de [@marcelodaros](https://github.com/marcelodaros) (Marcelo Daros): os relatos de 24 e 25/11 —
+o diagnóstico num Mac Intel, o Resolve Studio 21.2 e o ffprobe 9.0.2 — trouxeram as correções abaixo.
+
+
 - **Corrigido:** a bancada do Media Composer roda no Mac (a API: preset, export, import, montar sequência). O cliente da
   API vem do app aberto (`ciclo-assist-kit-nle`, clonado dentro do kit); abrir o programa e criar projeto pelo piloto
-  segue só no Windows, e a bancada diz isso em vez de quebrar.
+  segue só no Windows, e a bancada diz isso em vez de quebrar. (Achado por @marcelodaros, num Mac Intel.)
 - **Corrigido:** um teste do laboratório lia o ffprobe em CSV e falhava com o ffprobe 9.0.2, que repete a linha do
-  stream; agora lê em JSON.
+  stream; agora lê em JSON. (Achado por @marcelodaros.)
 - **Adicionado:** crédito para quem colabora. Antes de enviar uma contribuição, o seu Claude pergunta se você quer
   aparecer (o @ do GitHub ou um nome) ou ficar anônimo; quando ela entra no kit, a página mostra "com a colaboração
   de…" ao lado da mudança.

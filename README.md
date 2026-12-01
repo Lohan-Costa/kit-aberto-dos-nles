@@ -63,10 +63,10 @@ A seção "Últimas atualizações" da página lê o histórico deste repositór
 `corrigido:` ou `mudado:` (aceitos também `feat:` e `fix:`) — seguido de uma frase para quem edita. O resumo por versão
 fica em `NOVIDADES.md`.
 
-**Quem colabora é creditado, se quiser.** Quando uma contribuição de fora entra no kit, o envio leva uma linha
-`Crédito: @usuario` (ou o nome que a pessoa escolheu) e a página mostra "com a colaboração de…" ao lado da mudança; o
-`NOVIDADES.md` cita também. Quem preferir fica anônimo — o Claude de cada pessoa pergunta antes de enviar (skill
-`ciclo-contribuir`).
+**Quem contribui é creditado, se quiser — todo mundo do mesmo jeito, quem mantém o kit inclusive.** O envio leva uma
+linha `Contribuição: @usuario, @outro` (ou o nome que a pessoa escolheu) e a página mostra "contribuição de…" ao lado
+da mudança; o `NOVIDADES.md` cita também. Quem preferir fica anônimo — o Claude de cada pessoa pergunta antes de
+enviar (skill `ciclo-contribuir`; o relato traz a linha `Crédito:`, que a página também lê).
 
 ## Licença
 

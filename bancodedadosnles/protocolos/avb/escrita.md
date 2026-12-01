@@ -712,6 +712,31 @@ canais da trilha e o `_TRK_CLIP_G=1` na track marcam o clip-gain ativo. Unity (2
   timeline, dois triângulos ligados por uma linha) precisa estar ativo. ⛔ Sem o Volume ligado o 6131 volta
   "Completed" e não grava NADA.
 
+### PAN do clipe — `PanVolumeEffect.pan` (relato de um colaborador, PR #4 do kit, 2026-11-27; NÃO reproduzido no lab)
+
+Confiança: `confirmado` **pelo colaborador** numa sequência real (MC 24.12.6, macOS 26 Intel, pyavb; 37 trilhas de
+áudio, 2.423 clipes); aqui conta como `inferido` até a receita sintética do laboratório (falta: som direto + FX +
+trilha, pares estéreo, clipes mutados). Relato inteiro: `contribuicoes/2026-11-27-avid-audio-para-trilheiro/` no kit.
+- **`pan = 16384` com `pan_set=True` é o CENTRO ("MID" do Audio Mixer)**: o Mixer gravou isso em 1.793/1.793 clipes de
+  som direto; numa varredura de 120 bins de outro projeto, 18.532 clipes com `pan_set=True`, todos 16384. ⬜ L100/R100 e
+  a escala inteira (0…32768?) não medidos. `pan_set=False` também traz 16384 — é o padrão do campo e NÃO vale.
+- ⭐ **Clipe sem pan gravado segue o "Default Pan" do Audio Setting do USUÁRIO** (`<user> Settings.xml`, `AUDI
+  defaultPan`; `0` ⇒ ímpar = L, par = R, inferido pelo Mixer). ⇒ a mesma timeline "sem pan" muda conforme quem abre;
+  para entregar (ao músico), o pan tem de ir GRAVADO no clipe.
+- **Set Pan On Track – In/Out** (menu ☰ do Mixer, modo Clip; no 24.12 Mac sem "Global") embrulha o `SourceClip` puro
+  (250 casos) e o `Selector` (8) num `PanVolumeEffect` novo, sem mexer no mute (1.007 mutados iguais antes e depois).
+  O Option-clique no knob (→ MID) NÃO propaga às trilhas selecionadas; trilha sem clipe sob a agulha não tem knob.
+- **`Selector` com UM clipe só, selecionado, NÃO é mute** (o mute é o `Selector` com o `Filler` selecionado — §estruturas).
+- **Mover clipe de trilha sem desmontar a sequência:** na origem o clipe vira `Filler` do mesmo tamanho (transição entre
+  dois Fillers sai, os Fillers se juntam); no destino corta-se só o Filler que o contém. Crossfade entre um clipe que fica
+  e um que sai vira fade-out + fade-in do mesmo tamanho e cutpoint. Remontar a trilha inteira desmontava crossfades.
+- ⚠️ **pyavb `copy()` de mob com AudioSuite** (`ASPIPlugin`) quebra: `ASPIPlugin.__init__() missing … 'root'` (o
+  `from_name` chama `__init__` sem argumento). Contorno: monkeypatch com `root=None` (`organizar_audio.py` do relato).
+- Piloto no Mac (MC 24.12): o clique sintético no seletor de trilha da TIMELINE não liga a trilha (3 tentativas); o botão
+  de trilha do Audio Mixer liga, e a timeline acompanha. `ExportFile` AAF para pasta temporária: "Completed" e nenhum
+  arquivo (reforça: não medir pelo `ExportFile`); para pasta inexistente, "Can't find destination directory.".
+  `LoadMobsIntoViewer` da sequência que já está no Record: "Some mobs was skipped.", sem diálogo.
+
 ### TÍTULO — texto do Avid Titler+ (blob AVUP) (confirmado a extração; reconstrução AVB pendente)
 Ver `dados/titler-texto.json`. O `OperationGroup 'Avid Titler+ Legacy'` (V3 = sub-seq 2 do NestedScope)
 guarda o texto de cada caixa no parâmetro **`Text Box Text`** como blob **AVUP** (`'PUVA'` após um UUID
@@ -1759,8 +1784,18 @@ Medido no Ciclo Assist (C4, a Carta → MC; `prproj_avid.gerenciados`/`trazer_ge
 - ⛔ **confirmado** — ele traz **TODO master do banco de mídia que usa os arquivos pedidos**, não só um: 1 arquivo → 2
   masters; os 211 arquivos da PRODA_CORTE → **931 masters** (17 versões do mesmo clipe sobre os mesmos arquivos). Quem usa
   tira da bin os que não pediu (o Conformar: `_so_os_pedidos`, pelo MobID).
-- ⛔ **confirmado** — um master cujos arquivos o MC não monta (PRAIA 03-04 001: 3 OP-Atom indexados no `.pmr` sob ele) não
+- ⛔ **confirmado** — um master cujos arquivos o MC não monta (LOCACAO 01-02 001: 3 OP-Atom indexados no `.pmr` sob ele) não
   vem nem pela pasta inteira (dos 5 masters da pasta, vieram 4) nem pelo `LinkFile`: é a mídia, não a chamada.
+  ⭐⭐ **CORRIGE (2026-11-30, MC 24.6 Windows):** não era a mídia — o master tinha DOIS conjuntos de arquivos com o MESMO
+  MobID (`MXF/0100000001/O CRUZAMENA0n.6AEB…` e `MXF/1/A0n.E71DCA0…`), e o banco de mídia do MC o associa a UM deles: pela
+  cópia pedida o `CreateClips` responde **Completed e não cria nada**; pela OUTRA, o master vem com o MobID certo. O mesmo
+  com o 47 SFX-LAB (`MXF/1` × `MXF/2`) e o 29 SFX-AMBIENTE (duas cópias na MESMA `MXF/2`). Regra: master que não veio →
+  tentar as outras cópias do mesmo MobID (o `.pmr` de todas as pastas/volumes) antes do `LinkFile`. Conformar
+  `prproj_avid._pelas_outras_copias`: PRODA_CORTE pela Carta 13 → 7 offline (os 7: caminho com acento).
+  ⭐⭐ **E o acento (2026-11-30, MC 24.6 Windows):** o `CreateClips` ACEITA arquivo com acento no nome (`…Brühe…`,
+  `PassCar…`, `SALÃO DRONE…`: os 3 vieram com o MobID certo), onde o `LinkFile` recusa. Eles iam ao link porque o `.pmr`
+  da pasta não os listava (índice atrasado) — com o master lido do PRÓPRIO MXF (`pmr._ler_do_arquivo`), entram como
+  gerenciados. PRODA_CORTE pela Carta: **0 offline** (866 planos, 109 masters online).
 - ⭐ Resultado: a PRODA_CORTE.00.2 (866 planos) na bin em **~60 s** (antes, com o `LinkFile` de cada OP-Atom, 234–568 s).
 - ⛔ **"Drive preenchido" NÃO é online** (`GetMobInfo`): o master offline que o pyavb escreve mostra Drive "AVB-MEDIA",
   volume que não existe. Online = o Drive é um dos volumes do `GetMediaVolumeList`.
@@ -1790,7 +1825,7 @@ recria em volta do clipe novo (`efeito_de_bruto`, entry `"bruto"` do `translate`
   que o MacRoman não tem — e o `encode` estoura (`'charmap' codec can't encode`).
 - ⛔ No Conformar, o master offline com esse nome era PULADO (`build_offline_masters`, só um `print`) e o plano dele
   virava **vazio** na timeline, sem aviso: 4 mídias / 4 planos na PRODA_CORTE pela Carta (dois em A9/A10 com D-Verb).
-- Os 4 eram **UTF-8 lido como Latin-1** antes de chegar à bin ("PATÃ\x83O" = "PATÃO", "Carâ\x80¦" = "Car…"):
+- Os 4 eram **UTF-8 lido como Latin-1** antes de chegar à bin ("SALÃ\x83O" = "SALÃO", "Carâ\x80¦" = "Car…"):
   `s.encode("latin-1").decode("utf-8")` desfaz quando a volta é exata. O que ainda não couber no MacRoman vira "_" —
   o master SEMPRE entra (`avb_export.media_bin.nome_para_bin`). ⬜ De onde vem a dupla leitura na Carta: não medido.
 

@@ -45,6 +45,12 @@ estão na bin:
 
 - **`app.project.createNewSequenceFromClips(name, [firstItem], targetBin)`** — cria a sequência
   HERDANDO settings (resolução/fps) do 1º clipe. Adiciona o clipe (esvazie as tracks depois).
+  ⛔⛔ Quem usa essa sequência como MOLDE e escreve a timeline nela tem de reescrever o `FrameRect` do
+  `VideoTrackGroup` (e `MZ.Sequence.PreviewFrameSize*`) com o quadro do PROJETO de origem: senão a timeline fica do
+  tamanho do 1º clipe de imagem. A sequência do Avid NÃO guarda o próprio quadro — ele vem do projeto do MC
+  (`GetOpenProjectInfo` → `raster_width/height`). Medido: curta 1920×1080 com a 1ª câmera 2K DCI chegou
+  **2048×1080** no Premiere 23.6 (Ciclo Assist, arrasto da Carta, 2026-11-29); com o quadro do projeto, 1920×1080
+  no 26.5.2 Windows (2026-11-30). `confirmado`.
   Funciona no 25.6.5.
 - **`videoTracks[i].overwriteClip(projectItem, tempoEmSegundos)`** — posiciona o item da BIN na
   track `i`, no tempo em **SEGUNDOS** (float; `frames/fps`). **Não reimporta.**
@@ -920,9 +926,32 @@ Investigado com o REA (Frida anexado ao 23.6 vivo + `sample` do macOS + `lsof`),
   o `PProHeadless` que não existia antes da chamada.
 - ⚠️ **Ele NÃO fecha depois** — fica vivo, ocioso (às vezes ~4 % de CPU), 16–550 MB. Um por `importSequences`: 14
   vivos numa sessão do Premiere (todos nascidos depois da abertura dela, 14:02). Se saem com o Premiere: `pendente`.
+- 🆕 **No WINDOWS é o mesmo** (`PProHeadless.exe`; 26.5.2 e 27.0.0, 2026-11-30) — `confirmado`: um nasce no
+  `importSequences` e FICA; ~10 vivos depois de ~10 importações numa sessão e o Premiere degradado (salvar 17 s, importar
+  1 arquivo 22 s, `importSequences` 192 s). Um só, depois de importar a PRODA_CORTE (867 clipes) no 26.5.2, ocupava
+  **~1,3–2 GB**. ⭐ **Sai SOZINHO com o Premiere, uns segundos DEPOIS:** File › Exit do 26.5.2 fechou em 2,9 s com o
+  headless ainda vivo, e ~8 s depois ele já não existia (no 27.0.0 só se olhou aos 2,7 s — vivo; não é prova do contrário).
+  ⛔ **Matá-lo com o Premiere ABERTO não devolve nada:** o Dynamic Link abriu OUTRO na hora (novo PID) e em 20 s ele estava
+  de novo em ~1,9 GB (relendo o projeto) — o mesmo do Mac. Liberar a memória = fechar o Premiere.
 - ⛔ **NÃO matar o do nosso chamado** (medido, 1 vez): SIGTERM no headless depois do retorno ok → o Dynamic Link abriu
   OUTRO na hora (98 % de CPU por ~12 s, 540 MB), e ele RELEU o projeto importado (as mídias da C07 abertas de novo).
   Fechar custa mais que deixar. Jeito educado (fechar a sessão do Dynamic Link): `pendente`.
 - ✅ Em produção (Ciclo Assist `nle/premiere/headless.py`, `Vigia`): a barra do "Importar para o Premiere" anda de
   "1 de 56" a "55 de 56" (0,5 s por leitura) e o relato guarda `pid`, `primeira_midia_s` (~6 s), `conferidas`.
 - ⬜ `pendente`: Windows (sem `lsof` — os handles do processo); 25.x/26.x/27.x (usam o mesmo headless?).
+
+## 🆕 Os DIÁLOGOS do Premiere no Windows, vistos de fora (27.0.0, 2026-11-30) — `confirmado`
+
+Para uma vigia que acompanha a operação sem a API (Ciclo Assist `nle/premiere/avisos.py`):
+- Todo diálogo é `#32770` com filhos "DroverLord - Window Class" (o kit da Adobe) SEM TEXTO legível (`GetWindowText` dos
+  filhos vazio; a UIA da principal só vê painéis sem nome) ⇒ reconhecer pela FOTO (`PrintWindow`) e pelo TÍTULO.
+- ⭐ **Progresso no TÍTULO:** o render é `Rendering : 31.16%` (468×330; dentro: "Rendering 8 of 13 video previews",
+  "Rendering frame 1142 of 9819", o tempo restante, [Cancel]) — a fração sai do título, de graça (109 leituras de 0,3% a
+  99,5% em 78 s). "Open Project"/"Save Project" (506×191: "Opening project: …", barra, [Cancel]) são progresso SEM %.
+- **Decisões** (sem título!): "Save project — Save changes to '<p>.prproj' before closing?" [Save · Don't Save · Cancel]
+  (514×298, a principal desabilitada); "Confirm Delete — … delete all render files … cannot be undone." [OK · Cancel]
+  (613×321, depois de Sequence › Delete Render Files).
+- ⭐ O clique por MENSAGEM (`PostMessage` à filha sob o ponto) responde a esses diálogos sem foco.
+- Abrir um projeto do Mac (mídia em `/Volumes/…`) no 27.0.0 NÃO abriu "Link Media": a mídia ficou offline, sem modal.
+- Os menus pelo id (`WM_COMMAND`) respondem com o Premiere atrás — mas o item fica CINZA conforme o painel em foco
+  ("File › New › Bin" cinza com o foco na timeline depois do render).

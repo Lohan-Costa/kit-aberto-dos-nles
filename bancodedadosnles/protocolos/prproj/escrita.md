@@ -1101,7 +1101,7 @@ dados que temos. Medido (projetos em `MIDIAS DE TESTES/1 PRODUCOES/PRODUCAO-A/SA
 - ⭐ **A Carta (Avid → Premiere) com o offline no lugar, medida no projeto do editor** (`importSequences`): a
   `PRODA_CORTE.00.2` com 95 clipes de 23 sons sem arquivo nesta máquina → 867 clipes, 95 offline no lugar, os 23
   itens entraram com a sequência, os merged não duplicaram; religados 4 sons (53 clipes) → online, no mesmo lugar ao
-  tick; o PATÃO DRONE com o TC 06:14:11:13 exato.
+  tick; o SALÃO DRONE com o TC 06:14:11:13 exato.
 - ⛔⛔ **O nome do PARÂMETRO de efeito é gravado NO IDIOMA do Premiere** (26.0.2 Mac em português, 2026-11-25): o
   `AE.ADBE Text` do gráfico tem "Texto de origem" e "Posição" (no 26.5 Windows em inglês: "Source Text", "Position").
   Código que acha parâmetro pelo `Name` quebra noutro idioma — achar pela forma (o `ArbVideoComponentParam` com

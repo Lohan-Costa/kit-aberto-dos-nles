@@ -390,7 +390,7 @@ serviço), sem o Avid hospedar nada. Medido no 24.6, que esconde o painel não-a
   **MacRoman** (`AÇÃO` → `A√á√ÉO` na mensagem). O MESMO arquivo com nome ASCII linka. Nenhuma forma passou:
   `file:///` com percent-encoding (`ID_FILENAME_SYNTAX`, ErrorType 1000), percent sem esquema, NFD, barras `/`;
   bytes MacRoman no fio → `INTERNAL: Unable to parse request` (o servidor valida UTF-8). Nome curto 8.3 não existe
-  em exFAT (o SSD de trabalho). ⚠️ Matriz: 25.6/25.12 **não medidos** para acento no `LinkFile` — o "PATÃO DRONE"
+  em exFAT (o SSD de trabalho). ⚠️ Matriz: 25.6/25.12 **não medidos** para acento no `LinkFile` — o "SALÃO DRONE"
   que ficou de fora no relink do PRODUCAO-A (25.6, 2026-10-13) pode ser o mesmo defeito. Medir antes de concluir.
 - `CreateSubClip` de um MASTER com `create_new_sequence=True` cria só o subclipe (nenhuma sequência).
 - 🆕 **`LoadMobsIntoViewer` no Source PENDURA o MC** (2026-10-21, projeto DLPC PRODUCAO-A 2024, Composer com Source e

@@ -103,6 +103,20 @@ Baselight caiu ao sair com a FLAPI conectada) e a sessão não viu — "mesmo qu
   `apps.abrir(chave)` ou `env -u LANG -u LC_ALL open -a …` (regra abaixo; matriz de plataforma). Redescoberto TRÊS vezes
   (24/10, 22/11, 23/11) — a de 23/11 porque o `grep --include=*.md` no zsh falhou como glob e a consulta ao banco não rodou.
 
+## ⛔⛔⛔ Um piloto por vez: com o APP pilotando, o terminal só OLHA (autor, 2026-11-30)
+
+Quando um app da família opera a máquina (o `abrir`/`fechar` do MC do Ciclo Assist, um fluxo, um spike que usa o piloto
+do app), o piloto do TERMINAL não age: nada de `frente()`, `devolver_ao_terminal()`, clique ou tecla. Só `janelas()`,
+`fotografar(hwnd)` (PrintWindow: vale coberta) e o log. **Por quê:** medido em 30/11, o `abrir` do app tentava focar o
+aviso de teclado e as minhas fotos (com `frente` + `devolver_ao_terminal`) puxavam o foco de volta ao terminal: "o
+Windows não deixou pôr o aviso na frente", e as duas bordas na tela. Precisa agir? Pare o app antes.
+
+⭐ **Aviso de abertura se responde por MENSAGEM, sem foco** (`maos.msg_clicar`; no app, `cicloassist/piloto/maos.msg_clicar`):
+trial, licença/internet, teclado, volume não montado, bin na lixeira — MC 24.6 Ultimate (trial), 2026-11-30, com o terminal
+por cima. O catálogo do APP (`cicloassist/avid/avisos_do_mc/`, fotos pelo PrintWindow) responde a todos desde o lançamento:
+do zero ao projeto em 53,5 s, US$ 0. ⛔ As fotos do catálogo do piloto (`catalogos/avid`) foram tiradas de jeitos
+diferentes (tela recortada × PrintWindow) e NÃO comparam com a janela de hoje: referência nova = `PrintWindow`.
+
 ## ⛔⛔⛔ Nada age na máquina depois que a pilotagem termina (autor, 2026-11-15)
 
 Vigia, cão de guarda, laço que fecha diálogo: **só existem enquanto alguém pilota** (o Ciclo Assist numa operação, ou

@@ -306,6 +306,14 @@
    "regras": [
     [
      "binario",
+     "cicloassist/avid/avisos_do_mc/*.npy"
+    ],
+    [
+     "binario",
+     "cicloassist/nle/premiere/avisos_do_premiere/*.npy"
+    ],
+    [
+     "binario",
      "modulos/conformar/motor/drp/fairlight_r19_mesa99.bin"
     ],
     [

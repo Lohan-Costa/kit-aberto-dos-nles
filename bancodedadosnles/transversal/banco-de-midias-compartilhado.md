@@ -344,12 +344,12 @@ Medido na D01 da PRODUCAO-A pela Carta Aberta (Ciclo Assist `cicloassist/carta/a
   (nome + duração) e a mídia dá EMPATE de 4. ⇒ agrupar os arquivos de uma OP-Atom pelo UMID de material ANTES de
   casar (um candidato, N arquivos), e separar pela forma: o MXF OP-Atom só conta como forma Avid; o OP1a de câmera
   (Sony, ARRI) é mídia inteira. Depois: 5 WAV → trabalho, 5 OP-Atom → avid, zero empates.
-- ⛔ **CORRIGIDO no mesmo dia:** registrei que o WAV dessa pasta trazia o UMID dos masters da `MXF/0102304031` — **errado**:
+- ⛔ **CORRIGIDO no mesmo dia:** registrei que o WAV dessa pasta trazia o UMID dos masters da `MXF/0100000001` — **errado**:
   li a saída de DOIS laços do `ffprobe` como uma (as linhas com `…2B6B9922…` eram das OP-Atom). Conferido direto: o WAV
   não tem UMID nenhum (só `time_reference`), e a OP-Atom dos convertidos tem OUTRO (`…6505F576…`). Na D01 os WAV casam
   pela régua (nome + duração). O UMID igual continua sendo prova onde existir (cópia da mesma OP-Atom; o MXF de câmera
   visto pelos dois NLEs); UMID diferente não reprova nada (o AMA ganha MobID novo a cada link).
-- O nome na bin (`…PRAIA 03-04/001`, o take renomeado) ≠ o nome de dentro da OP-Atom e do WAV (`…PRAIA 03-04-T001.WAV`):
+- O nome na bin (`…LOCACAO 01-02/001`, o take renomeado) ≠ o nome de dentro da OP-Atom e do WAV (`…LOCACAO 01-02-T001.WAV`):
   a identidade sai da SONDA do arquivo, nunca do nome da bin (o defeito c acima, de novo).
 
 ### f) ⚠️ O limite conhecido da régua de som: UM canal igual e outro trocado passa como a mesma mídia — `hipotese` (só em SINTÉTICO, 2026-11-12, Mac)

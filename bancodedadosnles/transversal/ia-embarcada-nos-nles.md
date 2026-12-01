@@ -51,6 +51,29 @@ instalado depois do app (`ccd-deferred`), pacote `MLModels/AdobeOne`.
 - ⭐ **Nenhum modelo gera texto.** Tudo é vetor e classificação. `confirmado` pela lista.
 - A Adobe declara que a análise é local e não treina com o material. `confirmado` (doc oficial).
 
+### 2.1 🆕⛔⛔ A análise AUTOMÁTICA vem LIGADA numa instalação nova — e derruba a GPU de notebook (2026-11-30, Windows)
+
+Preferences › **Media Analysis & Transcription**: "Analyze all imported media to search for visuals or audio" e
+"Automatically transcribe clips". O Premiere **27.0.0** recém-instalado (o 2027, oficial em 20/11) veio com a análise
+LIGADA (autor; ele a desligara no 26.0 e não no 27). Com ela, toda mídia importada é analisada em segundo plano na GPU
+— e no notebook RTX 4050 Laptop (6 GB, duas placas) o Windows caiu DUAS vezes no mesmo dia com tela azul
+`0x9F_3_DXG_POWER_IRP_TIMEOUT` (12:29, logo depois de o 2027 importar a PRODA_CORTE — 110 mídias; 14:59, o 2027
+abrindo). O driver atualizado não resolveu; a preferência é a causa provável (`inferido`: as quedas casam com o 2027
+ligado e o 26 desligado; sem prova por desligar e medir ainda). ⇒ **Toda instalação/atualização de Premiere numa ilha
+com GPU modesta: desligar as duas antes de importar.**
+
+Onde mora (o arquivo `Adobe Premiere Pro Prefs`, XML, por versão e perfil) — `confirmado` (lido no 26.0 e no 27.0,
+Windows, depois de desligadas):
+- Windows: `%USERPROFILE%\Documents\Adobe\Premiere Pro\<26.0|27.0>\Profile-<usuário>\Adobe Premiere Pro Prefs` ·
+  Mac: `~/Documents/Adobe/Premiere Pro/<versão>/Profile-<usuário>/` (`pendente`, não lido).
+- `BE.Prefs.MediaIntelligence.AnalyzeImportedMediaForMISO` (a busca visual/de som — o checkbox; `inferido`) e
+  `…AnalyzeImportedMediaForFace` (rostos), `false` quando desligadas; `…AnalyzeImportedMediaCacheLocation` = 1
+  ("In the Media Cache").
+- `BE.Prefs.Transcription.RunBackgroundTranscription` (a transcrição automática), `…RunLanguageID`,
+  `…BackgroundTranscriptionPreference` = 1, `…BackgroundTranscriptionLanguage`.
+- ⚠️ O Premiere grava o arquivo ao SAIR: lido com ele aberto, pode estar velho. Um app pode CONFERIR (ler) e avisar o
+  editor; mudar por fora com o Premiere aberto seria desfeito.
+
 ---
 
 ## 3. DaVinci Resolve Studio 21.1 build 14
