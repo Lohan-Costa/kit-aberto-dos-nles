@@ -377,6 +377,8 @@ if('IntersectionObserver' in window){
 /* as últimas atualizações: do GitHub quando der (no GitHub Pages dá); senão, a lista guardada */
 const GUARDADAS=[
  {data:'2026-11-24',tipo:'adicionado',texto:'A página do kit e a porta de entrada (COMECE-AQUI) para o seu Claude.',url:''}];
+// crédito de envios que saíram sem a linha "Contribuição:" (os 7 primeiros caracteres do envio → quem contribuiu)
+const CREDITO_DO_ENVIO={'2f453da':['@marcelodaros'],'dcbbc45':['@marcelodaros']};
 const TIPOS={adicionado:'Adicionado',corrigido:'Corrigido',mudado:'Mudado'};
 const CONV={feat:'adicionado',add:'adicionado',adiciona:'adicionado',novo:'adicionado',fix:'corrigido',corrige:'corrigido',conserto:'corrigido'};
 // curta ('25 nov. 2026'): a longa do pt-BR ('25 de nov. de 2026') não cabia na coluna e passava por baixo da pílula
@@ -391,8 +393,11 @@ const doCommit=c=>{const l=(c.commit&&c.commit.message||'').split('\n')[0].trim(
   // quem contribuiu — todos do mesmo jeito, quem mantém o kit inclusive (só se a pessoa quis): linhas
   // "Contribuição: @usuario, @outro" (ou "Crédito:", a forma antiga) no corpo do envio → "— contribuição de …"
   const cred=[...new Set((c.commit&&c.commit.message||'').split('\n').map(x=>x.match(/^(?:Cr[ée]dito|Contribui[çc][ãa]o):\s*(.+)$/i)).filter(Boolean)
-    .flatMap(x=>x[1].split(',')).map(x=>x.trim()).filter(x=>x&&!/^an[ôo]nim/i.test(x)))]
-    .map(x=>/^@[A-Za-z0-9-]{1,39}$/.test(x)?`<a href="https://github.com/${esc(x.slice(1))}">${esc(x)}</a>`:esc(x));
+    .flatMap(x=>x[1].split(',')).map(x=>x.trim()).filter(Boolean)
+    // envio que saiu SEM a linha (o histórico público não se reescreve): o crédito vem da correção abaixo
+    .concat((c.commit.message||'').match(/^(?:Cr[ée]dito|Contribui[çc][ãa]o):/im)?[]:(CREDITO_DO_ENVIO[(c.sha||'').slice(0,7)]||[])))]
+    // quem pediu anonimato aparece como "anônimo", sem link
+    .map(x=>/^an[ôo]nim/i.test(x)?'anônimo':/^@[A-Za-z0-9-]{1,39}$/.test(x)?`<a href="https://github.com/${esc(x.slice(1))}">${esc(x)}</a>`:esc(x));
   return {data:(c.commit.committer||c.commit.author||{}).date||'',tipo,texto,url:c.html_url||'',credito:cred.join(', ')};};
 desenhar(GUARDADAS);
 const fonte=document.getElementById('novFonte');
