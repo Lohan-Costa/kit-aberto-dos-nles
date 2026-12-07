@@ -1,0 +1,73 @@
+diff --git a/laboratorio-de-midia/lab/bancadas/avid_resolve.py b/laboratorio-de-midia/lab/bancadas/avid_resolve.py
+index 906185c..1b50af8 100644
+--- a/laboratorio-de-midia/lab/bancadas/avid_resolve.py
++++ b/laboratorio-de-midia/lab/bancadas/avid_resolve.py
+@@ -65,7 +65,9 @@ def importar_e_renderizar(drt: str, nome: str, nome_projeto: str, fps: str, past
+     pr = projeto(r, nome_projeto, fps, drop_frame)
+     limpar_pool(pr)
+     tl = V.vigiar(lambda: pr.GetMediaPool().ImportTimelineFromFile(drt, {"timelineName": nome,
+-                                                                       "importSourceClips": True}),
++                                                                       "importSourceClips": True,
++                                                                       # o projeto fica na taxa pedida (21.2.1)
++                                                                       "setProjectSettings": False}),
+                   FOTOS, imagem=V.RESOLVE)
+     if not tl:
+         raise RuntimeError(f"o Resolve recusou o DRT {drt}")
+diff --git a/laboratorio-de-midia/lab/bancadas/resolve_mascara_dlpc.py b/laboratorio-de-midia/lab/bancadas/resolve_mascara_dlpc.py
+index fb4d678..0fee892 100644
+--- a/laboratorio-de-midia/lab/bancadas/resolve_mascara_dlpc.py
++++ b/laboratorio-de-midia/lab/bancadas/resolve_mascara_dlpc.py
+@@ -74,7 +74,8 @@ def medir(caso: str, quadros: list[int]) -> list:
+     r = _resolve()
+     pr = r.GetProjectManager().GetCurrentProject()
+     tl = pr.GetMediaPool().ImportTimelineFromFile(arq_drt, {"timelineName": f"{caso} " + time.strftime("%H%M%S"),
+-                                                            "importSourceClips": True})
++                                                            "importSourceClips": True,
++                                                            "setProjectSettings": False})  # 21.2.1: não mexer no projeto
+     pr.SetCurrentTimeline(tl)
+     res = aplicar_relatorio(tl, rel)
+     print("fusion:", sum(1 for x in res if x.get("ok")), "de", len(res), flush=True)
+diff --git a/laboratorio-de-midia/lab/prmf_para_resolve.py b/laboratorio-de-midia/lab/prmf_para_resolve.py
+index 671fbe4..ac4441c 100644
+--- a/laboratorio-de-midia/lab/prmf_para_resolve.py
++++ b/laboratorio-de-midia/lab/prmf_para_resolve.py
+@@ -45,6 +45,19 @@ def conectar():
+     return r
+ 
+ 
++def banco_local(pm) -> bool:
++    """O Resolve está num banco (Project Library) LOCAL, em disco?
++
++    Medido 2026-12-07 (Studio 21.2.1.7, macOS): `GetCurrentDatabase` ficou obsoleto e saiu do `.pyi`; o novo
++    `GetCurrentProjectLibrary` devolve `ProjectLibraryType` 'Local' | 'Network' | 'Cloud' (o antigo: `DbType` 'Disk' |
++    'PostgreSQL'). Os dois ainda respondem no 21.2.1; antes do 21.2.1 só existe o antigo."""
++    novo = getattr(pm, "GetCurrentProjectLibrary", None)
++    info = novo() if novo else None
++    if info:
++        return info.get("ProjectLibraryType") == "Local"
++    return (pm.GetCurrentDatabase() or {}).get("DbType") == "Disk"
++
++
+ def mascaras(arquivos: list[str], fps: float, largura: int, altura: int) -> dict[int, bytes]:
+     """{quadro da mídia: máscara largura×altura 0/255}, juntando as passadas do Premiere (união)."""
+     if (largura, altura) != (1920, 1080):
+@@ -76,7 +89,9 @@ def _por_no_magic_mask(resolve, projeto, alvo) -> None:
+     mp = projeto.GetMediaPool()
+     antes = {c.GetUniqueId() for c in mp.GetRootFolder().GetClipList()}
+     tl_atual = projeto.GetCurrentTimeline()
+-    molde = mp.ImportTimelineFromFile(rm.MOLDE_NO)
++    # setProjectSettings False: no 21.2.1 o padrão (True) leva o projeto da pessoa à taxa e ao tamanho do molde
++    # (medido 2026-12-07, Studio 21.2.1.7); nas anteriores ao 21.2.1, supõe-se que a chave seja ignorada (não medido)
++    molde = mp.ImportTimelineFromFile(rm.MOLDE_NO, {"setProjectSettings": False})
+     if not molde:
+         raise RuntimeError("o Resolve não importou o molde do nó")
+     origem = molde.GetItemListInTrack("video", 1)[0]
+@@ -95,7 +110,7 @@ def _por_no_magic_mask(resolve, projeto, alvo) -> None:
+ 
+ def aplicar(resolve, arquivos: list[str], clipe: str, cache_raiz: str | None = None, sem_no: bool = False) -> dict:
+     pm = resolve.GetProjectManager()
+-    if pm.GetCurrentDatabase().get("DbType") != "Disk":
++    if not banco_local(pm):
+         raise RuntimeError("só banco LOCAL em disco (rede/nuvem: pendente)")
+     projeto = pm.GetCurrentProject()
+     nome, pid = projeto.GetName(), projeto.GetUniqueId()
