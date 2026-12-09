@@ -369,6 +369,10 @@
      "*.ico"
     ],
     [
+     "binario",
+     "app/src-tauri/icons/*.png"
+    ],
+    [
      "vai",
      "*.svg"
     ],

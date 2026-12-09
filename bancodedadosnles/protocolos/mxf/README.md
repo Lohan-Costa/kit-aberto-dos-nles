@@ -326,7 +326,7 @@ ffprobe: "cannot find current edit unit for stream 0, invalid index?"
 - ⛔ **Decodificar tudo sem `-vsync 0` também mente**: saem **683** quadros de 1236 (o ffmpeg
   descarta para bater 11,988). Com `-vsync 0` saem os 1236.
 - ✅ **O que funciona:** decodificar em ordem com `select=eq(n\,N)` e `-vsync 0` — exato, e custa
-  decodificar até o último quadro pedido.
+  decodificar até o último quadro pedido (no ffmpeg 9 a opção `-vsync` foi retirada: use `-fps_mode passthrough`, que dá os mesmos bytes desde o 5.1 — medido no 8.1.1 e no 9.1, 2026-12-09).
 - ⭐ **Como reconhecer:** num MXF, `r_frame_rate` = metade do `avg_frame_rate`. No cache do Ciclo
   Assist desta máquina **17 masters** têm essa cara (13 a 11,988 e 4 a 14,985), e os quadros
   guardados deles saíram por busca rápida — **da primeira metade do clipe, na posição errada**.

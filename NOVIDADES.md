@@ -4,6 +4,20 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-09 — o app no Mac com o ffmpeg 9, e uma instalação sem tropeços
+
+- **Corrigido:** com o **ffmpeg 9**, o app não conseguia mais extrair quadros nem reconhecer um arquivo convertido pela
+  imagem: o ffmpeg 9 deixou de aceitar uma opção antiga (`-vsync`). O app passou a usar a que a substitui
+  (`-fps_mode passthrough`), que dá o mesmo resultado, quadro a quadro, no ffmpeg 8 e no 9.
+- **Corrigido:** a **instalação no Mac** a partir do kit:
+  - o app se acha pelo próprio código, com qualquer nome de pasta, e não exige mais a pasta `_CICLO ASSIST`;
+  - os ícones que a compilação da janela pede vêm junto;
+  - o `ABRIR-APP.command` acha o Rust instalado pelo Homebrew;
+  - o README diz como criar os ambientes dos módulos Sincronizar e Conformar (`tools/preparar_modulos.py`) e que os stubs
+    da API do Media Composer já vêm prontos.
+- **Corrigido:** os testes que só valem no Windows pulam no Mac, e a suíte do Mac termina sem falhas.
+- Contribuição de Mario Costa, que relatou tudo isso, com o conserto do ffmpeg já medido, ao instalar o app num Mac.
+
 ## 2026-12-09 — contribuir sem conta no GitHub
 
 - **Adicionado:** a **caixa de entrada do kit**. Quem não tem (ou não quer usar) uma conta no GitHub contribui do mesmo

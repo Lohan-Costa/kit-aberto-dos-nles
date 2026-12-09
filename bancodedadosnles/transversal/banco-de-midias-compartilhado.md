@@ -242,7 +242,7 @@ cenário), e o impostor mais difícil é justamente parecido. "É o MESMO quadro
 
 ⛔ **E a comparação só vale com o quadro certo:** no OP-Atom MPEG-2 a busca rápida do ffmpeg cai
 no quadro N/2 ([`../protocolos/mxf/README.md`](../protocolos/mxf/README.md)), e a primeira rodada
-reprovou o par verdadeiro A por isso. Decodificar em ordem (`select` + `-vsync 0`).
+reprovou o par verdadeiro A por isso. Decodificar em ordem (`select` + `-fps_mode passthrough`; o antigo `-vsync 0` o ffmpeg 9 recusa).
 
 ⭐ **Desenho:** nome + TC + duração continuam **só candidato** (§2); quem decide é o conteúdo, e o
 resultado é um **vínculo** com procedência (`fonte: visual`, `medida: corr`), não uma identidade —
