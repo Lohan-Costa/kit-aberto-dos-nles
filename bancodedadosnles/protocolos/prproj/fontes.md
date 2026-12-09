@@ -56,7 +56,7 @@
   inlet/master-clip/matrizes/props já reproduzidos exatos. Próximo passo: diffar o
   `AudioSequenceSource`/`AudioStream`/`AudioSettings` da sequência-fonte. Ver a seção do bug em
   [audio-adaptativo.md](audio-adaptativo.md).
-- Enum de `MZ.Sequence.VideoTimeDisplayFormat` para fps além de 23,976 (hoje fixo em `110`).
+- Enum de `MZ.Sequence.VideoTimeDisplayFormat` para fps além de 23,976 (hoje fixo em `110`): 100 = 24 e 110 = 23,976 vistos em projetos; 102 = 29,97 DF e 106 = 59,94 DF pelo enum TIMEDISPLAY_* da Adobe, `inferido` (2026-12-02, estruturas.md §7b).
 - Detalhe XML da sequência de **edição** (`EDIT`) que aninha a multicam — estrutura-alvo descrita
   em [projeto-multicam.md](projeto-multicam.md), falta o mapa de objetos (instâncias da multicam +
   cortes). Quando o DRAMASYNC/MULTCAM-PREMIERE gerar e validar, consolidar aqui.
@@ -85,3 +85,4 @@
 | 2026-11-20 | Página Color do 2027: o modelo exato do Color And Contrast (fonte do kernel em PTX\CL\ColorAndContrast.clz + Frida no cuMemcpyHtoD: os valores do host) | lab B24_COR_MC, `premiere_pagina_cor.color_and_contrast`, 29 casos | confirmado (Windows, 27.0.0) |
 | 2026-11-20 | A máscara do 26.5/2027 é o mesmo AEMask2 do 26.0 (35 parâmetros: o refino da borda); a feather do retângulo é simétrica (10–90 % = 0,935 × Feather); o Gradient do Resolve = retângulo com aresta a 0,53·L e Feather 0,60·L (0,3 % de diferença média) | LAB MASCARA LUMETRI 26 (26.5.2 Win, máscara do autor) + `lab/bancadas/premiere_mascara_lumetri.py` (Premiere 27.0.0 Mac) × JANELAS_BORDA (Resolve 19.1.4) | confirmado (27.0.0 Mac) |
 | 2026-11-21 | O Input Sizing do Resolve vira um Transform separado (Position normalizada = 0,5 + Pan/W, 0,5 − Tilt/H; Scale; Rotation; Flip por efeito), o encaixe no Motion: ≤ 0,15 px contra o Resolve, inclusive combinado e com fonte 4K | `lab/bancadas/premiere_sizing.py` (Premiere 27.0.0 Mac) × LAB COR SIZING (Resolve 21.1) | confirmado (27.0.0 Mac) |
+- 2026-12-01 — leitura do projeto inteiro (bins → timelines → trilhas → clipes), o tamanho do XML (~20×) e a leitura em fluxo no navegador; o nome velho do `ClipProjectItem` (estruturas.md §7b). App Leitor PRPROJ, `PRODUCAO_B_FINALIZACAO` (26.0.2) e `__PRODUCAO_B_edit_PREMIERE25` (25.6.5), Windows.

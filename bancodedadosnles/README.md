@@ -30,7 +30,8 @@ variável — Windows e macOS lado a lado — e registre ali os dois lados do qu
 ```
 bancodedadosnles/
   README.md            ← este arquivo
-  INDEX.md             ← índice mestre navegável (o "mapa")
+  INDEX.md             ← o MAPA, gerado (`python3 gerar_indice.py`): uma linha por arquivo, o título dele
+  historico/           ← o que saiu do caminho quente (o índice antigo de parágrafos, até 2026-12-06)
   CONVENCOES.md        ← schema dos JSON, níveis de confiança, como contribuir
   protocolos/
     aaf/               ← Avid Advanced Authoring Format
@@ -91,9 +92,12 @@ CLI: `python consulta.py listar` · `python consulta.py mostrar prproj/classids`
 | [`transversal/ferramentas-de-desenvolvimento.md`](transversal/ferramentas-de-desenvolvimento.md) | o mapa das ferramentas da família: ⭐ REA, piloto, zelador, laboratório, skills, gancho de contexto |
 | [`verificar_plataforma.py`](verificar_plataforma.py) | varre um repositório com as regex de [`transversal/matriz-de-plataforma.json`](transversal/matriz-de-plataforma.json) e mostra, em cada ocorrência, os dois lados e a armadilha |
 
-A **prosa** (`*.md`) é para humanos e agentes LLM lerem — explica o *porquê* e as nuances que
-um JSON não carrega. A regra: **todo número/constante que um app usaria fica também no JSON**;
-o Markdown narra e contextualiza.
+⭐⭐ **Quem lê o banco é a IA** (decisão do autor, 2026-12-06): o humano acompanha pelo site do kit, não por aqui. A
+**prosa** (`*.md`) é o conhecimento — o *porquê*, a nuance, a medida, a confiança. O **JSON** (`dados/*.json`) existe
+só quando um app LÊ aquele dado por código (diga qual no `_meta`); conhecimento que nenhum app consome fica na prosa.
+⛔ **A quantidade não pode virar vilã:** o banco existe para o CONHECIMENTO. Registre no arquivo do assunto, curto e com
+a medida; corrija com `CORRIGE:` em vez de empilhar versões; o índice é um mapa (uma linha por arquivo), nunca uma
+segunda cópia do conteúdo.
 
 ## Princípio editorial
 

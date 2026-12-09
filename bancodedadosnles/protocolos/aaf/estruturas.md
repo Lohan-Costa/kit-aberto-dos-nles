@@ -331,3 +331,25 @@ a leitura (`aaf/leitura.py`) dá reel = o nome do clipe. ⇒ Quem usa o reel com
 reel do ARQUIVO do daily (Conformar `media/confirmacao.reel_do_arquivo`), não do AAF. ⚠️ Não medido: mídia gerenciada
 (MXF importado/transcodificado, onde o MC preenche a coluna Tape) e o MC no Windows — `pendente`.
 
+## 9. O AAF de SONORIZAÇÃO do Premiere, e ler AAF no navegador (2026-12-02, Premiere 25.6.5, Leitor PRPROJ)
+
+Medido num AAF real de 1,6 GB (áudio embutido, 29,97 DF, 8 slots de som, 1052 SourceClips). `confirmado` para ESTE arquivo.
+
+- **A trilha estéreo sai desmontada em dois slots mono**: `SlotName` `Audio 1_1` / `Audio 1_2`, e o MasterMob do clipe com o
+  sufixo `_L` / `_R` (`nome.mov_L`). Quase todo uso tem o SEU MasterMob (1052 usos, 1044 masters: 1040 usados uma
+  vez, 4 usados três — CORRIGE 2026-12-02 "cada uso tem o seu", do mesmo dia): o MobID não serve para juntar os usos da mesma
+  música — o NOME sem o sufixo serve. Par L/R com posições e nomes iguais em todas as trilhas do caso.
+- O locator (no `ImportDescriptor`, dois níveis abaixo) aponta `…/AAF Media/<guid>.wav`, o arquivo consolidado: **o caminho
+  original da música não está no AAF**, só o nome.
+- Cada clipe é `OperationGroup "Mono Audio Gain"` → `SourceClip` (StartTime = o handle: 60 quadros em 1028 dos 1052; 0, 57, 61 e 75 nos outros); fade = `Transition` entre o
+  clipe e um `Filler` (fade de entrada `CutPoint` 0; de saída `CutPoint` = Length). Posição na timeline: a Transition recua
+  o seu `Length` e o corte fica em início + `CutPoint`. As 8 trilhas bateram com o pyaaf2, clipe a clipe, e a soma com `Sequence.Length`.
+- O slot de `Timecode` traz `Drop=True` e `FPS=30`; `Start` em quadros. `Usage` da timeline = `Usage_TopLevel`.
+- ⭐ **Ler sem carregar o arquivo:** o contêiner (CFB, setores de 512 B) se lê por acesso aleatório (`Blob.slice`): DIFAT + só os setores
+  de FAT usados + diretório + mini-stream. 0,5 s e 16 MB de heap no Node, 2,6 s no Chrome, para 1,6 GB. Sem biblioteca.
+  Pids usados: Header.Content 3B03, Mobs 1901, MobID/Name/Slots/Usage 4401/4402/4403/4408, Slot 4801–4804, EditRate 4B01, Components 1001,
+  SourceID/Slot 1101/1102, Start 1201, InputSegments 0B02, Transition.CutPoint 1802, Timecode 1501/1503, Selector 0F01/0F02.
+- O mesmo leitor abriu 9 AAFs do MC 25.12 (dual mono, estéreo, ganho, FX, grupo, subclipe, a PRODA inteira); **não comparados** com o pyaaf2 nem com o MC:
+  nomes e contagens plausíveis, `inferido`. No MC o slot de trilha estéreo vem com as mono vazias ao lado.
+- `pendente`: 5.1, mono e clipe desligado no AAF do Premiere; nest (sai achatado?); AAF do Resolve e do Pro Tools.
+Código: `_LEITOR PRPROJ/src/leitor-aaf.js`; testes `tests/testar_aaf.mjs`, `tests/aaf_navegador.mjs`.

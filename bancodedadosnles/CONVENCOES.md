@@ -94,9 +94,11 @@ protocolos/<formato>/
 Quando um app descobre algo novo sobre um formato:
 1. Achar a pasta do protocolo (ou criar tema novo).
 2. Narrar no `.md` (o quê + como foi descoberto + nível de confiança).
-3. Se for constante/estrutura que um app consumiria, adicionar/atualizar o `dados/*.json`.
+3. JSON só se um app LÊ o dado por código (cite o app no `_meta`); senão, só a prosa (autor, 2026-12-06: o leitor
+   do banco é a IA, e informação a mais é custo).
 4. Registrar a fonte em `fontes.md` e atualizar `_meta.atualizado`.
-5. Atualizar `INDEX.md` se criou arquivo/tema novo.
+5. Arquivo novo: começar por um `# título` que diga o assunto (ele É a linha do índice) e rodar
+   `python3 gerar_indice.py`. ⛔ Nunca escrever parágrafo no `INDEX.md`: ele é gerado.
 
 Promoção de confiança: quando algo `inferido`/`hipotese` passa num teste de ida-e-volta, subir
 para `confirmado` e anotar como foi validado.

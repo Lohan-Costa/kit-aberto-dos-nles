@@ -364,6 +364,21 @@ Tempo na RTX 4050 (antes de sair da VRAM): **151 s** frio, **45 s** quente, cont
 Haiku com 3 mídias por turno.
 
 
+### 10.4.1 ⛔⛔ O `format` com ESQUEMA conserta o JSON — e campo opcional vira convite a inventar — `confirmado` (2026-12-06)
+
+Ollama 0.33.3, `qwen3-vl:8b-instruct`, 12 clipes reais (Pioneiras), 6 quadros, `temperature 0`, as mesmas imagens nas três rodadas:
+
+| `format` | JSON quebrado | claquete preenchida (nenhum clipe tem) |
+|---|---|---|
+| nenhum | 6/12 (`"claquete": "claquete": {…}`, a linha do molde copiada) | — |
+| esquema COM `claquete` opcional | 0/12 | **12/12**: 8 "legíveis" inventadas (`CENA 001`, rolo `‹ROLO›`, o plano = o enquadramento), 4 com o texto do molde |
+| esquema SEM `claquete`, `additionalProperties: false` | 0/12 | 0/12 |
+
+- `format: "json"` garante JSON válido, não os campos; o **esquema** garante os dois e prende os campos fechados ao vocabulário (`enum`).
+- ⛔⛔ Com decodificação presa ao esquema, o modelo PREENCHE o que o esquema oferece, mesmo opcional e mesmo com o prompt dizendo "omita o campo, isso é o normal". Campo que só deve vir quando existe fica FORA do esquema e ganha passada própria (no Ciclo Assist: a claquete pela micro, na cabeça do take).
+- O esquema não muda a qualidade da leitura: concordância com o Claude igual nas duas rodadas válidas (local 12/12, momento 12/12, ângulo 10/12, enquadramento 4/12, câmera 4/12). Câmera e enquadramento a partir de quadros parados são o ponto fraco — candidatos a MEDIDA (fluxo óptico, tamanho do rosto), não a modelo maior.
+- Tempo igual (~90–95 s/clipe no Mac mini M4 16 GB).
+
 ### 10.5 ⭐⭐ O `claude -p` inteiro com a inferência no Ollama — `confirmado` (2026-09-16)
 
 > **Claude Code 2.1.273**, Windows 11 → **Ollama 0.33.3** num Mac mini M4 16 GB na LAN,
@@ -636,3 +651,12 @@ com `_CICLO ASSIST/spikes/terminal_espera_aprovacao.py`: o `claude` interativo n
 - ✅ **A espera LONGA passou** (`confirmado`): no modo manual, a pergunta ficou 330 s na tela sem resposta, nada desistiu, e
   o `apagar_bin` rodou depois do Enter (pong 23:53:23; 349 s no total). A aprovação do interativo NÃO tem o relógio do
   `-p` — o ADR 0008 não é necessário nesse caminho.
+
+## ⛔ Achar o `result` do stream-json pela CHAVE, nunca pelo começo da linha — `confirmado` (2026-12-07, CLI 2.1.337)
+
+Medido no GROWFILE-DECUPADOR (`1 IDEIAS/GROWFILE-DECUPADOR/motor/ao_vivo.py`): o código procurava a linha final com
+`linha.startswith('{"type":"result"')` e TODA chamada virou "erro" sem mensagem — no 2.1.337 a linha do `result` traz o
+`"type":"result"` no FIM do objeto (depois de `model_usage_since_last_result`, `written_at`…). Regra: `json.loads` de cada
+linha e testar `e.get("type") == "result"`. Medidas do mesmo dia, Sonnet 5.5 pelo `claude -p` (a assinatura) com
+`--restricted --tools "" --strict-mcp-config` e imagens em base64 na mensagem do `--input-format stream-json`:
+1 imagem 1024 px = 2,4 s e US$ 0,011; 4 imagens ≈ 5–10 s.

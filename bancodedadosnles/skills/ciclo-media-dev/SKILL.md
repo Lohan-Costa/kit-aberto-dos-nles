@@ -27,7 +27,7 @@ Se não achar, **diga ao usuário** que o banco não está montado — não siga
 
 ## 1. Antes de investigar ou implementar
 
-1. Leia o topo do `INDEX.md` (a regra master e os destaques) e localize o tema.
+1. Leia o topo do `INDEX.md` (as regras master) e localize o tema — uma linha por arquivo; o detalhe está no arquivo.
 2. Procure no banco os termos da tarefa — formato, chamada de API, nome de classe, a **frase exata
    de erro**: `grep -rn -i "<termo>" <banco> --include=*.md --include=*.json`.
 3. Constantes e estruturas: `python3 <banco>/consulta.py listar` / `mostrar <id>` (no Windows, `py`).
@@ -63,8 +63,9 @@ de console, diálogo de pasta, arrasto de arquivo, pasta do NLE:
 Siga `<banco>/CONVENCOES.md`:
 
 - prosa no `.md` do tema (o quê, como foi descoberto, confiança, versão do app);
-- constante que um app consumiria → também no `dados/*.json` (`_meta` obrigatório);
-- `fontes.md` e `_meta.atualizado` com data absoluta; `INDEX.md` se criou tema;
+- JSON só se um app LÊ o dado por código (`_meta` obrigatório, citando o app); o resto, só a prosa;
+- `fontes.md` e `_meta.atualizado` com data absoluta; arquivo novo → `# título` claro e `python3 gerar_indice.py`
+  (o índice é gerado; nunca parágrafo nele); registro curto, no arquivo do ASSUNTO — volume não é conhecimento;
 - **plataforma → uma linha na matriz, com os DOIS lados** (o não medido entra `pendente`) e, se
   houver padrão de código reconhecível, `busca`/`tratado` no `matriz-de-plataforma.json`;
 - corrigir fato errado com `CORRIGE:` e a data — nunca apagar a versão antiga em silêncio.

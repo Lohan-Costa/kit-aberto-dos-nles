@@ -71,3 +71,13 @@ limiar 8 + SigLIP confirmando (0,93) + refino de planos longos por dissolve (0,8
 - **Grafismo:** texto entrando sobre a mesma imagem sai como corte do `scdet`.
 - `pendente`: a sequência montada com gabarito exportado do `.avb`; wipe/push; dissolve entre
   planos muito parecidos; 29,97 drop-frame.
+
+## ⛔ Em 1080i o detector roda sobre CAMPOS, não quadros — 2026-12-07 (`confirmado`, GROWFILE-DECUPADOR, Mac)
+
+Medido no resumo da final de 2022 (`CANAL-K COPA/MATERIAL COPA DECUPAR/THE GREATEST FINAL EVER…`, 1080p50) regravado
+como XDCAM HD 50 1080i 29,97 (o formato do ingest da casa): o detector B por **quadro** achou **7** dos 19 cortes que
+acha na origem progressiva. O corte cai entre os dois campos de um quadro e a diferença se divide em dois quadros
+seguidos — nenhum fica "isolado" (d1 > 3× os vizinhos). Com `separatefields` antes do `scale=64:36` (59,94 campos/s)
+achou **22** (os 19 + 3 a conferir no olho), na mesma posição. Regra: sondar o `field_order` (`tt`/`bb` → separar
+campos). ⚠️ O `ffprobe -of csv=p=0` devolve `tt,` com vírgula, e num arquivo ainda com poucos bytes não informa o campo.
+Código: `1 IDEIAS/GROWFILE-DECUPADOR/motor/decupar_ao_vivo.py`.

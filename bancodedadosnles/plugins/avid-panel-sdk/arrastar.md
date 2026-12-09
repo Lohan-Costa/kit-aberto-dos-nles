@@ -710,6 +710,38 @@ ordem: `text/x.avid.mc-api-asset-list+json` (lê SÓ ele) → `mediacomposer.sid
 `CF_HDROP` (caminhos). Entrega à página por `eval`, sem IPC para a origem HTTP. Os nomes dos formatos OLE são os
 próprios MIME (`RegisterClipboardFormatW`). [[arquitetura]]
 
+## 🆕 ⛔⛔ MC 2021: o arrasto NÃO traz o MIME da MC API (mas traz o `extended`, com o MobID) — e o alvo que caía em `CF_HDROP` fez o MC exportar e TRAVOU a máquina — `confirmado` (2026-12-01, MC 21.12.10/Windows 11, autor)
+
+O autor arrastou a timeline `PRODA_CORTE.00.2` da bin do MC 2021 para a Carta Aberta (o alvo OLE próprio do Ciclo
+Assist, a seção acima). Sem `text/x.avid.mc-api-asset-list+json` (é da MC API, 2023+), o alvo classificou o arrasto como
+**arquivos** e, no soltar, fez `GetData(CF_HDROP)` → o MC começou o export do `.aaf` virtual (`%TEMP%\PRODA_CORTE.00.2.aaf`,
+**parado em 1536 bytes**, 14:35:20). A thread da janela do app ficou presa na chamada COM (14:35:17, o pulso da janela), o
+MC preso no export, e o Windows registrou os DOIS como "parou de responder" (Application 1002, 14:36). A máquina inteira
+pareceu travada porque o gancho `WH_MOUSE_LL` do arrasto para fora mora na MESMA thread presa: cada movimento do mouse
+esperava o prazo do gancho. Saída: matar tudo à força.
+
+⇒ Regra: **do MC, nunca pedir arquivo do arrasto, de nenhuma versão.** O alvo reconhece a origem pela janela em primeiro
+plano (o processo `AvidMediaComposer.exe`) quando falta o MIME da API e devolve o tipo `avid_antigo` sem ler nada.
+✅ PILOTADO depois do conserto (18:13, mesma bin, mesma sequência): `avid_antigo`, a faixa de aviso na Carta, MC e app
+respondendo, nada exportado. **Os formatos NOMEADOS do arrasto do 2021** (os do sistema, como `CF_HDROP`, não têm nome):
+`UniformResourceLocatorW`, `UniformResourceLocator`, `text/x.avid.asset-list-extended+json`, `application/x-dnditemdata`.
+Sem `mc-api-asset-list+json`.
+
+⭐⭐ **O `asset-list-extended+json` do 2021 É a identidade, e se lê sem export** — `confirmado` (18:16, sonda OLE num
+processo à parte que pedia SÓ os dois formatos de texto; efeito devolvido = o permitido, `2` MOVE — com COPY o soltar
+virou `dragleave`, §5): `GetData` em 0,001 s, 213 bytes, nenhum `.aaf` no `%TEMP%`, MC respondendo:
+
+```json
+[{ "head": "0", "id": "060a2b340101010501010f1013-000000-13da06fb13748306-233004bf1b65-d319",
+   "systemID": "", "systemType": "interplay-pam", "type": "sequence" }]
+```
+
+O MESMO formato e a mesma grafia do MobID da MC API (26-6-16-12-4). O `application/x-dnditemdata` (172 bytes) traz o
+mesmo MobID em XML Qt: `<mobIDDragObjectList local="true"><mobIDDragObject mobID="060a2b340101010501010f10-13-00-00-00-{13da06fb-1374-8306-233004bf1b65d319}" keyframe="0" /></mobIDDragObjectList>`.
+⇒ O alvo do Ciclo Assist lê a MC API e, sem ela, o `extended`, e o 2021 ENTRA NA CARTA: a `PRODA_CORTE.00.2` real
+(1187 segmentos, 109 masters) do MC 21.12.10 para a Carta em ~1,3 s, pelas bins do disco (18:20, pilotado).
+⚠️ O `UniformResourceLocator` provavelmente aponta para o `.aaf` virtual: não pedir (não medido, de propósito). Implementação: `_CICLO ASSIST/app/src-tauri/src/arrasto_win.rs` (`origem_e_o_mc`).
+
 ## 🆕 ⭐⭐ No macOS o arrasto do MC sai DE FORA, sem Frida — o MobID na área de arrasto do sistema — `confirmado` (2026-10-24, MC 25.12.0 arm64, macOS 15.6.1)
 
 - Medido com a sonda `piloto/sondas/arrasto_nativo_mac.swift` (lê o `NSPasteboard` de arrasto a cada 0,1 s) e, ao mesmo

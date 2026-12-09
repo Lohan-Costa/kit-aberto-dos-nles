@@ -217,6 +217,33 @@ Cada clip no painel Project tem `MasterClip` + `ClipLoggingInfo` + `Clips`. Para
 multicam, o `MasterClip` aponta para `Video/AudioSequenceSource` (que referenciam a `Sequence`
 real) e usa `MediaFrameRate = 9223372036854775807` (INT64_MAX) no `ClipLoggingInfo`.
 
+### 7b. LER o projeto inteiro: bins → timelines → trilhas → clipes — 2026-12-01 (Premiere 25.6.5 e 26.0.2, Windows)
+
+Medido no app **Leitor PRPROJ** (`2 ATIVOS/_LEITOR PRPROJ`, `src/leitor-prproj.js`), sobre o `PRODUCAO_B_FINALIZACAO` (26.0.2)
+e o `__PRODUCAO_B_edit_PREMIERE25` (25.6.5). Leitura conferida pela imagem da página, **não** contra o Premiere aberto.
+
+- **Tamanho:** o XML é ~20× o `.prproj`. 12 MB → **241 MB**; 51 MB → **845 MB** (`gzip -l`). O de 845 MB não cabe numa
+  string de navegador: ler EM FLUXO (`DecompressionStream('gzip')` + um scanner que isola cada filho de `<PremiereData>` e
+  guarda só os tipos úteis). Medido: 241 MB em 1,6 s no Node 26 e 1,2 s no Chrome; 845 MB em 6,5 s com **865 MB** de heap
+  (guardando MasterClip/SubClip/Clip/Media de tudo — reduzir é pendente). `confirmado`.
+- **Bin → timeline:** `ClipProjectItem → MasterClip → Clips/Clip → (Video|Audio)Clip/Clip/Source →
+  (Video|Audio)SequenceSource/SequenceSource/Sequence (ObjectURef)`. `confirmado` (350 de 350 no PRODUCAO_B).
+- ⛔ **O nome a mostrar é o `Name` da `Sequence`, não o do `ClipProjectItem`:** o do item fica VELHO — 23 de 350 divergem,
+  ex. item `"DU_CORTE_06 SIMPLIFICADA Copy 01 - Simplified"` × sequência `"DU_SONORIZACAO_ROLO_01"`, ou item com o nome de
+  um clipe de câmera (`A004C001_240715_R1X0`). `inferido` (os nomes da sequência são os que fazem sentido; falta conferir
+  no painel do Premiere).
+- **Sequence → clipes:** `TrackGroups/TrackGroup/Second` → `VideoTrackGroup`/`AudioTrackGroup` (`TrackGroup/Tracks/Track`
+  por ObjectURef, `TrackGroup/FrameRate` = ticks por quadro) → `VideoClipTrack`/`AudioClipTrack` (`ClipTrack/ClipItems/
+  TrackItems/TrackItem`) → `*ClipTrackItem` (`ClipTrackItem/TrackItem/Start|End`, `ClipTrackItem/SubClip`) → `SubClip`
+  (`Name` = nome do clipe na timeline) → `Clip/Source` → `*MediaSource → Media` ou `*SequenceSource → Sequence` (nest).
+  Entre os `TrackItem` vêm também `*TransitionTrackItem` (ignorar para a lista de clipes).
+- **Clipe desligado:** `<IsMuted>true</IsMuted>` direto no `ClipTrackItem` (1068 no PRODUCAO_B). `inferido`.
+- **Nome de trilha:** trilha nunca renomeada não guarda nome (o leitor mostra V1/A1 pela ordem). Onde fica o nome de
+  uma trilha RENOMEADA: `pendente` (falta um projeto com uma).
+- **TC exibido** = `MZ.ZeroPoint` + posição (§3, escrita.md §11) — o ROLO_01 abre em 01:00:00:00. Drop-frame: o enum
+  de `MZ.Sequence.VideoTimeDisplayFormat`: 100 = 24 e 110 = 23,976 (vistos) batem com o enum TIMEDISPLAY_* da Adobe, de onde
+  102 = 29,97 DF e 106 = 59,94 DF — `inferido` (2026-12-02; falta um projeto DF para medir).
+
 ---
 
 ## Notas de versão

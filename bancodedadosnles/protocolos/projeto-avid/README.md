@@ -45,6 +45,11 @@ Objeto raiz `Iprj`. Classes observadas:
   `letra + // + barras normais` (`Y//_Jobs/O PRODUCAO-A/…/OC-Corte_00.avb`), a mesma
   convenção documentada em [../avb/escrita.md](../avb/escrita.md).
 - `BLst` guarda `BinsOpenOnProjectClose` e `BinLayout`.
+- ⚠️ **O MC REGRAVA o `.avp` e a ORDEM dos objetos muda** — `confirmado` (2026-12-01, PRODUCAO-A, MC 21.12.10
+  Windows): o `ATTR` com os `PRJ_*` estava no objeto 105 de 183 de manhã e no 137 de 253 à noite. Ler o formato =
+  varrer TODOS os objetos até achar `PRJ_PROJ_TYPE` (nunca um índice fixo nem "os N primeiros"). O pyavb não lê a raiz
+  `Iprj` nem alguns objetos (`KeyError b'Bins'`): pular o ilegível por uma SUBCLASSE do `AVBFile` — ⛔ trocar o
+  `read_object` global vale para todas as threads e quebrou leituras simultâneas (Ciclo Assist `avid/mc2021.py`).
 
 ### ⚠️ EOF não é fim de tabela
 

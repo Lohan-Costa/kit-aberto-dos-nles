@@ -533,3 +533,26 @@ quantos arquivos `_A01`, `_A02`… Medido nos sons da PRODUCAO-A ("SALÃO DRONE"
 identidade da Carta guarda `canais_de_som: [1]` e `trilhas: {audio: 2}`, e o WAV recriado do mesmo som tem 2 canais.
 Comparar canais com outra forma (WAV, MOV) exige contar as TRILHAS da OP-Atom (ou somar os arquivos), nunca o primeiro.
 ⚠️ E o TC do WAV mora no `time_reference` do BWF: o `tags.timecode` do ffprobe vem vazio (comparar TC pedia lê-lo de lá).
+
+## MXF no NAVEGADOR: não toca — 2026-12-01 (`confirmado`, Chrome sem janela, Windows)
+
+Medido para o Leitor PRPROJ com um XDCAM HD422 50 real (`CANAL-K COPA/RABO DE VIDEO/…teste field.mxf`, MPEG-2 4:2:2
+1080, 16 canais PCM 24): `<video>` dá `DEMUXER_ERROR_COULD_NOT_OPEN` (o Chrome não abre o contêiner MXF);
+`canPlayType('application/mxf')` e `('video/mpeg')` = `""`; WebCodecs `VideoDecoder.isConfigSupported` para MPEG-2
+(`mp2v`) = `false` (H.264 = `true`). Página que precisa mostrar o vídeo: pedir um H.264 MP4, ou decodificar por conta
+própria (ffmpeg em WebAssembly — velocidade `pendente`). ProRes/DNxHD em .mov: idem, não tocam.
+
+## MXF CRESCENDO (growing file): o ffmpeg lê enquanto o arquivo é gravado — 2026-12-07 (`confirmado` para o MXF escrito pelo ffmpeg; `hipotese` para servidores de ingest)
+
+Medido para o GROWFILE-DECUPADOR (`1 IDEIAS/GROWFILE-DECUPADOR`, Mac mini M4, ffmpeg 8.1.1): um ffmpeg grava em tempo
+real (`-re`) um MXF OP1a no formato da casa (MPEG-2 4:2:2 50 Mb, 1080i 29,97, PCM 24) e outro processo lê o mesmo
+arquivo durante a gravação, ainda sem a partição de rodapé.
+- `ffprobe` aos ~6 s e ~12 s dá a duração do que JÁ foi escrito (5,41 s; 12,55 s); decodificar o arquivo aberto
+  devolve 194 e 446 quadros.
+- ⚠️ **A borda está meio escrita:** a leitura que chega no fim acusa `Invalid mb type in B-frame` — o último GOP ainda
+  está sendo gravado. Quem lê um arquivo crescendo fica **pelo menos um GOP (12 quadros) atrás da borda**.
+- `ffmpeg -follow 1 -rw_timeout 3000000 -i file:<arquivo>` segue o arquivo enquanto ele cresce e para sozinho 3 s
+  depois que a gravação acaba: 451 quadros contra 450 do arquivo fechado (o 1 a mais é `inferido` como a borda).
+- `hipotese`/`pendente`: arquivos crescendo de servidor de ingest real (EVS, AirSpeed/OP-Atom com edit-while-capture,
+  K2, Dalet) podem ter índice e partições diferentes; e o comportamento do Media Composer, Premiere e Resolve ao
+  importar um arquivo ainda aberto não foi medido.

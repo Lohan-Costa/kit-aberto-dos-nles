@@ -94,7 +94,7 @@ com espaço, aspas ou `&` vira injeção acidental. Nunca montar linha de comand
 | 🆕 Workflow Integration Plugins | **baixa** — estrutura mapeada, nada medido → [workflow-integration.md](workflow-integration.md) |
 | ⛔ efeitos / parâmetros | **não mapeado** |
 | ⛔ marcadores | **não mapeado** pela API. No DRT, sim: moram no `project.xml`, em zstd → [drt-drp/estruturas.md](../../protocolos/drt-drp/estruturas.md) §"MARCADORES DE TIMELINE" |
-| 🆕 **relink aos originais** | API de relink (`RelinkClips`/`ReplaceClip`) **não medida**. ⭐ Contorno medido: relinkar **na geração do DRT** (ver abaixo) |
+| 🆕 **relink aos originais** | API de relink (`RelinkClips`/`ReplaceClip`) **não medida**. ⭐ Contorno medido: relinkar **na geração do DRT** (ver abaixo). CORRIGE (2026-12-03): `RelinkClips` medido (mesmo nome, com extensão); `ReplaceClip` recorte→original **errou** num projeto real; timeline órfã se religa por DRT + `sourceClipsFolders`, conferido pela imagem → [api-scripting.md](api-scripting.md) |
 
 ### ⭐⭐ Mídia primeiro, timeline depois: o DRT se liga aos itens que o Resolve já tem — `confirmado` 2026-09-26
 

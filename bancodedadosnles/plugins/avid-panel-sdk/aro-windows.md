@@ -70,6 +70,34 @@ no eco das chamadas `in[18]/in[30]` — chame sem argumento e a própria funçã
 | `AProject.GetProjectName` / `GetPathName` | `ARO 2021 LAB` / o `.avp` |
 | `global.ExecuteConsoleCommand(command)` | executa (a saída vai à janela Console; capturar: `pendente`) |
 
+### ✅✅✅ A DIÁRIA INTEIRA NO MC 2021: Resolve → OP-Atom → MC → câmera → som → sincronizar → subclipes (2026-12-01)
+
+A receita "Preparar a diária no Media Composer" do Ciclo Assist rodou **8 de 8** no 21.12.10, do zero (projeto novo
+criado pelo app), pelo mesmo desenho do relink: o `MediaComposer()` do Assist e o do motor do Sincronizar entregam um
+adaptador do 2021 quando o EXECUTÁVEL do MC aberto é < 23. Câmera 8,8 s, som 9,8 s, sync + subclipes 19,6 s; a
+timeline M06 com o som direto online (forma de onda) e 4 subclipes — conferido na foto.
+- ⭐ **Taxa do projeto sem a API: o `.avp`.** O pyavb lê o `.avp` com o tipo trocado (`jpTA` → `boTA` numa cópia) e a
+  raiz `Iprj` ignorada: o `ATTR` traz `PRJ_PROJ_TYPE` (16 num projeto 1080p/25), que é a MESMA tabela do
+  `SEQUERNCE_FORMAT_TYPE` (`transversal/operacoes.md`); `PRJ_HDRASTER_WIDTH` dá a largura. Os enums do ARO
+  (`AProject.GetVideoFormat` = 5) não servem: a tabela deles só nomeia NONE/NTSC/PAL.
+  ⛔ **O `ATTR` do projeto não fica sempre no começo** (2026-12-01): no PRODUCAO-A (criado no 24.6, aberto no 2021; `.avp`
+  de 33 KB, 183 objetos) ele é o objeto 105, e um leitor que olhava os 63 primeiros devolvia vazio → "formato não
+  medido" (tipo 9 = 23,976, largura 1920). Varrer todos e parar no `PRJ_PROJ_TYPE` (0,29 s).
+- ⭐ **Leitura das bins pelo DISCO** (o motor do Sincronizar): salvar pelo núcleo e ler a `.avb` dá as colunas que o
+  Órbita usa — `Tracks` ("V1 A1-2", das trilhas do master), `Frame Count Duration` (o comprimento), `Drive`
+  ("RÓTULO (D:)", o volume com `Avid MediaFiles`); a mídia gerenciada segue pelo plano B do UMID.
+- ⛔⛔ **Bin escrita POR FORA abre "limpa" no 2021:** nem o "Save All Bins" nem o "Close" a gravam (a `M06.avb` do
+  sync ficou com 7 KB, sem os masters; o Subclipar recusa "ainda não foi salva"). `BinWindow.ChangeMobName(mob,
+  newName)` num item e de volta deixa a bin com `*` e o Save All grava (→ 158 KB). (`aro.gravar_bin`)
+- ⛔ **A DLL injetada durante a ABERTURA do MC se prende à tela de abertura** (o título também é "Avid Media
+  Composer"); morta ela, todo pedido dá "a thread principal nao respondeu". Só a janela COM PROJETO (" - " no
+  título) — na DLL e no `garantir`; e a DLL re-acha a janela se a guardada morrer.
+- O "Save All Bins" CINZA (`SelectMenuItem` → `enabled = 0`) = nada modificado: não é falha.
+- O `ImportFile` do 2021 (o "Import Media…" pelo ARO) numa bin aberta pelo NOME: ela vira contêiner flutuante
+  ("Bins.N"); focar o contêiner nativo em que ela é a janela ativa do Qt dá o foco certo (a receita do `fechar_bin`).
+- O seletor de PASTA do Windows (`IFileOpenDialog` + `FOS_PICKFOLDERS`) dirigido por mensagem: o caminho no campo + OK
+  ENTRA na pasta; com o caminho ainda no campo cada OK entra de novo (laço). Campo VAZIO + OK = "usar esta pasta".
+
 ### ✅✅✅ O RELINK DO CONFORMAR NO MC 2021, DE PONTA A PONTA (2026-12-01, 21.12.10 Windows)
 
 O `relink_avb.aplicar` (a rota da bin, ADR 0013) roda SEM MUDAR UMA LINHA: o Conformar troca o `MediaComposer` por um
@@ -84,7 +112,42 @@ com o quadro do ORIGINAL (3840×2160) — conferido na foto.
   na hora contou um link CERTO como falha e a timeline ficou no master velho (o novo, órfão na `_MIDIAS`). Esperar o
   nome (até 8 s) antes de julgar.
 - ⚠️ O título de bin com alteração não salva vem com "* " na frente ("* ARO VAZIA") — comparar sem a marca.
-- Acabamento pendente: o Source Browser fica aberto depois do relink.
+- ~~Acabamento pendente: o Source Browser fica aberto depois do relink.~~ Fecha no fim (`fechar_source_browser`).
+
+#### ✅✅ PELO PAINEL, pilotado (2026-12-02, 21.12.10, projeto PRODUCAO-A 23,98) — `confirmado`
+A aba Conformar inteira, clicada como o editor: **Carregar a sequência aberta** (BL01 importada pelo `aro.importar`
+numa bin visível) → a pasta `ORIGINAIS_2398` pelo seletor nativo → **Ler sequência** ("4 de 4 encontradas") →
+**Relinkar sequência** ("Trazendo o vídeo…", ~25 s) → PRONTO: "4 de 4 mídias online · 18 clipes · a timeline está no
+Record", pasta `PRODUCAO-A 1` (`_SEQ` + `_MIDIAS`), o Source Browser fechado sozinho. Log: `LinkFile 4/4 em 13,0 s
+(mediana 3,18 s)`, 2 linkados pelo MC + 2 injetados do molde, 18 referências trocadas.
+- ⭐ **O Record lido por dentro: `ComposerWindow.GetRecMon` → `MonPane.GetMob`** (1 ms) dá o objeto; `MOBID <obj>` a
+  identidade e `AComponent.GetName` o nome. É o `GetViewerMobs` que o 2021 não tem — o botão "Carregar a sequência
+  aberta" dava "GetViewerMobs não existe no Media Composer 2021" (`aro.sequencia_no_record`). E o nome tem de vir do
+  OBJETO: a sequência recém-importada ainda não está em bin salva, e o nome pelas `.avb` do disco devolvia nada ("o
+  Media Composer não conhece esse mob").
+- ⛔⛔ **`std::exception` no monitor = ESTADO DA SESSÃO do MC, não a mídia** (medido): depois de ~7 h de sessão (centenas
+  de chamadas do ARO, links, importações), todo `.mov` ProRes linkado — inclusive um link PURO do Source Browser, sem
+  nada nosso depois, e um original de 1080 — mostrava `std::exception` no Source e no Record; o master gerenciado
+  (MXF) mostrava imagem. O EVENTLOG não registrou nada. Fechar (`abrir.fechar()`, 16 s) e reabrir o MC: os 4 masters
+  do relink (os 2 do link e os 2 CLONADOS) com o quadro certo — câmera, take, TC de início e raster de cada arquivo.
+  ⇒ Ver `std::exception` depois de um relink: reabrir o MC ANTES de suspeitar do relink. ⚠️ A foto de 01/12 09:45
+  mostrava só o 1º plano (o master reaproveitado); a prova dos clonados é esta.
+- ✅✅ **E o SOM DIRETO** (2026-12-02, projeto `TESTE AUTOMACAO MC 0112C`, 25 qps): a timeline M06 da diária (V1 OP-Atom
+  gerenciado, A1–A2 WAV autorado pelo Sincronizar, A3–A4 som da câmera) relinkada pelo painel para o laboratório
+  `multicam/M06_4TOMADAS` (os mesmos arquivos noutro caminho): 8 de 8 online, **4 WAV autorados pelo pyavb** (nenhuma
+  chamada ao MC para o áudio — o 2021 não precisa de nada a mais), 1 vídeo linkado + 3 clonados, 20 referências. No MC:
+  a forma de onda nos mesmos lugares, o quadro certo, e a cadeia autorada no formato do Avid (o mob físico com TC 0 e o
+  do arquivo entrando nele em 900075 = 10:00:03:00, o mesmo início de antes). Dos WAVs repetidos em `SOM DIRETO` e
+  `_para_consolidar`, o casamento pegou os de `SOM DIRETO`.
+- ⛔ **A abertura de um projeto com bins SOLTAS chamava o agente do piloto** (MC 21.12, PRODUCAO-A, medido por sonda):
+  o MC reabre ~22 janelas "Bins.N" pequenas e habilitadas enquanto a principal está DESABILITADA (carregando); o
+  `socorro._modal` tomou a "Bins.21" por modal inesperado (aos 42 s) → o abrir desistia → agente (US$ 0,011–0,016, ~15 s).
+  Painel solto (`janela.e_painel`: Bins, Timeline, Composer… + ".N") não é modal nem aviso: 48,0 s, US$ 0. E a barra
+  de carregar com TEXTO ("Reading 'Ciclo Media Settings'", 402×125, o título do aviso de teclado) era guardada como
+  "aviso DESCONHECIDO": a forma (≥ 3:1) a separa.
+- ⛔ **`OpenOrCreateBinUsingName` de uma bin NOVA a cria numa aba ESCONDIDA** (`IsVisible` 1, `IsActiveWindow` 0
+  depois do `SelectAndShow`, nenhuma janela "Bins.N" nova): o `aro.importar` recusa, certo ("não deixou a bin ativa").
+  Importar numa bin que já é aba à vista funciona (5,1 s, 1 sequência + 4 masters).
 
 ### ⭐⭐⭐ O LINK SEM COORDENADA DE FOTO (2026-12-01, MC 21.12.10) — a receita que o relink usa
 
@@ -199,6 +262,7 @@ conferência no `.avb` é `pendente`.
 - `BinWindow.MoveClipsFromBinToBin(fromBinName, toBinName)` (superado pelo `MoveMob`, abaixo) move só o SELECIONADO ("No selected clip!");
   `BinWindow.SelectMob(mob=<objeto>, select=1)` seleciona (`in[10]` = argumento objeto); mas o mover não moveu
   (sem erro), nem com o MC na frente — `pendente` (passa por um caminho interno de arrasto, `exe+0xa7e298`).
+
 - ✅✅ **MOVER ENTRE BINS: `BinWindow.MoveMob(mob, bin)` (2026-12-01, MC 21.12.10 Win)** — alvo = a `BinWindow` de
   ORIGEM, `mob` = o objeto do item, `bin` = a `BinWindow` de destino (as duas do `OpenOrCreateBinUsingName`). Por
   objeto: sem seleção, sem foco, sem clique, 0,04 s. Provado no `.avb` (pyavb, `user_placed`): master, sequência e
@@ -270,3 +334,42 @@ O catálogo tem muito mais por medir: `TimelineWindow.GetSelComponents` e `AComp
 - ⚠️ `OpenOrCreateBinUsingName` com o argumento errado (`binName`) criou uma bin chamada "1".
 - ⚠️ Injeção é a parte "visível com desconfiança por TI/antivírus" (CreateRemoteThread). Instalar a DLL no caminho fixo
   da Avid (admin uma vez) é o caminho limpo de produto; a injeção é a ferramenta de dev e o plano sem admin.
+
+## 🆕 O arrasto do MC 2021 nas três telas do Ciclo Assist (2026-12-01, MC 21.12.10, pilotado)
+
+- O MobID vem do `asset-list-extended+json` (arrastar.md); o NOME, que o 2021 não dá por API (`GetMobInfo`), sai das
+  `.avb` do projeto pelo pyavb (`aro.mobs_nas_bins`): ~1,5 s no PRODUCAO-A (98 bins), só leitura, sem salvar.
+- ✅ Carta Aberta (o `/carta/mandar` lê as bins do disco): a `PRODA_CORTE.00.2` real, 1187 segmentos, 109 masters.
+- ✅ Assistir (chat): o chip "SEQUENCE PRODA_CORTE.00.2". ✅ Conformar: "PRODA_CORTE.00.2 · sequência · arrastada da bin".
+- ✅✅ **A Carta → o MC 2021, os dois caminhos** (2026-12-01, 20:34–20:56, MC 21.12.10, `confirmado`, Ciclo Assist
+  `12c195a8`). A montagem usa `CreateClipsFromAvidMediaFilesFolder` e o fim `CopyBinItems`/`SetMobInfo`/
+  `GetListOfWindows` — nenhum existe sem a API. O que os substitui, medido com a `PRODA_CORTE.00.2` (866 planos, 109
+  masters, 260 arquivos OP-Atom do `Avid MediaFiles`):
+  - **Mídia GERENCIADA = um AAF de masters** (`pyaaf2 link_external_mxf` de cada OP-Atom, uma importação por pasta) +
+    `aro.importar` na `_MIDIAS`: o master entra com o **UMID de material do MXF** = o MobID que já existe no projeto
+    (109 de 109 pelo MobID, 0 offline). Diferente do `CreateClips`, NÃO traz os outros masters que usam os mesmos
+    arquivos (nenhum "que sobra"). ⛔ A trava do crash de 31/10 vale: só pasta com `msmMMOB.mdb` mais novo que os MXF.
+  - **O fim = `BinWindow.MoveMob` da SEQUÊNCIA** da `_SEQ` para a bin do editor: os masters vão JUNTO, ESCONDIDOS (os
+    109; a `_SEQ` fica vazia). Sem cópia, sem `.Copy.01` a renomear. Depois, com a bin fechada, o pyavb deixa à vista
+    só o offline. ⭐ Importar a MESMA timeline de novo na mesma bin: 2 sequências à vista, 109 masters, **0 entradas
+    repetidas** (a duplicata medida às 09:15 é ao mover um MASTER que o destino já guarda escondido — aqui só a
+    sequência se move). ⚠️ A sequência que sai da `_SEQ` sai do Record: recarregar (`carregar_no_record`) no fim.
+  - Botão "Importar para o Media Composer": 80–86 s de ponta a ponta (a mídia, ~55 s, é a maior parte).
+  - **ARRASTO de um AAF solto numa bin do 2021** (o `CF_HDROP` do shell que a janela da Carta arrasta): o MC aceita
+    (`DoDragDrop` → `DRAGDROP_S_DROP`, efeito COPY) e importa na bin sob o ponto, que ganha `*`. ⛔ Mas o `.avb` só
+    vai ao disco com um **"Save All Bins"**: sem `GetBins`/`GetListOfWindows`, o envelope é achado salvando e lendo só
+    as `.avb` com data DEPOIS do soltar — 1 bin, ~2 s depois da soltura. Do soltar à timeline no Record: 83,5 s.
+  - O resto da montagem no 2021 (21:00–21:10, `confirmado`): **o arquivo LINKADO** (o `LinkFile` pelo Source
+    Browser; C04 v1, 27 planos: 8 pelo MobID + 1 linkado, 0 offline, 27–36 s) e **o master OFFLINE à vista**
+    (PRODA_CORTE de outra Carta: 107 online escondidos + 2 offline à vista com nome acentuado, 96 s, 0 repetidos).
+  - ⛔⛔ **O clique sintético do Qt (`ClickAtCoordinates`) vai a QUEM ESTÁ POR CIMA no ponto**, não ao widget do MC:
+    com a Carta FIXADA no topo cobrindo metade do Source Browser, o clique na 1ª linha caía nela — a seleção vinha
+    vazia ("QTreeView has no model or there is no selection") e o master virava offline. Conserto: as janelas do app
+    saem da frente durante o link (`espaco.tela_livre`) e o ponto é conferido (`WindowFromPoint` → raiz do MC) antes
+    de clicar. Vale para TODO clique sintético do ARO.
+  - O Source Browser fecha por `WM_CLOSE` na janela dele em 0,3 s, sem diálogo (o link o deixava aberto). Só se fecha
+    o que o link abriu.
+- ⛔ O ESCRITOR (Conformar `translate.build_avb`, não o MC): a trilha do master pode ser um `SourceClip` DIRETO, sem
+  `Sequence` (o room tone `.wav`, 1 de 109). Somar `components` dava 0 e o clamp do OUT aparava cada clipe dele a 1
+  quadro: A6/A7 terminando em 70 606 em vez de 38 150. Estava também na importação de 30/11 no **MC 24.6, que o
+  escondeu** (manteve o comprimento declarado); o 21.12 mostrou. Banco `protocolos/avb/estruturas.md`.

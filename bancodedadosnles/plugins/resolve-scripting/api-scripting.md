@@ -587,6 +587,19 @@ UHD; DCI). Ciclo Assist, plano `docs/plano/2026-11-07-premiere-proxy-e-merged.md
   `Timeline.SetSetting("useCustomSettings","1")` + `timelineResolutionWidth/Height` = `2048`/`1080` → quadro
   inteiro. Regra: um grupo de render por proporção, largura = altura do proxy × proporção (par).
 - BRAW: o pool diz `4096x2160` (a área de imagem; o ffprobe dá o contêiner, 4128×2176).
+- ⭐ **A TAXA do proxy é a do ORIGINAL, não a da timeline** (Studio 21.1.0.14, macOS, 2026-12-05, produção Pioneiras):
+  FX3 XAVC S 59,94 (2820 quadros) numa timeline de 29,97 → proxy 59,94 com 2820 quadros (clipe a clipe). No mesmo
+  projeto, `Timeline.SetSetting("timelineFrameRate", …)` devolve False depois que o projeto já tem timeline (só a
+  resolução muda com `useCustomSettings`). Regra do autor: proxy SEMPRE na taxa do original, por qualquer conversor —
+  quem não for o Resolve clipe a clipe, conferir. `confirmado`.
+- ⛔ **Fila de vários trabalhos numa sessão:** do 2º trabalho em diante, `LoadRenderPreset("CICLO-OP-ATOM")` não
+  reaplicou (formato ficou `mov/ProRes422P`, o do trabalho anterior; modo 0). Apagar + reinjetar o preset ANTES DE
+  CADA `AddRenderJob` resolveu os 19 seguintes (conferidos: TargetDir, Individual clips, áudio, codec, 1920×1080).
+  `confirmado` (21.1.0.14, macOS, 2026-12-05).
+
+- ⚠️ **TC do proxy em 119,88p** (FX3 XAVC S 120p, 4 clipes, Pioneiras 2026-12-06): o original conta 120 quadros/s no
+  TC (`17:16:17;80`) e o proxy sai com o `tmcd` contando 60 (`17:16:17;040` no ffprobe) — o MESMO instante
+  (80/120 = 40/60 s), mas o rótulo difere. Taxa e nº de quadros batem. A 29,97 e 59,94 o TC bate (877/877).
 
 ### 🆕 Render OP-Atom para o Avid: preset NOSSO injetado + codec pela API — Studio 19.1.4.11, Windows 11, 2026-10-31
 
@@ -1031,6 +1044,47 @@ a subpastas: chamar uma vez por pasta. ⚠️ Importar um segundo DRT no MESMO p
 existem (o mesmo identificador) em vez de criar os novos — teste de religação num projeto limpo. Confiança: `confirmado`.
 
 
+## ⭐⭐ Timeline órfã depois de um media management: religar pelo DRT + `sourceClipsFolders`, NÃO pelo `ReplaceClip` — conferido pela imagem (2026-12-03, Studio 21.1, macOS)
+
+Caso real (um longa, projeto de produção no Resolve Studio 21.1, Mac mini M4): 304 clipes do pool apontavam para as
+cópias RECORTADAS de um media management (`…_S001.mxf`, `…_S002.mxf`) num HD que não existe mais; no disco, só os takes
+originais inteiros. O relink do Resolve procurava pelo nome recortado e nunca achava.
+
+- ⛔ **`MediaPoolItem.ReplaceClip(original)` clipe a clipe (recorte → original inteiro) deu ERRADO na prática.** Antes, o
+  ffprobe confirmou que o TC de cada recorte cabia dentro do original (303 de 304), e num teste isolado o Resolve
+  reposicionou o corte pelo TC. Mesmo assim, o autor viu na timeline planos com entrada/saída ou enquadramento errados.
+  Houve 18 cortes em que duas leituras do ponto de entrada não batiam. A causa não foi isolada (`pendente`), e o sintoma
+  é `confirmado` pelo olho do autor. Não usar para trocar recorte por original.
+- ⭐ **O caminho que deu certo** (as timelines de backup de antes do media management, que referenciam os originais mas
+  vinham com `GetMediaPoolItem()` = `None`, com nome e tempo de origem preservados):
+  1. importar os originais numa bin própria (`ImportMedia`; 307 arquivos);
+  2. exportar cada timeline órfã em DRT (`Timeline.Export`);
+  3. `MediaPool.ImportTimelineFromFile(drt, {"importSourceClips": False, "sourceClipsFolders": [bin]})`.
+
+  A timeline nova sai ligada aos originais. Item a item, ela é igual à de origem em trilha, nome, posição, duração,
+  `GetSourceStartTime()` (±0,01 s) e Zoom/Pan/Tilt/Rotation/Crop/Flip: 253, 684 e 684 itens, **0 diferenças**,
+  0 sem mídia (só Text, transição e Solid Color, que não têm arquivo).
+- ⭐ **Conferido pela IMAGEM.** As timelines religadas foram exportadas em 960x540 H.264, com a trilha da referência
+  desligada, e comparadas quadro a quadro com o mp4 de referência do corte (o offline, com TC e nome do clipe gravados).
+  Medida: correlação normalizada em cinza 96x54, sem as faixas do TC e do nome, agregada por clipe (o item da trilha
+  mais alta é o dono do quadro). Resultado: 199 + 575 clipes, **mediana 0,999 por quadro, nenhum clipe abaixo de 0,85 e
+  nenhum deslizado** (nos suspeitos, busca de ±120 quadros). Isso inclui os 6 planos citados entre os suspeitos da
+  tentativa do `ReplaceClip` e um com zoom de 1,2. As diferenças de COR que sobraram (planos de drone mais claros;
+  inserts com Lumetri/Fusion "não traduzido") estão iguais nas timelines religadas e vêm do conform original, não do
+  relink. `confirmado` (1 projeto, 2 timelines).
+- ⚠️ **Armadilhas da conferência:**
+  - **Letreiro sobreposto engana.** Uma trilha de Text ligada numa timeline e desligada na outra derruba a correlação nos
+    planos escuros e PARECE erro de enquadramento (aconteceu: 5 falsos suspeitos, todos planos com velocidade, que a
+    trilha de anotação marcava). Tire a área do letreiro da conta e compare as duas exportações entre si antes de acusar.
+  - `GetIsTrackEnabled` numa timeline que NÃO é a corrente devolveu `False` em TODAS as trilhas. Depois do
+    `SetCurrentTimeline`, devolveu o valor real. `confirmado` (1 vez, 21.1 Mac).
+  - `TimelineItem.GetProperty()` sem chave devolveu `{}`, e `GetProperty("ZoomX")` devolveu `None`, mesmo na timeline
+    corrente (página aberta não conferida; hipótese: depende da página Edit). `hipotese`.
+  - `GetSourceStartFrame()` trunca (ver acima): para o ponto de entrada, use `GetSourceStartTime()` ou `GetLeftOffset(True)`.
+- **Custo:** 88 min de filme (ALEXA MXF) exportados a 960x540 levaram 81 min no Mac mini M4, e uma timeline de 34 min
+  levou 33 min. A comparação dos 127.588 quadros levou ~11 min (ffmpeg + numpy). Scripts e pranchas ficaram em
+  `MIDIAS DE TESTES/9 SAIDAS DOS APPS/conferencia-PRODUCAO-B-2026-12-03/` (`compare.py`, `sheets.py`, `color.py`).
+
 ## ⭐ `AppendToTimeline` aceita um item OFFLINE do pool — o plano sem mídia entra no lugar (2026-11-25)
 
 Medido no Studio 21.1 (Mac), projetos de laboratório "LAB RELINK WAV PRODA 3" e "LAB ATUALIZAR OFFLINE U03":
@@ -1085,3 +1139,32 @@ Relato inteiro: `contribuicoes/2026-11-27-resolve-2111-legendas-render/` no kit 
 - ⭐ **Documentação da API no 21.2:** em `Developer/Scripting/`, o `README.txt` virou `README.md` + `CHANGELOG.md` (20.0 →
   21.2) + **`DaVinciResolveScript.pyi`** (os tipos, com os métodos e as chaves dos dicionários) — fonte para conferir
   chave de render e método antes de medir.
+
+## 🆕 Relink Windows → Mac, AAF do Avid religando à mídia do projeto, duplicar projeto — relato de um colaborador (PR #7 do kit, 2026-12-01; NÃO reproduzido no lab)
+
+Medido pelo colaborador no Studio **21.1.2.10** (macOS 26 Intel, banco PostgreSQL compartilhado com um colorista no
+Windows, mídia em dois volumes SMB) num projeto real (~7.900 clipes; timeline de ~1.100 planos), cada passo conferido pela
+API. Aqui conta como `inferido` até o lab. Relato inteiro: `contribuicoes/2026-12-01-resolve-relink-aaf-entrega/` no kit.
+- ⭐⭐ **AAF do Avid religando à mídia que JÁ está no projeto:** `ImportTimelineFromFile(aaf, {"importSourceClips": False,
+  "sourceClipsFolders": [todas as pastas do pool]})` = o import da tela com as duas caixas desmarcadas — 2,1 s, 1.093/1.093
+  online, nenhum clipe duplicado. Estende a regra medida aqui para o DRT (§ "Timeline órfã…", 2026-12-03) ao AAF. A lista
+  de pastas é montada à mão (recursiva por `GetSubFolderList`); a timeline cai na pasta de `SetCurrentFolder`.
+  - ⛔ `False` SEM `sourceClipsFolders`: 0/1.097 com clipe (tudo offline).
+  - ⛔⛔ `importSourceClips: True` num projeto de ~7.900 clipes: 304 s parado depois de `Effect type 'Stabilize_2' is not
+    supported`, a chamada devolveu falso e o Resolve caiu (`Incorrect mutex locking order`, abort). ⬜ não se sabe se é o
+    tamanho do pool ou o efeito.
+  - Um clipe de outra taxa (23,976 numa timeline 29,97, nome no AAF SEM extensão) não casou.
+- ⛔ **Change Source Folder (só na interface): o "To" perde a barra FINAL** — From `X:/` → To `/Volumes/<servidor>/` gravou
+  `/Volumes/<servidor>PASTA/…` (7.699 clipes quebrados). Conserto: um Change por pasta de 1º nível, sem barra no fim de
+  nenhum campo. O "Change From" abre PREENCHIDO com a pasta comum da seleção — vazio = seleção errada (misturava duas
+  letras de drive). Juntar clipes de muitas bins: Smart Bin *File Path contains* `:/`. O "To" tem autocompletar do
+  histórico. ⬜ No Windows: `pendente`.
+- Confirma o banco: `endFrame` EXCLUSIVO (§1, medido aqui em 01/10); `RelinkClips` religa mantendo nome, TC, IDT e o item
+  na timeline (3 clipes, pasta plana); e o `ReplaceClip` é perigoso — além do erro de 03/12, **renomeia o item e volta o
+  Input Color Space para "Project"**.
+- **Duplicar projeto** (a API não tem): `ExportProject(nome, drp, True)` + `ImportProject(drp, novo)` — 1,5 s + 5,6 s, com
+  pastas, settings (ACEScct) e conteúdo.
+- **Levar uma timeline a outro projeto só com as mídias dela:** `Timeline.Export(drt, EXPORT_DRT)` →
+  `ImportTimelineFromFile(drt, {})` — 382 clipes (só os usados) + a timeline, 0 offline; o IDT viaja no DRT.
+- Para o piloto: os campos desses diálogos REDESENHAM atrasado (esperar ~3 s e fotografar de novo antes de confirmar); o
+  submenu Clip Operations muda de tamanho conforme a seleção (fotografar com o cursor SOBRE o item antes de clicar).

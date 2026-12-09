@@ -148,6 +148,27 @@ mesmos 1.088 quadros, mesmas 22 frases, mesmo gabarito de 172 mídias.**
 - ⇒ O padrão que se confirma: **o NLE fica com a máquina do editor; percepção pesada vai para
   um servidor da rede**, e o custo de rede é irrelevante ao lado do custo de memória local.
 
+## ⭐⭐ SigLIP 2 num acervo real, guardado e consultado SEM servidor — MEDIDO 2026-12-07
+
+Pioneiras (881 clipes, 30 h), Mac mini M4 16 GB, `siglip2-base-patch16-256` ONNX na CPU. Confiança: `confirmado` para os
+números; a qualidade da busca foi conferida a olho em ~25 frases, sem gabarito.
+
+| o quê | medido |
+|---|---|
+| processar: 1 quadro a cada 2 s (mín. 6), do MP4 de análise 640×360 | 53.995 quadros, 63 min (modelo 58 ms/quadro, ffmpeg 10 min) |
+| **float16 × float32** nas mesmas 20 frases | top-1 20/20, top-10 10/10, top-40 40/40; nota Δ ≤ 0,00006 ⇒ **float16 basta** (83 MB) |
+| a busca: matriz 53.995 × 768 na memória | 8 ms |
+| **só a parte de TEXTO** (`text_model_fp16.onnx`, 565 MB) na máquina que procura | vetor idêntico ao do servidor (cos 1,000000); **1,0 GB** de memória; 1,3 s para carregar; ~20 ms/frase |
+| **sem modelo**: vocabulário (etiquetas + palavras da decupagem, 5.683 termos, 8,7 MB), a média das palavras da frase | **aproximado**: 5,5 dos 10 primeiros em comum (10/10 quando a frase é uma etiqueta; 0–2 em "pôr do sol", "plano aberto de estádio") |
+| **sem modelo**: "parecidos com esta imagem" (média dos quadros do clipe) | exato, 11 ms |
+
+Lições: (1) o que pesa ao CONSULTAR é só o texto — as imagens já viraram número; guarde as frases já codificadas junto
+dos vetores e qualquer máquina as reaproveita. (2) A parte de texto sozinha ainda é 1 GB: no notebook com o MC aberto a
+regra "modelo local nunca" continua (ver a seção de 2026-09-13). (3) Média de vetores de PALAVRAS não substitui a frase
+codificada: serve de último recurso, dito como aproximado. (4) Quadros em LOG sem LUT funcionaram para pessoa, lugar e
+ação ("senhora sorrindo na cozinha", "carro na estrada"); claquete (um instante no começo do take) se perde no passo de
+2 s. Implementação: `_CICLO ASSIST/cicloassist/carta/vetores.py` e `texto_siglip.py`.
+
 ## Onde está a implementação
 
 `_CICLO ASSIST/spikes/busca_visual.py` (a medição) e `cicloassist/midia/vetores.py` (o

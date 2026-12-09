@@ -26,6 +26,12 @@ when_to_use: Quando se descobriu algo que vale para outras pessoas (uma versão 
   `contribuicoes/<AAAA-MM-DD>-<assunto>/` (um `RELATO.md` com o modelo de `contribuicoes/LEIA-ME.md`, e os arquivos).
   Uma verificação automática recusa o pull request que mexer fora dessa pasta.
 - **Relato sem arquivo, ou uma dúvida aberta** → uma issue com o modelo "relato de campo" ou "investigação aberta".
+- ⭐ **Sem conta no GitHub** (ou a pessoa prefere não usar) → a MESMA pasta `contribuicoes/<AAAA-MM-DD>-<assunto>/`, enviada
+  pela caixa de entrada do kit: `python3 ferramentas/enviar_sem_github.py contribuicoes/<pasta>`. Vai só TEXTO: o
+  `RELATO.md`, o código e os testes como texto, e um `JANELA.txt` com a janela de erro descrita (programa e versão,
+  sistema, título, o texto exato, os botões, o que foi apertado, o tamanho). Da tela, no máximo UM print da janela de
+  erro, recortado só nela (`--print janela.png`, PNG/JPEG até 600 KB), conferido com os olhos. A caixa não recebe a
+  identidade de quem envia: o crédito é a linha `Crédito:`.
 
 ## 3. Perguntar sobre o crédito
 
@@ -36,7 +42,7 @@ Pergunte à pessoa, com estas opções, e anote a resposta na linha `Crédito:` 
 - **Anônima** (`Crédito: anônimo`) — não é citada nos créditos.
 
 Seja honesto sobre o limite: o pull request (ou a issue) sempre mostra a conta do GitHub que o abriu. Quem não quer nem
-isso pode mandar o relato a alguém que já contribui, ou esperar uma forma de envio sem conta.
+isso usa a caixa de entrada (`ferramentas/enviar_sem_github.py`): ela não recebe conta nem nome, só o que estiver no relato.
 
 ## 4. Mostrar e conferir
 
@@ -46,7 +52,12 @@ isso pode mandar o relato a alguém que já contribui, ou esperar uma forma de e
 
 ## 5. Enviar (com o "pode enviar")
 
-- Precisa de uma conta no GitHub (a pessoa cria; você não cria contas). Com o `gh` instalado e logado: fork do kit,
+- **Sem GitHub:** `python3 ferramentas/enviar_sem_github.py contribuicoes/<pasta>` mostra o resumo do que vai sair (e
+  roda a varredura); com o "pode enviar", o mesmo comando com `--pode-enviar` (e `--print janela.png`, se houver). Guarde o
+  `id` que ele devolve (fica em `ENVIO.json`) e diga à pessoa como acompanhar: `--acompanhar <id>` mostra recebido,
+  em revisão, entrou ou recusado (com o motivo).
+
+- **Com GitHub:** precisa de uma conta no GitHub (a pessoa cria; você não cria contas). Com o `gh` instalado e logado: fork do kit,
   um ramo, o commit SÓ da pasta da contribuição (mensagem começando por `adicionado:`), o pull request com o modelo.
 - Sem o `gh`: prepare a pasta e o texto e guie a pessoa no site do GitHub, passo a passo.
 - Diga onde ficou (o endereço do pull request ou da issue) e que um mantenedor vai reproduzir no laboratório antes de

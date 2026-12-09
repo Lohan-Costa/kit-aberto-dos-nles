@@ -495,3 +495,16 @@ bin":** perguntar só pelo PRIMEIRO item faz o resultado depender da ORDEM do ar
 No Assist anterior, arrastar só masterclipes dava erro enquanto os **mesmos** masterclipes
 funcionavam se viessem depois de um subclipe. ⇒ **pergunte por cada item até um
 responder** (para no primeiro, então custa uma chamada no caso normal).
+
+## 🆕 Comandos com diálogo e alerta modal pela API — relato de um colaborador (PR #6 do kit, 2026-12-01; NÃO reproduzido no lab)
+
+MC **24.12.6**, macOS 26 Intel, `confirmado` pelo colaborador em 1 caso; aqui `inferido` até o lab
+(`contribuicoes/2026-12-01-avid-multicam-aaf-selector/` no kit).
+- ⛔ `DoCommand(1819)` (MultiGroup) e `DoCommand(1816)` (Group Clips) respondem **"Completed" sem abrir o diálogo** — e não
+  fazem o grupo. Pelo menu Clip › MultiGroup… o diálogo abre. Mesma família do `Overwrite` que "retorna Completed mas não
+  faz nada": confira o RESULTADO.
+- ⛔ **Um alerta modal do MC trava a API gRPC** (ex.: AutoSync "Exception: AUTO_TC_TROUBLE"): as chamadas dão
+  `DEADLINE_EXCEEDED` até alguém fechar o alerta. É outra causa do mesmo sintoma do "Open Project na tela" (acima) —
+  `DEADLINE_EXCEEDED` com a porta aberta = olhar a TELA antes de concluir.
+- O menu do botão direito no Record monitor não lista as câmeras de um grupo (nem na edição nativa); a troca funciona pelo
+  MultiCamera Mode, `Next/Previous in Group` e MultiCam 1–9.

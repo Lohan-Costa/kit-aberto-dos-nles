@@ -77,6 +77,20 @@ Ler 5 KB de XML ao lado de um arquivo de 7 GB é ordens de grandeza mais barato 
 MXF, e é a **única** das três rotas que dá o nome do codec. Para varredura de cartão,
 comece por aqui.
 
+### 🆕 O modo do TC (drop/non-drop) mora no `LtcChange` — e o ffprobe perde no .MP4 (2026-12-06)
+
+`confirmado`, 881 clipes reais (Sony FX6 XAVC-I .MXF e FX3 XAVC S .MP4, produção Pioneiras; ffprobe 7.x, Resolve
+Studio 21.1 macOS). `<LtcChange frameCount="0" value="40533006"/>`: 8 hex em BCD na ordem **QQ SS MM HH** (quadros
+primeiro). No byte de quadros, **bit 0x40 = drop-frame** (SMPTE 12M), 0x80 = color frame; dezenas = bits 4–5. Ex.:
+`40533006` = 06:30:53;00 DF; `66065114` = 14:51:06;26 DF.
+
+- ⛔ **XAVC S .MP4 (FX3): o ffprobe lê o TC do trilho `rtmd` SEM a flag** — sempre `:`, mesmo DF (390/390). O Resolve
+  lê certo e o proxy sai `;`. Comparar o TC do original pelo ffprobe dá falso alarme; o modo vem do XML.
+- ✅ **XAVC-I .MXF (FX6): o ffprobe acerta** (`;` exatamente nos 176 DF do XML, `:` nos 315 NDF).
+- ⚠️ **Câmeras de um mesmo dia em modos diferentes** acontece: no Pioneiras, do DIA07 em diante a FX6 e o som foram para
+  NDF e a FX3 ficou em DF. Quem sincroniza por TC tem de ler o modo de cada um (a mesma etiqueta DF/NDF diverge
+  ~3,6 s por hora corrida). Implementação: `cicloassist/resolve_proxy.tc_com_o_modo_do_xml_sony`.
+
 ## ⚠️ A armadilha AppleDouble, viva neste material
 
 A pasta `Scene1` tem **8 arquivos com extensão `.mxf`** e só 4 são mídia: os outros são

@@ -194,6 +194,7 @@ desloca o fim da trilha. E os masters alcançados batem com `avb_bin/masters.py`
 | estrutura | como ler | observação |
 |---|---|---|
 | trilha | `Track.component` = `Sequence[Filler(0), …, Filler(resto)]` | `index` por `media_kind`: V1… e A1… |
+| ⛔ **trilha de MASTER** | `Track.component` = `Sequence` **ou um `SourceClip` DIRETO** | `confirmado` (2026-12-01, PRODUCAO-A, 1 de 109 masters: o room tone `.wav`, igual no 24.6 e no 21.12). Medir o master somando `components` dá **0** — use o `length` do componente quando não houver `components` (Conformar `translate.comprimento_da_trilha`; o clamp aparava os clipes a 1 quadro) |
 | **trilha INTERNA de efeito** | `efeito.tracks[i].component` = `Sequence[Filler(0), clipe, Filler(0)]` | efeitos se ANINHAM: cor → `INT_EFF_SPATIAL_ADAPTER` → `MotionEffect` → clipe |
 | `TransitionEffect` | `length` = sobreposição, `cutpoint` = frames do lado A | mesma semântica do AAF: **recua** o cursor |
 | ⭐ `MotionEffect.speed_ratio` | racional **timeline ÷ fonte** | 85% = `[79, 68]` = 1,1617; 125% = `[209, 262]`. É a convenção do `SpeedRatio` do AAF e a que `build_drt` espera — sem conversão |

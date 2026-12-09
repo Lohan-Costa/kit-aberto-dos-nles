@@ -85,3 +85,10 @@ já medidas que continuam valendo só lá dentro:
   por `127.0.0.1` mantém o `__adobe_cep__` e roda `evalScript`.
 - `plugins/avid-panel-sdk/README.md` — o `.avpi`, o gateway órfão e a ordem de instalação.
 - `plugins/avid-panel-sdk/arrastar.md` — o que só se mede com o NLE na frente.
+
+## Arquivo gigante numa página por `file://` (2026-12-02, Chrome, Windows 11) — `confirmado`
+
+Para testar uma página que recebe ARQUIVO (Leitor PRPROJ: AAF de 1,6 GB + MP4 de 1,8 GB), o `fetch` + `File` sintético põe tudo na memória.
+`DOM.setFileInputFiles` no `<input type=file>` entrega o arquivo do disco como o usuário escolheria, sem servidor e com a página em
+`file://`; `Blob.slice` lê só os trechos pedidos (2,6 s). Não cobre o arrastar nem a área de transferência real. ⚠️ Olhar a FOTO: os
+testes passavam com a barra nova alargando a página (grade sem `minmax(0, 1fr)`) e botões cortados. Exemplo: `_LEITOR PRPROJ/tests/aaf_navegador.mjs`.

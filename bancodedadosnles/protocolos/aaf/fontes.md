@@ -16,6 +16,7 @@ De onde veio cada bloco de descoberta deste protocolo.
 | Geração/comparação de AAF | `AAF-TOOL/APPS/COMPARADOR AAF`, `BIN AVID`, `LEGENDA AVID` | — | a revisar |
 | Legenda SubCap por template, taxa do AAF, `AAFAttachError` no dual | `Legenda-Para-AAF/` v1.1.0 (GitHub `legenda-para-aaf`) | `BIN AVID/BIN ORIGINAL/TEMPLATE AAF.aaf`, `legenda teste/Sandra_EnglishSub_29052025.srt`; pyaaf2 1.7.1 | confirmado no pyaaf2 (2026-10-02); 24/29.97 no Avid **pendente** → [efeitos.md](efeitos.md) §3e |
 | Inspeção | `RELINKER/docs/explore_aaf.py` | — | ferramenta |
+| AAF de sonorização do Premiere (estéreo em dois slots mono `_L`/`_R`, quase um master por uso, DF) e a leitura por acesso aleatório | `_LEITOR PRPROJ/src/leitor-aaf.js` | um AAF real de 1,6 GB (Premiere 25.6.5), comparado com o pyaaf2 | confirmado no caso (2026-12-02) → [estruturas §9](estruturas.md) |
 
 ## A integrar (próximas rodadas)
 - `RELINKER/docs/effect-sampling-plan.md` — plano de amostragem (método; consolidar quando virar dicionário de efeitos).

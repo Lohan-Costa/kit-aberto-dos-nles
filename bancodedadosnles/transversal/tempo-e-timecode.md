@@ -253,3 +253,37 @@ o portão de TC do casador do religar recusava o original certo como "timecode d
 aceita também o rótulo idêntico tirando o `;`/`:` (Conformar `media/matcher_masters._portao_tc`). A posição na fonte não
 depende disso: a ponte pelo original conta em segundos desde o início do arquivo.
 
+## A SAÍDA escrita num relatório é o último quadro INCLUÍDO; a do arquivo é o quadro seguinte (`confirmado`, autor, 2026-12-02)
+
+O relatório de edição da emissora (29,97 DF, `;` em todos os campos) traz `entrada - saída`, com a saída no último quadro que se ouve: a
+soma dos dois blocos do modelo (28;36;22) só fecha com +1 quadro por bloco, e o autor confirmou. Os arquivos (`.prproj` `End`, AAF
+posição + `Length`) dão o fim EXCLUSIVO. ⇒ Quem escreve TC para pessoa ler mostra `fim − 1 quadro` e mantém a duração `fim − início`;
+as contas (colar pedaços, laço, sobreposição) seguem no fim exclusivo. Leitor PRPROJ `cueSheet` + `tests/tc.mjs`.
+
+- **Deslocar o TC inicial** (descontar a claquete) em DF: o deslocamento é uma contagem de QUADROS (`-5:00` = 150 quadros), não uma
+  diferença de rótulos; o TC absoluto se converte com a regra do DF.
+- **Régua em DF:** o traço "redondo" se calcula pelo RÓTULO (nominal → quadros), não por passo fixo em quadros, que escorrega
+  (01;00;03;18, 01;05;03;28…). Rótulo que não existe (`;00`/`;01` na virada de minuto) vira o primeiro que existe.
+
+## 🆕 Câmera de bolso e pre-roll do gravador — relato de um colaborador (PR #6 do kit, 2026-12-01; NÃO reproduzido no lab)
+
+`confirmado` pelo colaborador em 1 diária real; aqui `inferido` (`contribuicoes/2026-12-01-avid-multicam-aaf-selector/`).
+- **DJI Osmo Pocket 3:** o TC é o RELÓGIO no início do clipe. Deriva de forma IRREGULAR contra o TC jamado (≈0,4–1,9 s/h
+  na mesma diária) e não deriva dentro do clipe. Interpolar entre pontos medidos pela forma de onda deu mediana de 0,03 s
+  (leave-one-out); o ajuste LINEAR chegou a 0,95 s de erro — para sincronizar, ancorar por forma de onda, não por reta.
+- **MixPre-10 II com pre-roll:** um take pode se sobrepor ao anterior com o MESMO áudio (correlação 1,00). Na timeline,
+  cortar a cabeça do take seguinte resolve. Quem casa som por forma de onda pode achar DOIS takes para o mesmo trecho.
+
+## Sony FX3 (XAVC S, `.MP4`): o arquivo diz SEM drop-frame, a câmera gravou DF (`confirmado`, produção real, 2026-12-07)
+
+Medido nos 390 clipes `ILME-FX3` de uma produção real (29,97p, TC DF), ffprobe 8.x, Mac:
+- a trilha `tmcd` do `.MP4` dá o rótulo com `:` (`17:37:16:23`), sem a marca DF;
+- o sidecar `<clipe>M01.XML` (`NonRealTimeMeta`) traz `<LtcChangeTable tcFps="30">` e o primeiro `<LtcChange value="63163717">`:
+  BCD quadro·seg·min·hora, e o bit **0x40 do byte do quadro é a marca DF** (`0x63` = DF + 23 → `17:37:16;23`);
+- o proxy ProRes renderizado pelo Resolve 21 a partir desse MP4 sai com `17:37:16;23` (ele lê o XML ou a marca certa).
+⇒ Mesmos dígitos, separador diferente (é o MESMO TC; ver a seção acima). Quem compara TC como TEXTO entre o original e o
+proxy recusa o par. O Ciclo Assist (`carta/dos_brutos.py`) aceita só quando os dígitos batem E o XML da câmera diz DF, e
+registra a medida. A FX6 (`.MXF`, XDCAM) não tem a divergência.
+⚠️ **120p (`captureFps="119.88p"`, `halfStep="true"`):** três rótulos diferentes para o mesmo clipe — XML `17:16:17;01`
+(base 30), `tmcd` do MP4 `17:16:17:04`, proxy do Resolve `17:16:17;002`. Não decifrado (`pendente`); o par fica com o editor.
+⚠️ Não medido: qual rótulo o Premiere 2026 mostra para o MP4 da FX3 (lê o `tmcd` ou o XML?).

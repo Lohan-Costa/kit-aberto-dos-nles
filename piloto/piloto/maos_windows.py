@@ -603,7 +603,11 @@ def caminho_no_dialogo(dialogo: int, caminho: str) -> None:
     """Diálogo de ARQUIVO do Windows: o caminho direto no campo (combo 1148) e OK — sem teclado (o ABNT2 trocava
     caracteres). Vários arquivos: cada caminho entre aspas, separados por espaço (o Premiere deixa os importados
     SELECIONADOS). ⭐ Seletor de PASTA (`FOS_PICKFOLDERS`): o campo "Folder:" é um Edit SOLTO de id 1152, sem o combo
-    1148 (medido 2026-11-18, Win 11) — tratado aqui também."""
+    1148 (medido 2026-11-18, Win 11) — tratado aqui também.
+    ⛔ No seletor de PASTA, o caminho inteiro + OK só ENTRA na pasta (o diálogo fica aberto dentro dela, com o nome
+    dela no campo; medido 2026-12-02, Win 11, o seletor do Conformar): o 2º passo é o campo VAZIO + OK, que escolhe a
+    pasta ATUAL — feito aqui quando o diálogo continua aberto."""
+    import time as _t
     _portao()
     combo = _u.GetDlgItem(dialogo, 1148)
     edit = 0
@@ -619,4 +623,13 @@ def caminho_no_dialogo(dialogo: int, caminho: str) -> None:
     envia = ctypes.WinDLL("user32").SendMessageW
     envia.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPCWSTR]
     envia(edit, WM_SETTEXT, 0, caminho)
+    _u.PostMessageW(dialogo, WM_COMMAND, 1, 0)
+    if combo or len(caminho.split('" "')) > 1:
+        return
+    for _ in range(20):                                    # seletor de pasta: ele entrou na pasta e esperou?
+        _t.sleep(0.15)
+        if not _u.IsWindow(dialogo):
+            return
+    _portao()
+    envia(edit, WM_SETTEXT, 0, "")
     _u.PostMessageW(dialogo, WM_COMMAND, 1, 0)

@@ -1141,7 +1141,7 @@ canal), `.prproj` em `MIDIAS DE TESTES/3 CONJUNTOS…/conformar/04 SINTETICOS/CA
 
 - **`MZ.Sequence.VideoTimeDisplayFormat`** está fixo em `110` (23,976 non-drop). O enum para os
   outros fps não foi mapeado. É cosmético (a sequência é regida pelos ticks/frame), mas num projeto
-  NTSC o Premiere exibiria o TC no formato errado.
+  NTSC o Premiere exibiria o TC no formato errado. 🆕 100 = 24 e 110 = 23,976 vistos em projetos; 102 = 29,97 DF e 106 = 59,94 DF pelo enum TIMEDISPLAY_* da Adobe, `inferido` (2026-12-02, estruturas.md §7b).
 - **Overlap "first-camera-wins"** na segmentação de áudio COM MERGED: quando uma câmera fica
   totalmente DENTRO do range de outra, o segmento de áudio dela é descartado mas o vídeo ainda entra
   noutra track → o Link cai no áudio "errado". Não crasha; produz linkagem imprecisa.

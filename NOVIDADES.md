@@ -4,6 +4,14 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-09 — contribuir sem conta no GitHub
+
+- **Adicionado:** a **caixa de entrada do kit**. Quem não tem (ou não quer usar) uma conta no GitHub contribui do mesmo
+  jeito: o seu Claude prepara o relato com a skill `ciclo-contribuir`, passa a varredura, mostra o que vai sair e, com o seu
+  "pode enviar", manda pela `ferramentas/enviar_sem_github.py`. Vai só texto e código; da tela, no máximo o print de uma
+  janela de erro, recortado nela (ou a descrição do que a janela diz). O envio não leva o seu nome nem a sua conta: o
+  crédito é o que você escrever no relato. Você acompanha pelo código que o envio devolve (`--acompanhar <id>`).
+
 ## 2026-12-01 — o Media Composer 2021 por dentro, sem a API dos mais novos
 
 - **Adicionado:** o app trabalha com o **Media Composer 2021 no Windows**, que não tem a API dos MCs de 2023 em diante. Uma

@@ -103,3 +103,22 @@ dicionário**, e iterar sobre ele enquanto isso acontece levanta
 `for mob in list(f.content.mobs): ...`. Custou uma execução falha. O caso de uso (desfazer colisão
 de MobID herdado do UMID do MXF) está em
 [../mxf/codecs-proprietarios.md](../mxf/codecs-proprietarios.md) §"sanitizar o AAF".
+
+## 🆕 Grupo do Avid numa sequência por AAF: só troca de câmera se entrar como `Selector` — relato de um colaborador (PR #6 do kit, 2026-12-01; NÃO reproduzido no lab)
+
+Medido pelo colaborador no **MC 24.12.6** (macOS 26 Intel, gRPC 9100), pyaaf2 + pyavb, numa diária real (4 grupos de 2
+câmeras + gravador). Aqui conta como `inferido` até rodar no laboratório. Relato inteiro e o `seletor_aaf.py`:
+`contribuicoes/2026-12-01-avid-multicam-aaf-selector/` no kit.
+- ⛔ Trecho multicam escrito como `SourceClip` → mob do GRUPO: importa, fica online e toca a câmera selecionada, mas o MC
+  trata como clipe comum — o MultiCamera Mode mostra um ângulo só e o `Next in Group` (DoCommand 6101) não faz nada.
+- ✅ O que a edição NATIVA grava (lido com o pyavb numa cópia editada por Overwrite): vídeo = `Selector` (`selected` =
+  índice) com N alternativas; som = `Selector` de 1. As alternativas são `SourceClip`s para o mob INTERNO do grupo
+  (`CompositionMob`, usage que o pyavb mostra como `groupoofter`), com as trilhas V1, A1–A8, V2… (uma sequência por câmera,
+  com filler em volta).
+- ⭐ Escrever o `Selector` pelo pyaaf2 (`Selected` + `Alternates`) dá, depois do import, a MESMA estrutura da edição nativa:
+  o `Next in Group` troca (`selected` 0 → 1) e o MultiCamera Mode mostra os ângulos. **SlotID no mob interno = a ordem das
+  trilhas** (V1=1, A1–A8=2–9, V2=10; conferido em 2 ângulos). Prova: uma diária inteira refeita (1.544 pedaços, 36
+  seletores), 0 diferenças de posição, duração e origem contra a versão anterior.
+- Leitura do `Selector` (o outro lado): §3 de `estruturas.md`.
+- ⬜ Pendentes declarados: receita sintética (2 câmeras com TC sobreposto + WAV polifônico → Group Clips → AAF com
+  `SourceClip` × com `Selector`); grupos com 3+ ângulos (SlotID V3+); MultiGroup com subgrupos; Windows; outras versões do MC.
