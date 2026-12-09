@@ -1,0 +1,483 @@
+{
+ "arquivo": "premiere-27.0.0-darwin.prproj",
+ "bytes_xml": 441206,
+ "PremiereData": "3",
+ "Project": "46",
+ "build": "27.0.0x88 - Tue Dec  8 20:58:15 2026",
+ "classes": {
+  "AudioClip": {
+   "8": 33
+  },
+  "AudioClipTrack": {
+   "7": 33
+  },
+  "AudioClipTrackItem": {
+   "11": 17
+  },
+  "AudioCompileSettings": {
+   "6": 6
+  },
+  "AudioComponentChain": {
+   "4": 83
+  },
+  "AudioComponentParam": {
+   "10": 115
+  },
+  "AudioFader": {
+   "3": 41
+  },
+  "AudioMediaSource": {
+   "2": 8
+  },
+  "AudioMeter": {
+   "2": 41
+  },
+  "AudioMixTrack": {
+   "4": 8
+  },
+  "AudioSequenceSource": {
+   "7": 8
+  },
+  "AudioSettings": {
+   "8": 7
+  },
+  "AudioStream": {
+   "8": 8
+  },
+  "AudioTrackGroup": {
+   "6": 8
+  },
+  "AudioTrackInlet": {
+   "4": 8
+  },
+  "BoolPropertyColumn": {
+   "1": 2
+  },
+  "ClipChannelGroupVectorSerializer": {
+   "1": 16
+  },
+  "ClipChannelSerializer": {
+   "1": 36
+  },
+  "ClipChannelVectorSerializer": {
+   "1": 25
+  },
+  "ClipLoggingInfo": {
+   "10": 16
+  },
+  "ClipProjectItem": {
+   "1": 16
+  },
+  "ColumnList": {
+   "1": 1
+  },
+  "CompileSettings": {
+   "4": 5
+  },
+  "DataTrackGroup": {
+   "1": 8
+  },
+  "DefaultPanProcessor": {
+   "2": 8
+  },
+  "DefaultSequenceSettings": {
+   "2": 1
+  },
+  "DummyCaptureSettings": {
+   "1": 1
+  },
+  "EditTextColumn": {
+   "1": 19
+  },
+  "IngestSettings": {
+   "2": 1
+  },
+  "LabelColumn": {
+   "1": 1
+  },
+  "Link": {
+   "1": 5
+  },
+  "Markers": {
+   "4": 8
+  },
+  "MasterClip": {
+   "12": 16
+  },
+  "Media": {
+   "31": 8
+  },
+  "NameColumn": {
+   "1": 1
+  },
+  "Project": {
+   "46": 1
+  },
+  "ProjectSettings": {
+   "21": 1
+  },
+  "ProjectViewState": {
+   "3": 1
+  },
+  "RootProjectItem": {
+   "1": 1
+  },
+  "ScratchDiskSettings": {
+   "4": 1
+  },
+  "SecondaryContent": {
+   "1": 56
+  },
+  "SelectedItemsColumn": {
+   "1": 1
+  },
+  "Sequence": {
+   "12": 8
+  },
+  "StereoToStereoPanProcessor": {
+   "1": 33
+  },
+  "StringColumn": {
+   "1": 19
+  },
+  "SubClip": {
+   "6": 22
+  },
+  "TimecodeColumn": {
+   "1": 15
+  },
+  "VideoClip": {
+   "11": 18
+  },
+  "VideoClipTrack": {
+   "1": 24
+  },
+  "VideoClipTrackItem": {
+   "8": 5
+  },
+  "VideoCompileSettings": {
+   "9": 6
+  },
+  "VideoComponentChain": {
+   "3": 13
+  },
+  "VideoMediaSource": {
+   "2": 5
+  },
+  "VideoSequenceSource": {
+   "3": 8
+  },
+  "VideoSettings": {
+   "10": 7
+  },
+  "VideoStream": {
+   "24": 5
+  },
+  "VideoTrackGroup": {
+   "13": 8
+  },
+  "WorkspaceSettings": {
+   "1": 1
+  }
+ },
+ "elementos": {
+  "AudioClip": {
+   "8": 33
+  },
+  "AudioClipTrack": {
+   "7": 33
+  },
+  "AudioClipTrackItem": {
+   "11": 17
+  },
+  "AudioCompileSettings": {
+   "6": 6
+  },
+  "AudioComponent": {
+   "3": 123
+  },
+  "AudioComponentChain": {
+   "4": 83
+  },
+  "AudioComponentChains": {
+   "1": 16
+  },
+  "AudioComponentParam": {
+   "10": 115
+  },
+  "AudioFader": {
+   "3": 41
+  },
+  "AudioMediaSource": {
+   "2": 8
+  },
+  "AudioMeter": {
+   "2": 41
+  },
+  "AudioMixTrack": {
+   "4": 8
+  },
+  "AudioSequenceSource": {
+   "7": 8
+  },
+  "AudioSettings": {
+   "8": 7
+  },
+  "AudioStream": {
+   "8": 8
+  },
+  "AudioTrack": {
+   "12": 41
+  },
+  "AudioTrackGroup": {
+   "6": 8
+  },
+  "AudioTrackInlet": {
+   "4": 8
+  },
+  "BoolPropertyColumn": {
+   "1": 2
+  },
+  "Clip": {
+   "19": 51
+  },
+  "ClipChannelGroupVectorSerializer": {
+   "1": 16
+  },
+  "ClipChannelSerializer": {
+   "1": 36
+  },
+  "ClipChannelVectorSerializer": {
+   "1": 25
+  },
+  "ClipChannelVectors": {
+   "1": 16
+  },
+  "ClipChannels": {
+   "1": 25
+  },
+  "ClipItems": {
+   "3": 57
+  },
+  "ClipLoggingInfo": {
+   "10": 16
+  },
+  "ClipProjectItem": {
+   "1": 16
+  },
+  "ClipTrack": {
+   "2": 57
+  },
+  "ClipTrackItem": {
+   "8": 22
+  },
+  "Clips": {
+   "1": 16
+  },
+  "ColumnList": {
+   "1": 1
+  },
+  "Columns": {
+   "1": 1
+  },
+  "CompileSettings": {
+   "4": 5
+  },
+  "Component": {
+   "7": 123
+  },
+  "ComponentChain": {
+   "3": 96
+  },
+  "ComponentOwner": {
+   "1": 71
+  },
+  "Components": {
+   "1": 41
+  },
+  "Content": {
+   "10": 29
+  },
+  "DataTrackGroup": {
+   "1": 8
+  },
+  "DefaultPanProcessor": {
+   "2": 8
+  },
+  "DefaultSequenceSettings": {
+   "2": 1
+  },
+  "DummyCaptureSettings": {
+   "1": 1
+  },
+  "EditTextColumn": {
+   "1": 19
+  },
+  "IngestSettings": {
+   "2": 1
+  },
+  "Items": {
+   "1": 1
+  },
+  "LabelColumn": {
+   "1": 1
+  },
+  "Link": {
+   "1": 5
+  },
+  "LinkContainer": {
+   "1": 8
+  },
+  "Links": {
+   "1": 5
+  },
+  "MarkerOwner": {
+   "1": 35
+  },
+  "Markers": {
+   "4": 8
+  },
+  "MasterClip": {
+   "12": 16
+  },
+  "Media": {
+   "31": 8
+  },
+  "MediaSource": {
+   "4": 13
+  },
+  "NameColumn": {
+   "1": 1
+  },
+  "Node": {
+   "1": 180
+  },
+  "PanProcessor": {
+   "3": 41
+  },
+  "Params": {
+   "1": 74
+  },
+  "PersistentGroupContainer": {
+   "1": 8
+  },
+  "PremiereData": {
+   "3": 1
+  },
+  "Project": {
+   "46": 1
+  },
+  "ProjectItem": {
+   "1": 17
+  },
+  "ProjectItemContainer": {
+   "1": 1
+  },
+  "ProjectSettings": {
+   "21": 1
+  },
+  "ProjectViewState": {
+   "1": 1,
+   "3": 1
+  },
+  "ProjectViewStates": {
+   "1": 1
+  },
+  "Properties": {
+   "1": 180
+  },
+  "RootProjectItem": {
+   "1": 1
+  },
+  "ScratchDiskSettings": {
+   "4": 1
+  },
+  "SecondaryContent": {
+   "1": 56
+  },
+  "SecondaryContents": {
+   "1": 33
+  },
+  "SelectedItemsColumn": {
+   "1": 1
+  },
+  "Sequence": {
+   "12": 8
+  },
+  "SequenceSource": {
+   "4": 16
+  },
+  "Sources": {
+   "1": 8
+  },
+  "StereoToStereoPanProcessor": {
+   "1": 33
+  },
+  "StringColumn": {
+   "1": 19
+  },
+  "SubClip": {
+   "6": 22
+  },
+  "TimecodeColumn": {
+   "1": 15
+  },
+  "Track": {
+   "4": 65
+  },
+  "TrackGroup": {
+   "1": 48
+  },
+  "TrackGroups": {
+   "1": 8
+  },
+  "TrackItem": {
+   "4": 22
+  },
+  "TrackItemGroup": {
+   "1": 5
+  },
+  "TrackItems": {
+   "1": 27
+  },
+  "Tracks": {
+   "1": 16
+  },
+  "TransitionItems": {
+   "3": 57
+  },
+  "VideoClip": {
+   "11": 18
+  },
+  "VideoClipTrack": {
+   "1": 24
+  },
+  "VideoClipTrackItem": {
+   "8": 5
+  },
+  "VideoCompileSettings": {
+   "9": 6
+  },
+  "VideoComponentChain": {
+   "3": 13
+  },
+  "VideoMediaSource": {
+   "2": 5
+  },
+  "VideoSequenceSource": {
+   "3": 8
+  },
+  "VideoSettings": {
+   "10": 7
+  },
+  "VideoStream": {
+   "24": 5
+  },
+  "VideoTrackGroup": {
+   "13": 8
+  },
+  "WorkspaceSettings": {
+   "1": 1
+  }
+ }
+}
