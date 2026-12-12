@@ -1,0 +1,4326 @@
+{
+ "caso": "B03_LAYOUTS_DE_AUDIO",
+ "variante": null,
+ "projeto": "LAB B03 LAYOUTS DE AUDIO",
+ "ajustes_do_projeto": {
+  "timelineFrameRate": true,
+  "timelineResolutionWidth": true,
+  "timelineResolutionHeight": true,
+  "timelineDropFrameTimecode": true,
+  "lidos": {
+   "timelineFrameRate": 25.0,
+   "timelineDropFrameTimecode": "0"
+  }
+ },
+ "nle": "DaVinci Resolve Studio",
+ "versao": "21.0.1.11",
+ "recusados": [],
+ "preferencias": null,
+ "plataforma": "win32",
+ "ffmpeg": "2026-03-22-git-9c63742425-full_build-www.gyan.dev",
+ "pool": [
+  {
+   "clipe": "B03_1CH_MOV-PRORES-MONO.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "1",
+     "nle": "1",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_1CH_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "1",
+     "nle": "1",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_8CH_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "8",
+     "nle": "8",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_4CH_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "4",
+     "nle": "4",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_16CH_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "16",
+     "nle": "16",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_2CH_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_2CH_MOV-PRORES-MONO.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_5CH_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "5",
+     "nle": "5",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_4CH_MOV-PRORES-MONO.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "4",
+     "nle": "4",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_5CH_MOV-PRORES-MONO.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "5",
+     "nle": "5",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_8CH_MOV-PRORES-MONO.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "8",
+     "nle": "8",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_16CH_MOV-PRORES-MONO.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "16",
+     "nle": "16",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_1CH_WAV-BWF.wav",
+   "tipo": "Audio",
+   "codec": "",
+   "formato": "Wave",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "1",
+     "nle": "1",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_2CH_WAV-BWF.wav",
+   "tipo": "Audio",
+   "codec": "",
+   "formato": "Wave",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_4CH_WAV-BWF.wav",
+   "tipo": "Audio",
+   "codec": "",
+   "formato": "Wave",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "4",
+     "nle": "4",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_5CH_WAV-BWF.wav",
+   "tipo": "Audio",
+   "codec": "",
+   "formato": "Wave",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "5",
+     "nle": "5",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_8CH_WAV-BWF.wav",
+   "tipo": "Audio",
+   "codec": "",
+   "formato": "Wave",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "8",
+     "nle": "8",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B03_16CH_WAV-BWF.wav",
+   "tipo": "Audio",
+   "codec": "",
+   "formato": "Wave",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "01:00:00:00",
+     "nle": "01:00:00:00",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "",
+     "nle": "",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "16",
+     "nle": "16",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "timelines": [
+  {
+   "timeline": "TL B03_1CH_MOV-PRORES-MONO.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_1CH_MOV-PRORES-MONO.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300
+       ],
+       [
+        300
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0009,
+        1.0,
+        2.0
+       ],
+       [
+        0.0009,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_1CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_1CH_MOV-PRORES.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_1CH_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300
+       ],
+       [
+        300
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0009,
+        1.0,
+        2.0
+       ],
+       [
+        0.0009,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_1CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_8CH_MOV-PRORES.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_8CH_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+       ],
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0001,
+        0.0202,
+        0.0495,
+        0.0702,
+        0.0902,
+        0.1195,
+        0.1402,
+        0.1602,
+        0.1895,
+        0.2102,
+        0.2395,
+        0.2602,
+        0.2895,
+        0.3095,
+        0.3302,
+        0.3595,
+        0.3802,
+        0.4095,
+        0.4295,
+        0.4502,
+        0.4795,
+        0.5002,
+        0.5202,
+        0.5402,
+        0.5695,
+        0.5895,
+        0.6095,
+        0.6295,
+        0.6495,
+        0.6702,
+        0.6995,
+        0.7195,
+        0.7395,
+        0.7595,
+        0.7802,
+        0.8002,
+        0.8295,
+        0.8495,
+        0.8695,
+        0.8895,
+        0.9102,
+        0.9395,
+        0.9595,
+        0.9795,
+        0.9995,
+        1.0195,
+        1.0395,
+        1.0595,
+        1.0795,
+        1.1002,
+        1.1295,
+        1.1495,
+        1.1695,
+        1.1895,
+        1.2095,
+        1.2295,
+        1.2495,
+        1.2695,
+        1.2895,
+        1.3095,
+        1.3295,
+        1.3502,
+        1.3795,
+        1.3995,
+        1.4195,
+        1.4395,
+        1.4595,
+        1.4795,
+        1.4995,
+        1.5195,
+        1.5395,
+        1.5595,
+        1.5795,
+        1.6002,
+        1.6295,
+        1.6495,
+        1.6695,
+        1.6895,
+        1.7095,
+        1.7295,
+        1.7495,
+        1.7695,
+        1.7895,
+        1.8095,
+        1.8295,
+        1.8502,
+        1.8795,
+        1.8995,
+        1.9195,
+        1.9395,
+        1.9595,
+        1.9795,
+        1.9995,
+        2.0195,
+        2.0395,
+        2.0595,
+        2.0795,
+        2.0995,
+        2.1195,
+        2.1395,
+        2.1595,
+        2.1795,
+        2.1995,
+        2.2202,
+        2.2402,
+        2.2695,
+        2.2895,
+        2.3095,
+        2.3295,
+        2.3495,
+        2.3695,
+        2.3895,
+        2.4095,
+        2.4295,
+        2.4495,
+        2.4702,
+        2.4902
+       ],
+       [
+        0.0001,
+        0.0202,
+        0.0495,
+        0.0702,
+        0.0902,
+        0.1195,
+        0.1402,
+        0.1602,
+        0.1895,
+        0.2102,
+        0.2395,
+        0.2602,
+        0.2895,
+        0.3095,
+        0.3302,
+        0.3595,
+        0.3802,
+        0.4095,
+        0.4295,
+        0.4502,
+        0.4795,
+        0.5002,
+        0.5202,
+        0.5402,
+        0.5695,
+        0.5895,
+        0.6095,
+        0.6295,
+        0.6495,
+        0.6702,
+        0.6995,
+        0.7195,
+        0.7395,
+        0.7595,
+        0.7802,
+        0.8002,
+        0.8295,
+        0.8495,
+        0.8695,
+        0.8895,
+        0.9102,
+        0.9395,
+        0.9595,
+        0.9795,
+        0.9995,
+        1.0195,
+        1.0395,
+        1.0595,
+        1.0795,
+        1.1002,
+        1.1295,
+        1.1495,
+        1.1695,
+        1.1895,
+        1.2095,
+        1.2295,
+        1.2495,
+        1.2695,
+        1.2895,
+        1.3095,
+        1.3295,
+        1.3502,
+        1.3795,
+        1.3995,
+        1.4195,
+        1.4395,
+        1.4595,
+        1.4795,
+        1.4995,
+        1.5195,
+        1.5395,
+        1.5595,
+        1.5795,
+        1.6002,
+        1.6295,
+        1.6495,
+        1.6695,
+        1.6895,
+        1.7095,
+        1.7295,
+        1.7495,
+        1.7695,
+        1.7895,
+        1.8095,
+        1.8295,
+        1.8502,
+        1.8795,
+        1.8995,
+        1.9195,
+        1.9395,
+        1.9595,
+        1.9795,
+        1.9995,
+        2.0195,
+        2.0395,
+        2.0595,
+        2.0795,
+        2.0995,
+        2.1195,
+        2.1395,
+        2.1595,
+        2.1795,
+        2.1995,
+        2.2202,
+        2.2402,
+        2.2695,
+        2.2895,
+        2.3095,
+        2.3295,
+        2.3495,
+        2.3695,
+        2.3895,
+        2.4095,
+        2.4295,
+        2.4495,
+        2.4702,
+        2.4902
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": null,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "trilha": 5,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "trilha": 6,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       6
+      ]
+     ]
+    },
+    {
+     "trilha": 7,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       7
+      ]
+     ]
+    },
+    {
+     "trilha": 8,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_4CH_MOV-PRORES.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_4CH_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600
+       ],
+       [
+        300,
+        400,
+        500,
+        600
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0002,
+        1.0,
+        2.0
+       ],
+       [
+        0.0002,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_16CH_MOV-PRORES.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_16CH_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800
+       ],
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0001,
+        0.0296,
+        0.0496,
+        0.0696,
+        0.0901,
+        0.1196,
+        0.1396,
+        0.1601,
+        0.1896,
+        0.2096,
+        0.2301,
+        0.2501,
+        0.2796,
+        0.3001,
+        0.3201,
+        0.3496,
+        0.3701,
+        0.3996,
+        0.4196,
+        0.4401,
+        0.4696,
+        0.4901,
+        0.5196,
+        0.5396,
+        0.5596,
+        0.5801,
+        0.6001,
+        0.6296,
+        0.6496,
+        0.6696,
+        0.6896,
+        0.7101,
+        0.7396,
+        0.7596,
+        0.7796,
+        0.7996,
+        0.8196,
+        0.8401,
+        0.8696,
+        0.8896,
+        0.9096,
+        0.9296,
+        0.9496,
+        0.9701,
+        0.9996,
+        1.0196,
+        1.0396,
+        1.0596,
+        1.0796,
+        1.0996,
+        1.1196,
+        1.1396,
+        1.1601,
+        1.1801,
+        1.2001,
+        1.2201,
+        1.2401,
+        1.2601,
+        1.2801,
+        1.3096,
+        1.3296,
+        1.3496,
+        1.3696,
+        1.3896,
+        1.4101,
+        1.4301,
+        1.4501,
+        1.4701,
+        1.4901,
+        1.5101,
+        1.5301,
+        1.5596,
+        1.5796,
+        1.5996,
+        1.6196,
+        1.6396,
+        1.6601,
+        1.6801,
+        1.7001,
+        1.7201,
+        1.7401,
+        1.7601,
+        1.7801,
+        1.8096,
+        1.8296,
+        1.8496,
+        1.8696,
+        1.8896,
+        1.9101,
+        1.9301,
+        1.9501,
+        1.9701,
+        1.9901,
+        2.0101,
+        2.0301,
+        2.0501,
+        2.0701,
+        2.0901,
+        2.1101,
+        2.1301,
+        2.1501,
+        2.1796,
+        2.1996,
+        2.2196,
+        2.2396,
+        2.2596,
+        2.2801,
+        2.3001,
+        2.3201,
+        2.3401,
+        2.3601,
+        2.3801,
+        2.4001,
+        2.4296,
+        2.4496,
+        2.4696,
+        2.4896
+       ],
+       [
+        0.0001,
+        0.0296,
+        0.0496,
+        0.0696,
+        0.0901,
+        0.1196,
+        0.1396,
+        0.1601,
+        0.1896,
+        0.2096,
+        0.2301,
+        0.2501,
+        0.2796,
+        0.3001,
+        0.3201,
+        0.3496,
+        0.3701,
+        0.3996,
+        0.4196,
+        0.4401,
+        0.4696,
+        0.4901,
+        0.5196,
+        0.5396,
+        0.5596,
+        0.5801,
+        0.6001,
+        0.6296,
+        0.6496,
+        0.6696,
+        0.6896,
+        0.7101,
+        0.7396,
+        0.7596,
+        0.7796,
+        0.7996,
+        0.8196,
+        0.8401,
+        0.8696,
+        0.8896,
+        0.9096,
+        0.9296,
+        0.9496,
+        0.9701,
+        0.9996,
+        1.0196,
+        1.0396,
+        1.0596,
+        1.0796,
+        1.0996,
+        1.1196,
+        1.1396,
+        1.1601,
+        1.1801,
+        1.2001,
+        1.2201,
+        1.2401,
+        1.2601,
+        1.2801,
+        1.3096,
+        1.3296,
+        1.3496,
+        1.3696,
+        1.3896,
+        1.4101,
+        1.4301,
+        1.4501,
+        1.4701,
+        1.4901,
+        1.5101,
+        1.5301,
+        1.5596,
+        1.5796,
+        1.5996,
+        1.6196,
+        1.6396,
+        1.6601,
+        1.6801,
+        1.7001,
+        1.7201,
+        1.7401,
+        1.7601,
+        1.7801,
+        1.8096,
+        1.8296,
+        1.8496,
+        1.8696,
+        1.8896,
+        1.9101,
+        1.9301,
+        1.9501,
+        1.9701,
+        1.9901,
+        2.0101,
+        2.0301,
+        2.0501,
+        2.0701,
+        2.0901,
+        2.1101,
+        2.1301,
+        2.1501,
+        2.1796,
+        2.1996,
+        2.2196,
+        2.2396,
+        2.2596,
+        2.2801,
+        2.3001,
+        2.3201,
+        2.3401,
+        2.3601,
+        2.3801,
+        2.4001,
+        2.4296,
+        2.4496,
+        2.4696,
+        2.4896
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": null,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "trilha": 5,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "trilha": 6,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       6
+      ]
+     ]
+    },
+    {
+     "trilha": 7,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       7
+      ]
+     ]
+    },
+    {
+     "trilha": 8,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       8
+      ]
+     ]
+    },
+    {
+     "trilha": 9,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       9
+      ]
+     ]
+    },
+    {
+     "trilha": 10,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       10
+      ]
+     ]
+    },
+    {
+     "trilha": 11,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       11
+      ]
+     ]
+    },
+    {
+     "trilha": 12,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       12
+      ]
+     ]
+    },
+    {
+     "trilha": 13,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       13
+      ]
+     ]
+    },
+    {
+     "trilha": 14,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       14
+      ]
+     ]
+    },
+    {
+     "trilha": 15,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       15
+      ]
+     ]
+    },
+    {
+     "trilha": 16,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       16
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_2CH_MOV-PRORES.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_2CH_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300
+       ],
+       [
+        400
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0009,
+        1.0,
+        2.0
+       ],
+       [
+        0.0009,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": true
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_2CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_2CH_MOV-PRORES-MONO.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_2CH_MOV-PRORES-MONO.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400
+       ],
+       [
+        300,
+        400
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0004,
+        1.0,
+        2.0
+       ],
+       [
+        0.0004,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": false
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_2CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_2CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_5CH_MOV-PRORES.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_5CH_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600,
+        700
+       ],
+       [
+        300,
+        400,
+        500,
+        600,
+        700
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0002,
+        1.0,
+        2.0
+       ],
+       [
+        0.0002,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": null,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "trilha": 5,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_4CH_MOV-PRORES-MONO.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_4CH_MOV-PRORES-MONO.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600
+       ],
+       [
+        300,
+        400,
+        500,
+        600
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0002,
+        1.0,
+        2.0
+       ],
+       [
+        0.0002,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_5CH_MOV-PRORES-MONO.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_5CH_MOV-PRORES-MONO.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600,
+        700
+       ],
+       [
+        300,
+        400,
+        500,
+        600,
+        700
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0002,
+        1.0,
+        2.0
+       ],
+       [
+        0.0002,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": null,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "trilha": 5,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_8CH_MOV-PRORES-MONO.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_8CH_MOV-PRORES-MONO.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+       ],
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0001,
+        0.0202,
+        0.0495,
+        0.0702,
+        0.0902,
+        0.1195,
+        0.1402,
+        0.1602,
+        0.1895,
+        0.2102,
+        0.2395,
+        0.2602,
+        0.2895,
+        0.3095,
+        0.3302,
+        0.3595,
+        0.3802,
+        0.4095,
+        0.4295,
+        0.4502,
+        0.4795,
+        0.5002,
+        0.5202,
+        0.5402,
+        0.5695,
+        0.5895,
+        0.6095,
+        0.6295,
+        0.6495,
+        0.6702,
+        0.6995,
+        0.7195,
+        0.7395,
+        0.7595,
+        0.7802,
+        0.8002,
+        0.8295,
+        0.8495,
+        0.8695,
+        0.8895,
+        0.9102,
+        0.9395,
+        0.9595,
+        0.9795,
+        0.9995,
+        1.0195,
+        1.0395,
+        1.0595,
+        1.0795,
+        1.1002,
+        1.1295,
+        1.1495,
+        1.1695,
+        1.1895,
+        1.2095,
+        1.2295,
+        1.2495,
+        1.2695,
+        1.2895,
+        1.3095,
+        1.3295,
+        1.3502,
+        1.3795,
+        1.3995,
+        1.4195,
+        1.4395,
+        1.4595,
+        1.4795,
+        1.4995,
+        1.5195,
+        1.5395,
+        1.5595,
+        1.5795,
+        1.6002,
+        1.6295,
+        1.6495,
+        1.6695,
+        1.6895,
+        1.7095,
+        1.7295,
+        1.7495,
+        1.7695,
+        1.7895,
+        1.8095,
+        1.8295,
+        1.8502,
+        1.8795,
+        1.8995,
+        1.9195,
+        1.9395,
+        1.9595,
+        1.9795,
+        1.9995,
+        2.0195,
+        2.0395,
+        2.0595,
+        2.0795,
+        2.0995,
+        2.1195,
+        2.1395,
+        2.1595,
+        2.1795,
+        2.1995,
+        2.2202,
+        2.2402,
+        2.2695,
+        2.2895,
+        2.3095,
+        2.3295,
+        2.3495,
+        2.3695,
+        2.3895,
+        2.4095,
+        2.4295,
+        2.4495,
+        2.4702,
+        2.4902
+       ],
+       [
+        0.0001,
+        0.0202,
+        0.0495,
+        0.0702,
+        0.0902,
+        0.1195,
+        0.1402,
+        0.1602,
+        0.1895,
+        0.2102,
+        0.2395,
+        0.2602,
+        0.2895,
+        0.3095,
+        0.3302,
+        0.3595,
+        0.3802,
+        0.4095,
+        0.4295,
+        0.4502,
+        0.4795,
+        0.5002,
+        0.5202,
+        0.5402,
+        0.5695,
+        0.5895,
+        0.6095,
+        0.6295,
+        0.6495,
+        0.6702,
+        0.6995,
+        0.7195,
+        0.7395,
+        0.7595,
+        0.7802,
+        0.8002,
+        0.8295,
+        0.8495,
+        0.8695,
+        0.8895,
+        0.9102,
+        0.9395,
+        0.9595,
+        0.9795,
+        0.9995,
+        1.0195,
+        1.0395,
+        1.0595,
+        1.0795,
+        1.1002,
+        1.1295,
+        1.1495,
+        1.1695,
+        1.1895,
+        1.2095,
+        1.2295,
+        1.2495,
+        1.2695,
+        1.2895,
+        1.3095,
+        1.3295,
+        1.3502,
+        1.3795,
+        1.3995,
+        1.4195,
+        1.4395,
+        1.4595,
+        1.4795,
+        1.4995,
+        1.5195,
+        1.5395,
+        1.5595,
+        1.5795,
+        1.6002,
+        1.6295,
+        1.6495,
+        1.6695,
+        1.6895,
+        1.7095,
+        1.7295,
+        1.7495,
+        1.7695,
+        1.7895,
+        1.8095,
+        1.8295,
+        1.8502,
+        1.8795,
+        1.8995,
+        1.9195,
+        1.9395,
+        1.9595,
+        1.9795,
+        1.9995,
+        2.0195,
+        2.0395,
+        2.0595,
+        2.0795,
+        2.0995,
+        2.1195,
+        2.1395,
+        2.1595,
+        2.1795,
+        2.1995,
+        2.2202,
+        2.2402,
+        2.2695,
+        2.2895,
+        2.3095,
+        2.3295,
+        2.3495,
+        2.3695,
+        2.3895,
+        2.4095,
+        2.4295,
+        2.4495,
+        2.4702,
+        2.4902
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": null,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "trilha": 5,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "trilha": 6,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       6
+      ]
+     ]
+    },
+    {
+     "trilha": 7,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       7
+      ]
+     ]
+    },
+    {
+     "trilha": 8,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_16CH_MOV-PRORES-MONO.mov",
+   "inicio_tc": "01:00:00:00",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "01:00:00:00",
+     "esperado_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      90000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 24,
+     "tc_na_agulha": "01:00:00:24",
+     "esperado_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "lido_quadro_e_tc": [
+      24,
+      90024
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 25,
+     "tc_na_agulha": "01:00:01:00",
+     "esperado_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "lido_quadro_e_tc": [
+      25,
+      90025
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "01:00:04:24",
+     "esperado_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      90124
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "01:00:09:24",
+     "esperado_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      90249
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B03_16CH_MOV-PRORES-MONO.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      90000
+     ],
+     "124": [
+      124,
+      90124
+     ],
+     "249": [
+      249,
+      90249
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "01:00:00:00",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800
+       ],
+       [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.0001,
+        0.0296,
+        0.0496,
+        0.0696,
+        0.0901,
+        0.1196,
+        0.1396,
+        0.1601,
+        0.1896,
+        0.2096,
+        0.2301,
+        0.2501,
+        0.2796,
+        0.3001,
+        0.3201,
+        0.3496,
+        0.3701,
+        0.3996,
+        0.4196,
+        0.4401,
+        0.4696,
+        0.4901,
+        0.5196,
+        0.5396,
+        0.5596,
+        0.5801,
+        0.6001,
+        0.6296,
+        0.6496,
+        0.6696,
+        0.6896,
+        0.7101,
+        0.7396,
+        0.7596,
+        0.7796,
+        0.7996,
+        0.8196,
+        0.8401,
+        0.8696,
+        0.8896,
+        0.9096,
+        0.9296,
+        0.9496,
+        0.9701,
+        0.9996,
+        1.0196,
+        1.0396,
+        1.0596,
+        1.0796,
+        1.0996,
+        1.1196,
+        1.1396,
+        1.1601,
+        1.1801,
+        1.2001,
+        1.2201,
+        1.2401,
+        1.2601,
+        1.2801,
+        1.3096,
+        1.3296,
+        1.3496,
+        1.3696,
+        1.3896,
+        1.4101,
+        1.4301,
+        1.4501,
+        1.4701,
+        1.4901,
+        1.5101,
+        1.5301,
+        1.5596,
+        1.5796,
+        1.5996,
+        1.6196,
+        1.6396,
+        1.6601,
+        1.6801,
+        1.7001,
+        1.7201,
+        1.7401,
+        1.7601,
+        1.7801,
+        1.8096,
+        1.8296,
+        1.8496,
+        1.8696,
+        1.8896,
+        1.9101,
+        1.9301,
+        1.9501,
+        1.9701,
+        1.9901,
+        2.0101,
+        2.0301,
+        2.0501,
+        2.0701,
+        2.0901,
+        2.1101,
+        2.1301,
+        2.1501,
+        2.1796,
+        2.1996,
+        2.2196,
+        2.2396,
+        2.2596,
+        2.2801,
+        2.3001,
+        2.3201,
+        2.3401,
+        2.3601,
+        2.3801,
+        2.4001,
+        2.4296,
+        2.4496,
+        2.4696,
+        2.4896
+       ],
+       [
+        0.0001,
+        0.0296,
+        0.0496,
+        0.0696,
+        0.0901,
+        0.1196,
+        0.1396,
+        0.1601,
+        0.1896,
+        0.2096,
+        0.2301,
+        0.2501,
+        0.2796,
+        0.3001,
+        0.3201,
+        0.3496,
+        0.3701,
+        0.3996,
+        0.4196,
+        0.4401,
+        0.4696,
+        0.4901,
+        0.5196,
+        0.5396,
+        0.5596,
+        0.5801,
+        0.6001,
+        0.6296,
+        0.6496,
+        0.6696,
+        0.6896,
+        0.7101,
+        0.7396,
+        0.7596,
+        0.7796,
+        0.7996,
+        0.8196,
+        0.8401,
+        0.8696,
+        0.8896,
+        0.9096,
+        0.9296,
+        0.9496,
+        0.9701,
+        0.9996,
+        1.0196,
+        1.0396,
+        1.0596,
+        1.0796,
+        1.0996,
+        1.1196,
+        1.1396,
+        1.1601,
+        1.1801,
+        1.2001,
+        1.2201,
+        1.2401,
+        1.2601,
+        1.2801,
+        1.3096,
+        1.3296,
+        1.3496,
+        1.3696,
+        1.3896,
+        1.4101,
+        1.4301,
+        1.4501,
+        1.4701,
+        1.4901,
+        1.5101,
+        1.5301,
+        1.5596,
+        1.5796,
+        1.5996,
+        1.6196,
+        1.6396,
+        1.6601,
+        1.6801,
+        1.7001,
+        1.7201,
+        1.7401,
+        1.7601,
+        1.7801,
+        1.8096,
+        1.8296,
+        1.8496,
+        1.8696,
+        1.8896,
+        1.9101,
+        1.9301,
+        1.9501,
+        1.9701,
+        1.9901,
+        2.0101,
+        2.0301,
+        2.0501,
+        2.0701,
+        2.0901,
+        2.1101,
+        2.1301,
+        2.1501,
+        2.1796,
+        2.1996,
+        2.2196,
+        2.2396,
+        2.2596,
+        2.2801,
+        2.3001,
+        2.3201,
+        2.3401,
+        2.3601,
+        2.3801,
+        2.4001,
+        2.4296,
+        2.4496,
+        2.4696,
+        2.4896
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": null,
+    "canais_ok": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       3
+      ]
+     ]
+    },
+    {
+     "trilha": 4,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "trilha": 5,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "trilha": 6,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       6
+      ]
+     ]
+    },
+    {
+     "trilha": 7,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       7
+      ]
+     ]
+    },
+    {
+     "trilha": 8,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       8
+      ]
+     ]
+    },
+    {
+     "trilha": 9,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       9
+      ]
+     ]
+    },
+    {
+     "trilha": 10,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       10
+      ]
+     ]
+    },
+    {
+     "trilha": 11,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       11
+      ]
+     ]
+    },
+    {
+     "trilha": 12,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       12
+      ]
+     ]
+    },
+    {
+     "trilha": 13,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       13
+      ]
+     ]
+    },
+    {
+     "trilha": 14,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       14
+      ]
+     ]
+    },
+    {
+     "trilha": 15,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       15
+      ]
+     ]
+    },
+    {
+     "trilha": 16,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_MOV-PRORES-MONO.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       16
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_1CH_WAV-BWF.wav",
+   "inicio_tc": "01:00:00:00",
+   "modo": "audio",
+   "stills": [],
+   "render": {
+    "arquivo": "renders/RENDER B03_1CH_WAV-BWF.mov",
+    "ok": false,
+    "erro": "render não encontrado",
+    "status": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_1CH_WAV-BWF.wav"
+     ],
+     "canais_da_fonte": [
+      [
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_2CH_WAV-BWF.wav",
+   "inicio_tc": "01:00:00:00",
+   "modo": "audio",
+   "stills": [],
+   "render": {
+    "arquivo": "renders/RENDER B03_2CH_WAV-BWF.mov",
+    "ok": false,
+    "erro": "render não encontrado",
+    "status": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_2CH_WAV-BWF.wav"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_4CH_WAV-BWF.wav",
+   "inicio_tc": "01:00:00:00",
+   "modo": "audio",
+   "stills": [],
+   "render": {
+    "arquivo": "renders/RENDER B03_4CH_WAV-BWF.mov",
+    "ok": false,
+    "erro": "render não encontrado",
+    "status": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_4CH_WAV-BWF.wav"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_5CH_WAV-BWF.wav",
+   "inicio_tc": "01:00:00:00",
+   "modo": "audio",
+   "stills": [],
+   "render": {
+    "arquivo": "renders/RENDER B03_5CH_WAV-BWF.mov",
+    "ok": false,
+    "erro": "render não encontrado",
+    "status": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_5CH_WAV-BWF.wav"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_8CH_WAV-BWF.wav",
+   "inicio_tc": "01:00:00:00",
+   "modo": "audio",
+   "stills": [],
+   "render": {
+    "arquivo": "renders/RENDER B03_8CH_WAV-BWF.mov",
+    "ok": false,
+    "erro": "render não encontrado",
+    "status": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_8CH_WAV-BWF.wav"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B03_16CH_WAV-BWF.wav",
+   "inicio_tc": "01:00:00:00",
+   "modo": "audio",
+   "stills": [],
+   "render": {
+    "arquivo": "renders/RENDER B03_16CH_WAV-BWF.mov",
+    "ok": false,
+    "erro": "render não encontrado",
+    "status": null
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B03_16CH_WAV-BWF.wav"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
