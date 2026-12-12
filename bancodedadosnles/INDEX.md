@@ -233,6 +233,9 @@ maturidade: **alta (todo achado reproduzido)**
 - [propostas/2026-11-23-pacote-aberto/RELATORIO-ENSAIO-3.md](propostas/2026-11-23-pacote-aberto/RELATORIO-ENSAIO-3.md) — Relatório da exportação pública — 3º ensaio (2026-11-24; nada foi publicado)
 - [propostas/2026-11-23-pacote-aberto/RELATORIO-ENSAIO-4.md](propostas/2026-11-23-pacote-aberto/RELATORIO-ENSAIO-4.md) — Relatório da exportação pública — 4º ensaio (2026-11-24, a forma da fase 3; nada foi publicado)
 
+### [Proposta — contribuir sem conta no GitHub (2026-12-09) — NO AR](propostas/2026-12-09-contribuir-sem-github/)
+- [propostas/2026-12-09-contribuir-sem-github/PROPOSTA.md](propostas/2026-12-09-contribuir-sem-github/PROPOSTA.md) — Proposta — contribuir sem conta no GitHub (2026-12-09) — NO AR
+
 ## Skills
 
 - [skills/MAQUINA-NOVA.md](skills/MAQUINA-NOVA.md) — Máquina nova: baixar e ligar as skills da família

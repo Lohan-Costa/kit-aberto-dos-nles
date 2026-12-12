@@ -4,6 +4,20 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-12 — o merged sobre WAV no Premiere, e um conserto no Conformar
+
+- **Adicionado ao banco:** como o Premiere grava o **merged sobre um WAV de vários canais** que ele mesmo importou (um
+  canal por clipe, e o canal de cada trilha escolhido por um mapa em diagonal), e como um plano de merged aparece
+  **numa timeline** (ele aponta a mídia, não a sequência do merged). Quem lê um merged desses tem de pegar o clipe certo,
+  senão o canal 1 toca em todas as trilhas.
+- **Adicionado ao banco:** no **Media Composer**, mover para outra pasta uma bin que ele ainda tem aberta faz aparecer
+  "Failed to save bin" em fila, uma vez por bin, e a API trava atrás dos avisos: feche cada bin pela API antes de mover.
+  E o nome que o MC dá ao master num **LinkFile** fica na memória dele: só a API o troca.
+- **Adicionado ao banco:** no Mac, o **Premiere devolve o caminho do projeto com o acento decomposto** (NFD); compare
+  normalizando, senão o projeto aberto não é achado.
+- **Corrigido no app:** no Conformar, **dois sons (ou duas imagens paradas) com o mesmo nome e conteúdo diferente** nas
+  pastas indicadas derrubavam o relink. Agora eles vão para a sua escolha, como todo empate.
+
 ## 2026-12-09 — o app no Mac com o ffmpeg 9, e uma instalação sem tropeços
 
 - **Corrigido:** com o **ffmpeg 9**, o app não conseguia mais extrair quadros nem reconhecer um arquivo convertido pela

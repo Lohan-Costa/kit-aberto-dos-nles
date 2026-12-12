@@ -175,6 +175,34 @@ O `SubClip` no multicam que referencia um merged clip tem o nome `"arquivo.mov -
 > ⚠️ Um gravador de campo com 4, 6 ou 8 canais não é exceção — é o caso comum em ficção.
 > Medido gerando um `.prproj` com o `builder.py` do Órbita sobre uma diária real de 5 canais.
 
+### ⭐⭐ O merged NUMA TIMELINE: o plano aponta o MasterClip COMPONENTE, não a sequência — 2026-12-10 (`confirmado`, Premiere 26.0.2 Mac)
+
+Ao LER uma timeline com merged (a "cena 04" do Ciclo Assist, C3): o `VideoClipTrackItem`/`AudioClipTrackItem` do
+plano **não** tem `Clip › VideoSequenceSource → Sequence(merged)`. Ele tem `SubClip › MasterClip` = um MasterClip
+**componente** (`<MZ.MergeClipUtils.ComponentMasterClipOriginalName>` = o nome da mídia, ex. `a001_03170256_C002`; o
+`<Name>` = o do merged, `04-01-01`), e o `Clip` dele aponta o ARQUIVO (`VideoMediaSource`/`AudioMediaSource`).
+- **Para saber de que merged o plano veio:** as trilhas da `Sequence` merged apontam os MESMOS MasterClips componentes
+  (`TrackItem › SubClip › MasterClip`). Na cena 04: 240 componentes no projeto, cada um de UM merged só.
+- ⚠️ O MasterClip é referenciado por `ObjectURef` (UID), não `ObjectRef`: a chave é o `uid`, não o `oid` (que vem vazio).
+- O som OP-Atom do merged: um MXF por canal (`…_A03.mxf` = canal 3); no plano o leitor vê canal 1 de cada arquivo.
+- O clipe de câmera SOLTO em OP-Atom: o Premiere põe o MXF da IMAGEM como fonte do som também e acha os canais nos
+  irmãos `<nome>_A0n.mxf` da mesma pasta (que não aparecem no projeto).
+Implementação: `modulos/conformar/motor/prproj/leitura.py::Leitor.merged_do_item` (Ciclo Assist `28bec003`).
+
+### ⭐⭐ Merged sobre o WAV POLIFÔNICO que o Premiere JÁ importou — 2026-12-10 (`confirmado`, Premiere 26.0.2 Mac)
+
+Ao importar um WAV de N canais, o próprio Premiere grava **N `Media` mono** do mesmo arquivo (mesmo `FileKey`; o 1º sem
+`StreamNumber` = canal 0, depois `StreamNumber` 1…N−1 — o formato do [escrita.md §7.1](escrita.md)) e UM MasterClip
+com **N AudioClips** e o grupo "per-source" `(i,0)`. Para o merged não é preciso criar mídia nenhuma: o componente do
+canal `k` = a CÓPIA desse MasterClip (os N clipes) com o grupo em **diagonal** (só o vetor `k` mapeado, o resto
+UINT64_MAX — a tabela abaixo), e a trilha `k` da sequência do merged (e da timeline) = `SubClip.OrigChGrp = k` com o
+`AudioClip` cuja fonte é a `Media` do canal `k`. Escrito assim (Carta → Premiere, a "cena 04" em MP4 + WAV de 5
+canais), aberto e **regravado pelo Premiere**: a estrutura ficou igual — 20/20 peças com A`k` → canal `k`.
+- ⚠️ Quem LÊ um merged desses tem de pegar o clipe VIVO do componente (o do vetor mapeado), não o primeiro: o primeiro
+  toca o canal 1 em todas as trilhas.
+- ⬜ Pendente: conferência de OUVIDO/forma de onda no Premiere (a timeline não desenhou a onda nesta sessão).
+Implementação: Ciclo Assist `cicloassist/carta/merged_prproj.py` (`clipe_vivo`, `_diagonal`).
+
 ### ⭐⭐ O MAPEAMENTO DE CANAIS de um merged clip — medido no A/B, 2026-09-06
 
 `confirmado` — merged NATIVO (`Clip ▸ Merge Clips…`) contra o nosso, na mesma timeline,

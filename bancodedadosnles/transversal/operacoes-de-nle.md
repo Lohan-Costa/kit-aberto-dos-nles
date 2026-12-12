@@ -307,6 +307,16 @@ importação cai. É estado global do app — quem esquece de setar importa no l
 ⚠️ **Avid:** `GetListOfBinItems(bin_relative_path=…)` devolveu 0 itens com todas as formas de caminho
 tentadas. A forma correta é `pendente` desde a primeira rodada.
 
+### 🆕 ⛔ Avid: mover o ARQUIVO da bin (ou a pasta dela) com o MC aberto — `CloseBin` antes (2026-12-10)
+
+`confirmado` (MC 25.12, Mac, Ciclo Assist; medido ao limpar uma prova): com o projeto aberto, levar para outra pasta (a
+lixeira) o `.avb` de uma bin que o MC ainda tem ABERTA — ou a pasta que a contém — faz o MC mostrar
+**"Exception: Failed to save bin"**, UM aviso por bin, em FILA (6 na medida). Enquanto a fila está na tela, a API trava
+atrás dela (o `CloseBin` não volta). Saída medida: devolver as pastas, OK em cada aviso (são iguais; o piloto os
+reconhece pela foto), `CloseBin` pela API e só então mover. ⭐ Regra: antes de mover qualquer coisa do projeto do MC,
+`CloseBin` em CADA bin que vai junto (inclusive as que o MC abriu sozinho para trabalho). Windows: `pendente` (lá o
+arquivo aberto provavelmente nem se move — o sistema trava; medir).
+
 ### 🆕 ⛔ Avid: MOVER item entre bins é o gesto mais comum do editor, e é o menos alcançável (2026-09-12)
 
 Não há comando: `DoCommand` é **sem-parâmetro** (não diz qual item nem para onde) e `SetMobInfo` só
@@ -379,6 +389,12 @@ timeline**. Resolver duplicata sem rastrear estado nenhum é só perguntar.
 **`SetMobInfo`** está em uso de produção, e ⭐ **`CreateCustomColumn` + `GetBinColumnInfo`** permitem **criar coluna
 própria na bin** — é o análogo Avid do XMP privado do Premiere: *onde um plugin pendura o próprio dado dentro do
 projeto do usuário*. Ver [`quickture-avid-helper.md`](../plugins/avid-panel-sdk/quickture-avid-helper.md).
+⭐ **Renomear o master que o MC criou no `LinkFile`: só pela API** (2026-12-10, `confirmado`, MC 25.12 Mac, Ciclo Assist):
+regravar o nome na `.avb` (pyavb) com a bin fechada NÃO pega — o MC guarda o master linkado na memória e, ao reabrir e
+copiar (`CopyBinItems`), volta o nome dele (o MP4 `A001_…` no lugar de `a001_…`). O master que NÓS autoramos (o WAV
+injetado) fica com o nome do arquivo. `SetMobInfo(mob_id, column Name)` antes da cópia resolve (o mob é o mesmo nas bins).
+Ao linkar um WAV o MC nomeia `CENA/TAKE` do BWF (`protocolos/avb/estruturas.md`).
+
 ⚠️ A **cor de etiqueta** do clipe continua `pendente`, e quais campos do `SetMobInfo` aceitam escrita também.
 
 ---
