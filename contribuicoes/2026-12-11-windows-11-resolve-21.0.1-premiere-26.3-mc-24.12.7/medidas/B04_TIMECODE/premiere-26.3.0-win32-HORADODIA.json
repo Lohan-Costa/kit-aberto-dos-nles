@@ -1,0 +1,411 @@
+{
+ "caso": "B04_TIMECODE",
+ "variante": "HORADODIA",
+ "projeto": "<laboratorio>\\bancadas\\premiere\\B04_TIMECODE_HORADODIA\\LAB B04_TIMECODE HORADODIA.prproj",
+ "ajustes_do_projeto": null,
+ "nle": "Adobe Premiere Pro",
+ "versao": "26.3.0",
+ "recusados": [],
+ "preferencias": {
+  "arquivo": "<home>\\Documents\\Adobe\\Premiere Pro\\26.0\\Profile-User\\Adobe Premiere Pro Prefs",
+  "BE.Prefs.DefaultChannelMapID_95_Mono": "Use File",
+  "BE.Prefs.DefaultChannelMapID_95_Stereo": "Use File",
+  "BE.Prefs.DefaultChannelMapID_95_51": "Use File",
+  "BE.Prefs.DefaultChannelMapID_95_MultiMono": "Use File",
+  "BE.Prefs.General.DefaultScaleToFrameSize": "false",
+  "BE.Prefs.General.DefaultSetToFrameSize": "false",
+  "BE.Prefs.StillImages.ScaleToProject": "false"
+ },
+ "plataforma": "win32",
+ "ffmpeg": "2026-03-22-git-9c63742425-full_build-www.gyan.dev",
+ "pool": [
+  {
+   "clipe": "B04_HORADODIA_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": null,
+   "formato": "MOV",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "14:23:47:12",
+     "nle": "14:23:47:12",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B04_HORADODIA_MXF-OP1A.mxf",
+   "tipo": "Video + Audio",
+   "codec": null,
+   "formato": "MXF",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "14:23:47:12",
+     "nle": "14:23:47:12",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "250",
+     "nle": "250",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 25.0,
+     "nle": 25.0,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "0",
+     "nle": "0",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "timelines": [
+  {
+   "timeline": "TL B04_HORADODIA_MOV-PRORES.mov",
+   "inicio_tc": "14:23:47:12",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "14:23:47:12",
+     "esperado_quadro_e_tc": [
+      0,
+      1295687
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      1295687
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 12,
+     "tc_na_agulha": "14:23:47:24",
+     "esperado_quadro_e_tc": [
+      12,
+      1295699
+     ],
+     "lido_quadro_e_tc": [
+      12,
+      1295699
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 13,
+     "tc_na_agulha": "14:23:48:00",
+     "esperado_quadro_e_tc": [
+      13,
+      1295700
+     ],
+     "lido_quadro_e_tc": [
+      13,
+      1295700
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "14:23:52:11",
+     "esperado_quadro_e_tc": [
+      124,
+      1295811
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      1295811
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "14:23:57:11",
+     "esperado_quadro_e_tc": [
+      249,
+      1295936
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      1295936
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B04_HORADODIA_MOV-PRORES.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      1295687
+     ],
+     "124": [
+      124,
+      1295811
+     ],
+     "249": [
+      249,
+      1295936
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "14:23:47:12",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300
+       ],
+       [
+        400
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.52,
+        1.52
+       ],
+       [
+        0.52,
+        1.52
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": true
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": null,
+     "itens": [
+      "B04_HORADODIA_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      null
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": null,
+     "itens": [],
+     "canais_da_fonte": []
+    },
+    {
+     "trilha": 3,
+     "subtipo": null,
+     "itens": [],
+     "canais_da_fonte": []
+    }
+   ]
+  },
+  {
+   "timeline": "TL B04_HORADODIA_MXF-OP1A.mxf",
+   "inicio_tc": "14:23:47:12",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "14:23:47:12",
+     "esperado_quadro_e_tc": [
+      0,
+      1295687
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      1295687
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 12,
+     "tc_na_agulha": "14:23:47:24",
+     "esperado_quadro_e_tc": [
+      12,
+      1295699
+     ],
+     "lido_quadro_e_tc": [
+      12,
+      1295699
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 13,
+     "tc_na_agulha": "14:23:48:00",
+     "esperado_quadro_e_tc": [
+      13,
+      1295700
+     ],
+     "lido_quadro_e_tc": [
+      13,
+      1295700
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 124,
+     "tc_na_agulha": "14:23:52:11",
+     "esperado_quadro_e_tc": [
+      124,
+      1295811
+     ],
+     "lido_quadro_e_tc": [
+      124,
+      1295811
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 249,
+     "tc_na_agulha": "14:23:57:11",
+     "esperado_quadro_e_tc": [
+      249,
+      1295936
+     ],
+     "lido_quadro_e_tc": [
+      249,
+      1295936
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B04_HORADODIA_MXF-OP1A.mov",
+    "quadros": 250,
+    "codigos": {
+     "0": [
+      0,
+      1295687
+     ],
+     "124": [
+      124,
+      1295811
+     ],
+     "249": [
+      249,
+      1295936
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "14:23:47:12",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300,
+        400
+       ],
+       [
+        300,
+        400
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.52,
+        1.52
+       ],
+       [
+        0.52,
+        1.52
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": false
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": null,
+     "itens": [
+      "B04_HORADODIA_MXF-OP1A.mxf"
+     ],
+     "canais_da_fonte": [
+      null
+     ]
+    },
+    {
+     "trilha": 2,
+     "subtipo": null,
+     "itens": [
+      "B04_HORADODIA_MXF-OP1A.mxf"
+     ],
+     "canais_da_fonte": [
+      null
+     ]
+    },
+    {
+     "trilha": 3,
+     "subtipo": null,
+     "itens": [],
+     "canais_da_fonte": []
+    },
+    {
+     "trilha": 4,
+     "subtipo": null,
+     "itens": [],
+     "canais_da_fonte": []
+    }
+   ]
+  }
+ ]
+}
