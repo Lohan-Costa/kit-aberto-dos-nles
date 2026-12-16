@@ -87,6 +87,16 @@ _K = {k: _vp.in_dll(_cg, k) for k in ("kCGWindowNumber", "kCGWindowOwnerPID", "k
                                       "kCGWindowLayer", "kCGWindowBounds", "kCGWindowAlpha")}
 AX_SEM_RESPOSTA = -25204                                    # kAXErrorCannotComplete: o app não respondeu no prazo
 _CAMADAS_DE_JANELA = (0, 3, 8)                              # normal, flutuante, painel modal (o resto é menu, Dock…)
+#: ⭐ A FAIXA de aviso (2026-12-13, Premiere 2027: "Premiere quit unexpectedly while a project was open" · Reopen · ×):
+#: camada 101 — a mesma dos MENUS suspensos —, sem título e FORA da acessibilidade. Sem isto o vigia nunca a via. Só
+#: entra pelo FORMATO de faixa (larga e baixa), para um menu aberto não virar "diálogo desconhecido".
+_CAMADA_DA_FAIXA = 101
+
+
+def _e_faixa(j: dict) -> bool:
+    esq, topo, dir_, base = j["ret"]
+    w, h = dir_ - esq, base - topo
+    return j["camada"] == _CAMADA_DA_FAIXA and j["alfa"] > 0 and not j["titulo"] and 30 <= h <= 80 and w >= 6 * h
 
 
 def _cfstr(texto: str):
@@ -223,8 +233,8 @@ def janelas(processo: str | None = None) -> list[dict]:
     frente para trás. `classe` = o subrole da acessibilidade (AXStandardWindow, AXDialog…); `tem_dono` = é diálogo
     (subrole de diálogo ou modal), o equivalente da janela com dono do Windows."""
     alvo = set(pids(processo)) if processo else None
-    cg = [j for j in _todas_cg() if j["camada"] in _CAMADAS_DE_JANELA and j["alfa"] > 0
-          and (alvo is None or j["pid"] in alvo)]
+    cg = [j for j in _todas_cg() if (alvo is None or j["pid"] in alvo)
+          and ((j["camada"] in _CAMADAS_DE_JANELA and j["alfa"] > 0) or (alvo is not None and _e_faixa(j)))]
     ax = {}
     for pid in {j["pid"] for j in cg}:
         if alvo is not None:
@@ -236,6 +246,9 @@ def janelas(processo: str | None = None) -> list[dict]:
             if area > maiores.get(j["pid"], (0, None))[0]:
                 maiores[j["pid"]] = (area, j["hwnd"])
     for j in cg:
+        if j["camada"] == _CAMADA_DA_FAIXA:             # a faixa de aviso: não está na acessibilidade; é aviso
+            j["classe"], j["tem_dono"] = "faixa", True
+            continue
         a = ax.get(j["hwnd"], {})
         j["classe"] = a.get("subrole", "")
         j["tem_dono"] = a.get("subrole") in ("AXDialog", "AXSystemDialog") or a.get("modal", False)

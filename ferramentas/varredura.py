@@ -35,6 +35,20 @@ MIDIA = {".mov", ".mp4", ".mxf", ".mts", ".m4v", ".avi", ".mkv", ".braw", ".r3d"
          ".drt", ".fcpxml", ".blscene", ".otio"}
 GRANDE = 1_000_000
 QUARENTENA = "contribuicoes/"
+#: ⛔ (2026-12-12, vermelho × azul, H11-1) o texto que o OLHO não vê e o Claude lê: largura zero, bidi, hífen oculto,
+#: caracteres de etiqueta. O kit e as skills SÃO prompt para quem os usa; uma instrução escondida assim passa pela revisão
+#: humana. Vale em todo arquivo (o banco não tem nenhum). O U+200D (junção) só fora de emoji.
+INVISIVEL = re.compile("[\u200b\u200c\u2060-\u2064\u202a-\u202e\u2066-\u2069\u200e\u200f\u00ad\ufeff"
+                       "\U000e0000-\U000e007f\U000e0100-\U000e01ef\u115f\u1160\u3164\uffa0]"
+                       "|(?<![\u2190-\U0010ffff])\u200d|[\ufe00-\ufe0f]{2,}")
+#: ⛔ rodada 3: o seletor de variação suplementar (U+E0100…) e a SEQUÊNCIA de seletores escondem bytes depois de um emoji;
+#: o preenchimento hangul parece espaço. Um U+FE0F sozinho depois de um emoji (⚠️) é normal e passa.
+#: Na QUARENTENA, também o que some na página renderizada: comentário HTML e caractere de controle.
+ESCONDIDO = re.compile(r"^\s*\[[^\]]*\]:\s*(#|<>)|\bhidden\b|display\s*:\s*none|visibility\s*:\s*hidden"
+                       r"|fill\s*=\s*[\"']none|font-size\s*:\s*0", re.I)
+#: arquivos que desenham texto (SVG, HTML) não entram pela quarentena: o texto pode ser invisível na imagem
+DESENHO = {".svg", ".html", ".htm", ".xhtml"}
+CONTROLE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 DOC = re.compile(r"^(ferramentas/varredura\.py|.*\.md)$")   # onde exemplos de caminho são texto, não vazamento
 
 
@@ -67,7 +81,26 @@ def varrer(caminho: str) -> list[tuple[str, int, str]]:
     with open(caminho, "rb") as fh:
         bruto = fh.read()
     texto = bruto.decode("utf-8", errors="replace")
+    if texto.startswith("\ufeff"):
+        texto = texto[1:]            # o BOM do começo é do Windows, não esconde nada
+    na_quarentena = rel.startswith(QUARENTENA)
+    if na_quarentena and os.path.splitext(caminho)[1].lower() in DESENHO:
+        achados.append((rel, 0, "SVG/HTML numa contribuição: o texto pode ficar invisível na imagem — mande em .md"))
+    try:
+        bruto.decode("utf-8")
+        e_texto = b"\x00" not in bruto
+    except UnicodeDecodeError:
+        e_texto = False              # imagem, .drt: byte solto que parece U+00AD não é texto escondido
     for n, linha in enumerate(texto.splitlines(), 1):
+        for m in (INVISIVEL.finditer(linha) if e_texto else ()):
+            achados.append((rel, n, f"caractere invisível U+{ord(m.group(0)[-1]):04X}: o olho não vê, o Claude lê"))
+            break
+        if na_quarentena and e_texto:
+            if "<!--" in linha or ESCONDIDO.search(linha):
+                achados.append((rel, n, "texto que some na página (comentário HTML ou Markdown, hidden, display:none) "
+                                        "numa contribuição: o Claude lê; escreva às claras"))
+            if CONTROLE.search(linha):
+                achados.append((rel, n, "caractere de controle numa contribuição"))
         for p in SEGREDOS:
             if re.search(p, linha):
                 achados.append((rel, n, "SEGREDO (chave ou token)"))

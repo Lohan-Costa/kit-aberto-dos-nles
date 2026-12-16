@@ -150,7 +150,7 @@ mesmos 1.088 quadros, mesmas 22 frases, mesmo gabarito de 172 mídias.**
 
 ## ⭐⭐ SigLIP 2 num acervo real, guardado e consultado SEM servidor — MEDIDO 2026-12-07
 
-Pioneiras (881 clipes, 30 h), Mac mini M4 16 GB, `siglip2-base-patch16-256` ONNX na CPU. Confiança: `confirmado` para os
+PRODUCAO-P (881 clipes, 30 h), Mac mini M4 16 GB, `siglip2-base-patch16-256` ONNX na CPU. Confiança: `confirmado` para os
 números; a qualidade da busca foi conferida a olho em ~25 frases, sem gabarito.
 
 | o quê | medido |

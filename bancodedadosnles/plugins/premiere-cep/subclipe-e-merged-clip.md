@@ -691,3 +691,53 @@ Decisão do autor: o clipe de câmera que não casou som também é entregue, co
 fundir, então ele sai como **subclipe** (`createSubClip(nome, in, out, 0, 1, 1)` + `moveBin`) na bin dos merged, com a cena presumida pelos
 vizinhos (`avid.takes._batizar_orfaos`, `convencao = "posicao"`). `pendente`: ainda não conferido na tela do Premiere.
 Fora daqui continua valendo: o caminho do chat (`criar_merged`, `premiere/merged_cenas.py`) só entrega tomadas com som.
+
+## 🆕 Merged em LOTE pelo menu, sincronizado pelos IN POINTS de uma timeline revisada (2026-12-13, Premiere 27.0 Windows, inglês) — `confirmado` (16 de 16)
+PRODUCAO-P D01: o editor corrigiu a sincronia à mão na timeline de sync; os merged saem DELA, sem refazer o sync.
+- A sincronia por par vem da timeline: `wav_in = início da câmera − início do WAV` (os dois na grade da sequência) →
+  `cam.setInPoint(0,4)` + `wav.setInPoint(quadros×1001/30000 + 1 µs, 4)`. ⛔ Sem o +1 µs o `setInPoint` arredonda para
+  BAIXO na grade do WAV (8,17483 s pedido → 8,14147 s, um quadro antes).
+- ⛔ `app.setProjectViewSelection` só seleciona o que está na bin MOSTRADA pela vista (a única vista era um painel de bin):
+  com câmera e WAV em bins do espelho do HD, a seleção voltou VAZIA. Contorno: `moveBin` dos dois para a bin da vista,
+  mesclar, e devolvê-los (o caminho guardado pelo `treePath`).
+- Foco: `msg_clicar` na ABA do painel de bin + `comando_menu("Clip > Merge Clips")` (11591). O diálogo `#32770` 497×577
+  abre com **In Points** marcado; "Remove Audio From AV Clip" (o merged só com o som direto) por `msg_clicar` — o diálogo
+  LEMBRA a caixa marcada. OK → o merged nasce na bin da seleção com o nome `<câmera>.mov - Merged`. 5,1 s por merged.
+- O merged sincronizado por In Points COMEÇA no ponto de sincronia: o pré-rolo do WAV antes da câmera fica de fora
+  (`getOutPoint` = WAV restante, ou a câmera se ela for mais longa).
+- ⛔ ExtendScript pela ponte CEP do Ciclo Assist: uma barra invertida (`'\'`) no código dá "EvalScript error." (o texto
+  perde o escape no caminho) — usar `String.fromCharCode(92)`.
+Script de dev: `PRODUCAO-P/_PROJETO/_cicloassist/DADOS/scripts_premiere_2026-12-13/orq.py`.
+
+## 🆕 A API UXP do Premiere 27 também NÃO funde (2026-12-13, 27.0.0.88 Windows) — `confirmado (estático)`
+Mesmo método do §3, agora no `Adobe Premiere Pro.exe` (a tabela da API UXP mora nele, com a DESCRIÇÃO de cada método em
+texto; achada pelo controle positivo `createSetInPointAction`). Busca por merge/subclip/multicam na tabela inteira:
+- tem: `isMergedClip` / `isMulticamClip` ("Returns true if the clip Project item is a merged clip"), `createSubClipAction`
+  (subclipe dentro de uma transação, `{takeVideo, takeAudio}`), `createMulticamSequenceFromMedia` ("start-aligned": sem
+  sincronia por TC nem por áudio), `TrackItemSelection` com `SELECTION_MODE_MERGED_CLIP`;
+- NÃO tem: verbo de fundir (`createMerged*`, `mergeClips`… — ausentes no executável inteiro).
+- O `Merge Clips` continua UI: `MergeClipsDialog`, e no C++ `HSL::MergeClipsFromTrackItemSelection` (`HSL\Src\MergeClips.cpp`).
+  ⭐ Esse nome indica a variante do menu que funde a partir de uma SELEÇÃO NA TIMELINE, usando o alinhamento dos clipes na
+  timeline. Seria o caminho natural para a timeline de sync revisada, sem os pontos de entrada nem a ida dos clipes à bin da
+  vista. ⬜ Medir: selecionar câmera + WAV na timeline (UXP `TrackItemSelection` ou clique por mensagem) + o id 11591.
+
+## 🆕⛔ Renomear um MERGED na timeline renomeia o clipe INTERNO dele, invisível à API (2026-12-13, 27.0 Windows) — `confirmado`
+O editor renomeou na timeline clipes que eram merged (o rótulo passou a mostrar `105_C05_03-05 [V]`). Nem a bin mudou, nem
+a API vê o nome novo: `trackItem.name` (DOM) e o QE (`getItemAt(i).name`) devolvem o nome do merged. No `.prproj` salvo o
+nome novo está no `MasterClip` COMPONENTE (a cópia da câmera que existe dentro do merged, §2), não no item da bin.
+Para achá-lo: `<MasterClip ObjectUID=U>…<Name>nome novo</Name>`, e o `SubClip` que aponta para `U` carrega no `<Name>` o
+nome do merged → item da bin. Subclipe comum renomeado na timeline aparece no `trackItem.name` normalmente.
+Leitura: projeto SALVO, gzip. Ciclo Assist/PRODUCAO-P: o nome de volta à bin por `projectItem.name`.
+
+## 🆕⛔⛔ Merge por IN POINTS corta o material ANTES do ponto de sincronia, inclusive a IMAGEM (2026-12-14, 27.0 Windows) — `confirmado`
+Medido: câmera de 99,1 s, WAV de 97,1 s começando 48,8 s depois da câmera, In Points (câmera 48,8 s, WAV 0) → merged de
+**97,1 s**: perdeu os 48,8 s iniciais da imagem. O merged começa no ponto de sincronia, e termina no fim mais longo.
+⇒ Quando o WAV começa DEPOIS da câmera, sincronizar por **Timecode** com o TC do WAV alinhado temporariamente:
+`w.setStartTime(Time com ticks = c.startTime().ticks + deslocamento)` → Merge Clips com o rádio Timecode →
+`w.setStartTime(Time original)`. O merged por TC guarda a união: 145,9 s = 48,8 + 97,1. TC restaurado idêntico ao `bext
+TimeReference` em 17 de 17 WAV. O `setStartTime(Time)` devolve `null` e vale na hora.
+- ⛔ `seq.videoTracks[n].overwriteClip(merged, pos)` com o merged marcado com In Point maior que 0 coloca o clipe em
+  `pos + in`, não em `pos`. Compensar passando `pos − in`. No master comum, o mesmo gesto cai certo (`cicloMontar`).
+- Edit › Clear num merged recém-criado pergunta "The selection you are deleting contains clip references in one or more
+  sequences…" (Yes/No), mesmo sem uso em timeline nenhuma. Não respondido com Yes: sem certeza do alcance.
+- ExtendScript não apaga item de bin: `ProjectItem` não tem `delete`/`remove` (só `deleteBin` de bin).

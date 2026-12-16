@@ -589,6 +589,34 @@ Positioning Data Status    Valid
 fora precisa de validação própria, mesmo quando vem acompanhado de um carimbo dizendo que está
 bom.** Cheque faixa plausível por campo antes de exibir.
 
+## 14. ⭐⭐ O que o banco já sabia e o componente novo não herdou (vermelho × azul das ilhas, 2026-12-12)
+
+O Ciclo Assist juntou três apps num só. As travas de 24/09 (Host por igualdade exata, item 2b; caminho de rede recusado
+pela forma, item 2c; `file:` nas ferramentas de mídia, item 5) estavam nos módulos antigos (7823, 7817, Conformar) — e
+**a porta nova (7824) e a Carta nova nasceram sem elas**. Nenhuma lição era nova; o furo era de PORTE.
+
+- **Checklist por porta e por leitor**, não por app: cada servidor confere `Host`; cada leitor de arquivo que outra
+  máquina escreve trata caminho de rede, JSON fundo (`RecursionError`, não `JSONDecodeError`) e campo que vira caminho.
+- **Campo de arquivo compartilhado que vira caminho é ordem de apagar.** `pasta / campo` com campo absoluto troca a base
+  inteira no pathlib: o Cancelar de um caso "a decidir" apagava qualquer arquivo do editor. Nome que o app gera se
+  confere pela forma NA LEITURA.
+- **Rede por baixo de outras grafias:** `\??\UNC\`, barras de largura total, invisível ou espaço antes do `\\` — normalizar
+  (NFKC, tirar invisíveis) antes de olhar a forma.
+- **Contribuição de estranho é prompt.** A varredura de bytes pega o invisível (largura zero, bidi, seletores de
+  variação, preenchimento hangul) e o que some na página (comentário HTML/Markdown, `hidden`, SVG); homóglifo, base64 e
+  instrução às claras disfarçada de exemplo ficam com a revisão.
+- **A porta para agentes (MCP) não tem o portão do app:** anotar `readOnlyHint`/`destructiveHint` e dizer no
+  `initialize` que o texto lido é dado é mitigação, não trava.
+
+- ⭐ **O impostor de porta se fecha com uma PROVA, não com "a porta atende"** (o item 4 na prática, 13/12): cada motor
+  responde a `?desafio=<hex>` na rota de saúde com `sha256(token + ":" + desafio)`, onde o token é o arquivo 0600
+  sorteado a cada arranque; a janela confere antes de adotar a porta e de carregar a página, e todo cliente confere
+  ANTES de mandar o token. Sem crate de HTTP no Rust: `sha2` já vem no lock do Tauri. Na transição, motor antigo sem a
+  prova não é adotado — o aviso manda fechar ou reiniciar. Prova errada com o token lido: releia o arquivo uma vez (o
+  serviço que reiniciou), e "ninguém atendeu" é outro estado (o pedido falha sozinho, sem entregar nada).
+
+Relatório: `_CICLO ASSIST/docs/seguranca/2026-12-12-vermelho-azul-ilhas.md`.
+
 ## Como auditar um app novo — a ordem que funcionou
 
 1. **Mapeie quem fala com o quê.** Toda porta local, todo `spawn`, todo `eval`/`popen`, todo
@@ -616,3 +644,4 @@ bom.** Cheque faixa plausível por campo antes de exibir.
 | **Órbita** | 2026-08-06 (1ª passada) | 5 altos + 5 médios/baixos | `DRAMASYNC/docs/adr/0012-postura-de-seguranca.md` |
 | **Órbita** | 2026-08-06 (2ª, adversária) | +6, dois deles na correção do mesmo dia | idem, seção "Segunda passada" |
 | **De Lá Pra Cá** | 2026-08-16 (contra o Guia da Emissora) | 1 XSS real (item 11b), lockfile ausente, modelagem STRIDE inexistente | `_DeLaPraCa/modelagens/pos-producao/delapraca-mc/` |
+| **Ciclo Assist** | 2026-12-12 (vermelho × azul das ilhas, 4 rodadas) | 2 críticos, 3 altos, 4 médios; o impostor de porta fechado em 13/12 (prova de identidade), o portão do MCP mantido por decisão | `_CICLO ASSIST/docs/seguranca/2026-12-12-vermelho-azul-ilhas.md` |

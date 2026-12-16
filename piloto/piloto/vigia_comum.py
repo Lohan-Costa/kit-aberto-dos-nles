@@ -88,7 +88,19 @@ def reconhecer(foto: str, catalogo: list[dict]) -> dict | None:
 def agir(hwnd: int, entrada: dict) -> bool:
     """Faz o que o catálogo manda (clique num ponto da janela, em pixels da foto de referência, ou tecla ENTER/ESC) e
     devolve se a janela sumiu."""
-    if not M.frente(hwnd):
+    if entrada.get("frente_do_app"):
+        # ⭐ a janela que não aceita foco (a faixa de aviso do Premiere no Mac, camada 101, 2026-12-13): o APP vai à
+        #   frente e confere-se o app da frente — nunca o Esc do `fechar`, que não a fecha
+        if not all(hasattr(O, f) for f in ("trazer", "pid_de", "_pid_da_frente")):
+            return False                                        # só medido no Mac
+        O.trazer(hwnd)
+        time.sleep(1.0)
+        pid_da_frente = O._pid_da_frente()
+        if pid_da_frente is None or pid_da_frente != O.pid_de(hwnd):
+            return False
+        sx, sy = entrada.get("_escala", (1.0, 1.0))
+        M.clicar(*M.relativo(hwnd, int(entrada["clique"][0] * sx), int(entrada["clique"][1] * sy)))
+    elif not M.frente(hwnd):
         O.fechar(hwnd)                                          # sem foco: fechar direto (WM_CLOSE / botão de fechar)
     elif "clique" in entrada:
         sx, sy = entrada.get("_escala", (1.0, 1.0))

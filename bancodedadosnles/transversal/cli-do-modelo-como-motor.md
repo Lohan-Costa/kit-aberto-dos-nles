@@ -366,7 +366,7 @@ Haiku com 3 mídias por turno.
 
 ### 10.4.1 ⛔⛔ O `format` com ESQUEMA conserta o JSON — e campo opcional vira convite a inventar — `confirmado` (2026-12-06)
 
-Ollama 0.33.3, `qwen3-vl:8b-instruct`, 12 clipes reais (Pioneiras), 6 quadros, `temperature 0`, as mesmas imagens nas três rodadas:
+Ollama 0.33.3, `qwen3-vl:8b-instruct`, 12 clipes reais (PRODUCAO-P), 6 quadros, `temperature 0`, as mesmas imagens nas três rodadas:
 
 | `format` | JSON quebrado | claquete preenchida (nenhum clipe tem) |
 |---|---|---|

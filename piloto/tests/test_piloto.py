@@ -127,3 +127,15 @@ def test_borda_estado_e_toque_em_disco(tmp_path, monkeypatch):
     assert B.borda_viva(100.5) and not B.borda_viva(100.0 + B.VIVO_S + 0.1)
     with pytest.raises(ValueError):
         B.escrever_estado("azul")
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="olhos do Mac")
+def test_a_faixa_de_aviso_entra_e_o_menu_nao():
+    """A faixa do Recovery Mode do Premiere 2027 (camada 101, 492×49, sem título — 2026-12-13) é aviso; um menu
+    suspenso (a mesma camada 101, alto) não."""
+    from piloto import olhos_macos as O
+    faixa = {"camada": 101, "alfa": 1.0, "titulo": "", "ret": (714, 900, 1206, 949)}
+    assert O._e_faixa(faixa)
+    assert not O._e_faixa({**faixa, "ret": (100, 30, 340, 420)})            # menu aberto
+    assert not O._e_faixa({**faixa, "titulo": "Item-0"})
+    assert not O._e_faixa({**faixa, "camada": 0})

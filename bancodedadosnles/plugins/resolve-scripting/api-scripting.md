@@ -587,7 +587,7 @@ UHD; DCI). Ciclo Assist, plano `docs/plano/2026-11-07-premiere-proxy-e-merged.md
   `Timeline.SetSetting("useCustomSettings","1")` + `timelineResolutionWidth/Height` = `2048`/`1080` → quadro
   inteiro. Regra: um grupo de render por proporção, largura = altura do proxy × proporção (par).
 - BRAW: o pool diz `4096x2160` (a área de imagem; o ffprobe dá o contêiner, 4128×2176).
-- ⭐ **A TAXA do proxy é a do ORIGINAL, não a da timeline** (Studio 21.1.0.14, macOS, 2026-12-05, produção Pioneiras):
+- ⭐ **A TAXA do proxy é a do ORIGINAL, não a da timeline** (Studio 21.1.0.14, macOS, 2026-12-05, produção PRODUCAO-P):
   FX3 XAVC S 59,94 (2820 quadros) numa timeline de 29,97 → proxy 59,94 com 2820 quadros (clipe a clipe). No mesmo
   projeto, `Timeline.SetSetting("timelineFrameRate", …)` devolve False depois que o projeto já tem timeline (só a
   resolução muda com `useCustomSettings`). Regra do autor: proxy SEMPRE na taxa do original, por qualquer conversor —
@@ -597,7 +597,7 @@ UHD; DCI). Ciclo Assist, plano `docs/plano/2026-11-07-premiere-proxy-e-merged.md
   CADA `AddRenderJob` resolveu os 19 seguintes (conferidos: TargetDir, Individual clips, áudio, codec, 1920×1080).
   `confirmado` (21.1.0.14, macOS, 2026-12-05).
 
-- ⚠️ **TC do proxy em 119,88p** (FX3 XAVC S 120p, 4 clipes, Pioneiras 2026-12-06): o original conta 120 quadros/s no
+- ⚠️ **TC do proxy em 119,88p** (FX3 XAVC S 120p, 4 clipes, PRODUCAO-P 2026-12-06): o original conta 120 quadros/s no
   TC (`17:16:17;80`) e o proxy sai com o `tmcd` contando 60 (`17:16:17;040` no ffprobe) — o MESMO instante
   (80/120 = 40/60 s), mas o rótulo difere. Taxa e nº de quadros batem. A 29,97 e 59,94 o TC bate (877/877).
 

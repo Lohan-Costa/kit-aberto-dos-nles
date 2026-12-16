@@ -122,6 +122,20 @@ por cima. O catálogo do APP (`cicloassist/avid/avisos_do_mc/`, fotos pelo Print
 do zero ao projeto em 53,5 s, US$ 0. ⛔ As fotos do catálogo do piloto (`catalogos/avid`) foram tiradas de jeitos
 diferentes (tela recortada × PrintWindow) e NÃO comparam com a janela de hoje: referência nova = `PrintWindow`.
 
+⛔⛔⛔ **REGRA (autor, 2026-12-15): ao ABRIR o MC, conferir a janela de TRIAL — e ela vem SEGUIDA de uma confirmação.**
+A sequência medida (MC 21.12.10 trial, Win): **"Avid Media Composer Activation"** (538×423, sem dono, "You have N days
+remaining…", Trial Mode já marcado, Continue em foco) → Continue → **"Avid Media Composer"** (626×120, licença/internet) → OK
+→ só então splash e Select Project (e ainda pode vir o aviso de teclado). As duas estão no catálogo do app
+(`avisos_do_mc/catalogo.json`: `licenca_trial`, `licenca_internet`).
+- **Nunca `_lancar()` + laço esperando a "Select Project".** Abrir é SEMPRE pela rotina que responde o catálogo
+  (`cicloassist.avid.abrir`, que trata os avisos desde o lançamento); se ela não servir (ex.: localizador sem login), o
+  laço manual olha CADA janela nova do processo, fotografa e compara com o catálogo antes de seguir — nada de esperar
+  uma etapa adiante sem saber o que apareceu no meio.
+- Cada gesto na abertura = uma janela esperada: depois do Continue do trial, a PRÓXIMA coisa é a confirmação, não a
+  Select Project. Janela que não está no catálogo = foto e PARAR.
+- **Por quê:** em 15/12 a sessão lançou o MC e deixou um laço esperando a Select Project às cegas, e ia clicar o Continue
+  sem prever a confirmação — o autor parou: "nós já sabemos que a tela de trial vem seguida de uma confirmação".
+
 ## ⛔⛔⛔ Nada age na máquina depois que a pilotagem termina (autor, 2026-11-15)
 
 Vigia, cão de guarda, laço que fecha diálogo: **só existem enquanto alguém pilota** (o Ciclo Assist numa operação, ou

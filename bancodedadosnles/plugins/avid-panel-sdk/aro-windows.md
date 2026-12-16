@@ -130,7 +130,23 @@ Record", pasta `PRODUCAO-A 1` (`_SEQ` + `_MIDIAS`), o Source Browser fechado soz
   nada nosso depois, e um original de 1080 — mostrava `std::exception` no Source e no Record; o master gerenciado
   (MXF) mostrava imagem. O EVENTLOG não registrou nada. Fechar (`abrir.fechar()`, 16 s) e reabrir o MC: os 4 masters
   do relink (os 2 do link e os 2 CLONADOS) com o quadro certo — câmera, take, TC de início e raster de cada arquivo.
-  ⇒ Ver `std::exception` depois de um relink: reabrir o MC ANTES de suspeitar do relink. ⚠️ A foto de 01/12 09:45
+  ⇒ Ver `std::exception` depois de um relink: reabrir o MC ANTES de suspeitar do relink.
+  ⛔ **Mas nem todo `std::exception` é sessão** (2026-12-15, MC 21.12.10 trial, projeto 1080i/59.94): clipes linkados
+  de `.mov` **ProRes 4444 com alpha** (`yuva444p12le`, 29,97p, embrulhados em Matte Key no Source Browser) seguiram em
+  `std::exception` com o MC RECÉM-ABERTO (27 s depois do Open, ARO injetado só para carregar), na sequência e sozinhos
+  no Source, e também dando play pela bin (autor).
+  ⭐⭐ **O que destravou: só ABRIR a janela Source Settings do clipe linkado** (autor, mesmo dia, sem querer). Depois
+  disso, a sequência inteira (v13, 5 artes linkadas) tocou com imagem e alpha certos. A janela **não gravou nada**:
+  o `salvar()` pelo ARO logo depois não regravou nenhuma bin (nenhuma estava suja) ⇒ o que mudou foi o estado do
+  leitor AMA na MEMÓRIA, não o dado do clipe. Hipótese: o leitor do QuickTime/ProRes 4444 nasce quebrado no 1º uso
+  e a Source Settings o reabre. Não medido: se vale para um clipe ou para todos os do mesmo arquivo/plugin, e se
+  volta na próxima abertura do MC. ⇒ antes de concluir "o link não serve", abrir a Source Settings de um clipe
+  linkado e olhar de novo.
+  Comparada a bin `ARTES LINK 2997` no Attic (.1 antes, .2 depois da Source Settings de UMA mídia, .3 depois de uma
+  mudança qualquer do autor): o MC gravou `_IMAGE_BOUNDS_OVERRIDE` (`<Framing>-800/1 -450/1 1600/1 900/1</Framing>`)
+  no mob FÍSICO (CDCI) de **2** das 5 artes (`rdp HJ`, `rdp AM` — as tocadas, não só a aberta) e
+  `_IGNORE_TRACKING = 0` no efeito dos clipes tocados; nada no descritor. As outras 3 tocam SEM o bounds ⇒ o dado
+  gravado não é a cura; a cura é o estado em memória. Ainda não medido: se volta na próxima abertura do MC. ⚠️ A foto de 01/12 09:45
   mostrava só o 1º plano (o master reaproveitado); a prova dos clonados é esta.
 - ✅✅ **E o SOM DIRETO** (2026-12-02, projeto `TESTE AUTOMACAO MC 0112C`, 25 qps): a timeline M06 da diária (V1 OP-Atom
   gerenciado, A1–A2 WAV autorado pelo Sincronizar, A3–A4 som da câmera) relinkada pelo painel para o laboratório

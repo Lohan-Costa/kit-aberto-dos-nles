@@ -4,6 +4,26 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-16 — a arte com alpha montada por fora no Media Composer, e o merged em lote no Premiere
+
+- **Adicionado ao banco:** no **Media Composer 2021**, uma **promo montada por fora**, num `.avb` escrito sem abrir a
+  timeline: a chamada, a vinheta e as artes com alpha em **Matte Key**, cada arte num segmento só, na forma que o próprio
+  MC grava. O que derruba a arte (MPEG de GOP longo dentro do Matte Key: troque por DNxHD) e um master com o **mesmo
+  nome** da vinheta em outra bin, que fez a timeline apontar a mídia errada.
+- **Adicionado ao banco:** arte em **ProRes 4444 linkada** no MC 2021 mostrava `std::exception` no monitor, mesmo com o
+  MC recém-aberto. **Abrir a janela Source Settings de uma delas destravou todas** — e nada foi gravado na bin que
+  explique. Antes de concluir que o link não serve, abra a Source Settings de um clipe e olhe de novo.
+- **Adicionado ao piloto:** ao abrir o MC em modo de avaliação (trial), a janela do trial vem **seguida de uma
+  confirmação**. O piloto olha cada janela nova da abertura, em vez de esperar a tela de projetos às cegas.
+- **Adicionado ao banco:** no **Premiere**, o merged em lote pelo menu (com In Points da timeline revisada), por que o
+  merge por In Points corta a imagem antes da sincronia, e que renomear um merged na timeline vai ao clipe de dentro,
+  que a API não enxerga. A API nova (UXP) do 27.0 também não funde merged.
+- **Adicionado ao banco:** o **Premiere 2027 no Mac** depois de uma queda: a faixa do Recovery Mode e o diálogo de
+  recuperação, previstos antes de abrir; e um projeto do Premiere salvo no Mac e aberto no Windows com a mídia no mesmo
+  disco externo: tudo offline, e o `changeMediaPath` religa.
+- **Mudado:** a **varredura** do kit também acha texto escondido (caracteres invisíveis, comentários e blocos ocultos)
+  no que chega em `contribuicoes/`.
+
 ## 2026-12-12 — o merged sobre WAV no Premiere, e um conserto no Conformar
 
 - **Adicionado ao banco:** como o Premiere grava o **merged sobre um WAV de vários canais** que ele mesmo importou (um

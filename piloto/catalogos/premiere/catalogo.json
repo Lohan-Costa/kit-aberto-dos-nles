@@ -10,5 +10,30 @@
   ],
   "limite": 20,
   "acao_em_palavras": "OK"
+ },
+ {
+  "nome": "Recovery Mode: Premiere caiu com projeto aberto (faixa vermelha)",
+  "foto": "recovery_toast_27_mac.png",
+  "texto": "Premiere quit unexpectedly while a project was open. [Reopen] [×]",
+  "quando": "ao ABRIR o Premiere depois de uma queda com projeto aberto e SEM esse projeto na linha de comando; previsto pela RecoveryOpenProjectInfos do plist com.Adobe.Premiere Pro.<NN>.0 (Premiere 2027, macOS, 2026-12-13). Camada 101, fora da acessibilidade. Gesto do autor: o ×, que esvazia a lista; NUNCA o Reopen (abre a cópia do projeto que caiu)",
+  "clique": [
+   465,
+   24
+  ],
+  "frente_do_app": true,
+  "limite": 12,
+  "acao_em_palavras": "× (fechar o aviso)"
+ },
+ {
+  "nome": "macOS: reabrir as janelas do Premiere depois de uma queda",
+  "foto": "macos_reabrir_janelas_mac.png",
+  "texto": "Na última vez que você abriu Premiere, ele foi forçado a encerrar durante a reabertura das janelas. Deseja tentar reabrir essas janelas novamente? [Não Reabrir] [Reabrir]",
+  "quando": "ao ABRIR o Premiere depois de ele morrer durante a restauração de janelas do AppKit (macOS 15.6.1 pt-BR, Premiere 2027, 2026-12-13). Gesto do autor: Não Reabrir. Também pela acessibilidade: click button \"Não Reabrir\" of window 1",
+  "clique": [
+   63,
+   266
+  ],
+  "limite": 12,
+  "acao_em_palavras": "Não Reabrir"
  }
 ]

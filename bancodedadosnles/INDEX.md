@@ -108,11 +108,12 @@ Regras: [README.md](README.md) (o que é o banco) · [CONVENCOES.md](CONVENCOES.
 - [plugins/baselight/README.md](plugins/baselight/README.md) — Baselight (FilmLight) — projetos, mídia, conform e a FLAPI
 
 ### [Plugins — Premiere Pro (CEP)](plugins/premiere-cep/) · maturidade: **alta (painel validado)**
-- dados (para os apps): [api-metodos.json](plugins/premiere-cep/dados/api-metodos.json) · [chat-video-pro.json](plugins/premiere-cep/dados/chat-video-pro.json) · [chopchop.json](plugins/premiere-cep/dados/chopchop.json) · [distribuicao.json](plugins/premiere-cep/dados/distribuicao.json) · [eddie-ai.json](plugins/premiere-cep/dados/eddie-ai.json) · [premiere-copilot.json](plugins/premiere-cep/dados/premiere-copilot.json) · [quatro-paineis.json](plugins/premiere-cep/dados/quatro-paineis.json) · [selector.json](plugins/premiere-cep/dados/selector.json)
+- dados (para os apps): [api-metodos.json](plugins/premiere-cep/dados/api-metodos.json) · [avisos-de-abertura](plugins/premiere-cep/dados/avisos-de-abertura) · [chat-video-pro.json](plugins/premiere-cep/dados/chat-video-pro.json) · [chopchop.json](plugins/premiere-cep/dados/chopchop.json) · [distribuicao.json](plugins/premiere-cep/dados/distribuicao.json) · [eddie-ai.json](plugins/premiere-cep/dados/eddie-ai.json) · [premiere-copilot.json](plugins/premiere-cep/dados/premiere-copilot.json) · [quatro-paineis.json](plugins/premiere-cep/dados/quatro-paineis.json) · [selector.json](plugins/premiere-cep/dados/selector.json)
 - [plugins/premiere-cep/README.md](plugins/premiere-cep/README.md) — Plugins — Premiere Pro (CEP)
 - [plugins/premiere-cep/addendum-desofuscacao.md](plugins/premiere-cep/addendum-desofuscacao.md) — Addendum — o que a desofuscação revelou (e o que ela corrigiu)
 - [plugins/premiere-cep/api-extendscript.md](plugins/premiere-cep/api-extendscript.md) — ExtendScript do Premiere — API de montagem de timeline (e as armadilhas)
 - [plugins/premiere-cep/arrastar-e-selecao.md](plugins/premiere-cep/arrastar-e-selecao.md) — Arrastar para um painel CEP, e o que uma seleção de bin devolve
+- [plugins/premiere-cep/avisos-de-abertura.md](plugins/premiere-cep/avisos-de-abertura.md) — Premiere: os avisos que sobem ao ABRIR depois de uma queda — e como saber ANTES
 - [plugins/premiere-cep/chat-video-pro-arquitetura.md](plugins/premiere-cep/chat-video-pro-arquitetura.md) — Chat Video Pro — painel que carrega o próprio Node, ffmpeg e um índice RAG
 - [plugins/premiere-cep/chopchop-algoritmo.md](plugins/premiere-cep/chopchop-algoritmo.md) — Chop Chop (Resolve) — a leitura completa do algoritmo
 - [plugins/premiere-cep/chopchop-arquitetura.md](plugins/premiere-cep/chopchop-arquitetura.md) — Chop Chop Sync and Bin — o concorrente direto, nos dois NLEs
