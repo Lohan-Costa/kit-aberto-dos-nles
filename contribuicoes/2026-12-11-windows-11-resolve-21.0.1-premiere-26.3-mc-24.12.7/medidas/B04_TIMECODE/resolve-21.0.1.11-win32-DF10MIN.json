@@ -1,0 +1,381 @@
+{
+ "caso": "B04_TIMECODE",
+ "variante": "DF10MIN",
+ "projeto": "LAB B04 TIMECODE DF10MIN",
+ "ajustes_do_projeto": {
+  "timelineFrameRate": true,
+  "timelineResolutionWidth": true,
+  "timelineResolutionHeight": true,
+  "timelineDropFrameTimecode": true,
+  "lidos": {
+   "timelineFrameRate": 29.97,
+   "timelineDropFrameTimecode": "1"
+  }
+ },
+ "nle": "DaVinci Resolve Studio",
+ "versao": "21.0.1.11",
+ "recusados": [],
+ "preferencias": null,
+ "plataforma": "win32",
+ "ffmpeg": "2026-03-22-git-9c63742425-full_build-www.gyan.dev",
+ "pool": [
+  {
+   "clipe": "B04_DF10MIN_MXF-OP1A.mxf",
+   "tipo": "Video + Audio",
+   "codec": "Avid DNxHR HQ",
+   "formato": "MXF OP1A",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "00:09:59;15",
+     "nle": "00:09:59;15",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "300",
+     "nle": "300",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 29.97,
+     "nle": 29.97,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "1",
+     "nle": "1",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "clipe": "B04_DF10MIN_MOV-PRORES.mov",
+   "tipo": "Video + Audio",
+   "codec": "Apple ProRes 422",
+   "formato": "QuickTime",
+   "conferencias": [
+    {
+     "campo": "Start TC",
+     "esperado": "00:09:59;15",
+     "nle": "00:09:59;15",
+     "ok": true
+    },
+    {
+     "campo": "Frames",
+     "esperado": "300",
+     "nle": "300",
+     "ok": true
+    },
+    {
+     "campo": "FPS",
+     "esperado": 29.97,
+     "nle": 29.97,
+     "ok": true
+    },
+    {
+     "campo": "Resolution",
+     "esperado": "1920x1080",
+     "nle": "1920x1080",
+     "ok": true
+    },
+    {
+     "campo": "Audio Ch",
+     "esperado": "2",
+     "nle": "2",
+     "ok": true
+    },
+    {
+     "campo": "Drop frame",
+     "esperado": "1",
+     "nle": "1",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "timelines": [
+  {
+   "timeline": "TL B04_DF10MIN_MXF-OP1A.mxf",
+   "inicio_tc": "00:09:59;15",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "00:09:59;15",
+     "esperado_quadro_e_tc": [
+      0,
+      17985
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      17985
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 14,
+     "tc_na_agulha": "00:09:59;29",
+     "esperado_quadro_e_tc": [
+      14,
+      17999
+     ],
+     "lido_quadro_e_tc": [
+      14,
+      17999
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 15,
+     "tc_na_agulha": "00:10:00;00",
+     "esperado_quadro_e_tc": [
+      15,
+      18000
+     ],
+     "lido_quadro_e_tc": [
+      15,
+      18000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 149,
+     "tc_na_agulha": "00:10:04;14",
+     "esperado_quadro_e_tc": [
+      149,
+      18134
+     ],
+     "lido_quadro_e_tc": [
+      149,
+      18134
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 299,
+     "tc_na_agulha": "00:10:09;14",
+     "esperado_quadro_e_tc": [
+      299,
+      18284
+     ],
+     "lido_quadro_e_tc": [
+      299,
+      18284
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B04_DF10MIN_MXF-OP1A.mov",
+    "quadros": 300,
+    "codigos": {
+     "0": [
+      0,
+      17985
+     ],
+     "149": [
+      149,
+      18134
+     ],
+     "299": [
+      299,
+      18284
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "00:09:59;15",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300
+       ],
+       [
+        400
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.5005,
+        1.5015
+       ],
+       [
+        0.5005,
+        1.5015
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": true
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B04_DF10MIN_MXF-OP1A.mxf"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "timeline": "TL B04_DF10MIN_MOV-PRORES.mov",
+   "inicio_tc": "00:09:59;15",
+   "modo": null,
+   "stills": [
+    {
+     "posicao_na_timeline": 0,
+     "tc_na_agulha": "00:09:59;15",
+     "esperado_quadro_e_tc": [
+      0,
+      17985
+     ],
+     "lido_quadro_e_tc": [
+      0,
+      17985
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 14,
+     "tc_na_agulha": "00:09:59;29",
+     "esperado_quadro_e_tc": [
+      14,
+      17999
+     ],
+     "lido_quadro_e_tc": [
+      14,
+      17999
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 15,
+     "tc_na_agulha": "00:10:00;00",
+     "esperado_quadro_e_tc": [
+      15,
+      18000
+     ],
+     "lido_quadro_e_tc": [
+      15,
+      18000
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 149,
+     "tc_na_agulha": "00:10:04;14",
+     "esperado_quadro_e_tc": [
+      149,
+      18134
+     ],
+     "lido_quadro_e_tc": [
+      149,
+      18134
+     ],
+     "ok": true
+    },
+    {
+     "posicao_na_timeline": 299,
+     "tc_na_agulha": "00:10:09;14",
+     "esperado_quadro_e_tc": [
+      299,
+      18284
+     ],
+     "lido_quadro_e_tc": [
+      299,
+      18284
+     ],
+     "ok": true
+    }
+   ],
+   "render": {
+    "arquivo": "renders/RENDER B04_DF10MIN_MOV-PRORES.mov",
+    "quadros": 300,
+    "codigos": {
+     "0": [
+      0,
+      17985
+     ],
+     "149": [
+      149,
+      18134
+     ],
+     "299": [
+      299,
+      18284
+     ]
+    },
+    "codigos_ok": true,
+    "tc_do_render": "00:09:59;15",
+    "audio": [
+     {
+      "trilha": 1,
+      "canais": 2,
+      "tons_por_canal": [
+       [
+        300
+       ],
+       [
+        400
+       ]
+      ],
+      "claques_por_canal": [
+       [
+        0.5005,
+        1.5015
+       ],
+       [
+        0.5005,
+        1.5015
+       ]
+      ]
+     }
+    ],
+    "tc_ok": true,
+    "claques_ok": true,
+    "canais_ok": true
+   },
+   "trilhas_de_audio": [
+    {
+     "trilha": 1,
+     "subtipo": "stereo",
+     "itens": [
+      "B04_DF10MIN_MOV-PRORES.mov"
+     ],
+     "canais_da_fonte": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
