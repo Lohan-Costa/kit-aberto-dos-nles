@@ -473,6 +473,10 @@ Operado de fora pela ponte do laboratório (`laboratorio-de-midia/lab/bancadas/p
 - ⚠️ No render (`exportAsMediaDirect`, "Match Source – Apple ProRes 422"), o estéreo mapeado em 2 mono sai **L = R = canal
   1 + canal 2**. Se o mapeamento "2 Mono" é o padrão do Premiere ou desta máquina: `pendente`
   (`BE.Prefs.DefaultChannelMapID_95_Stereo` existe; valor não decifrado).
+- 🆕 Relato de colaborador (PR #14 do kit, Premiere **26.3.0, Windows 11**, `inferido` até o lab; `contribuicoes/2026-12-11-windows-11-resolve-21.0.1-premiere-26.3-mc-24.12.7/`): o MXF
+  OP1a estéreo sai **L = R** no render também lá (B01, B02, B04); o mov de 1 stream estéreo mantém L/R. A bancada do
+  lab no Windows: os OP-Atom de áudio aparecem "recusados" mesmo importados (comparação de caminho `/` × `\`), e
+  `abrir_premiere`/`fechar_premiere` são só do Mac (lá: `Start-Process` e `app.quit()` pela ponte, < 2 s).
 - `createNewSequenceFromClips` começa em **00:00:00:00** e com 3 V + 4 A; o nome perde a extensão (`s.name = …` depois
   devolve). `setZeroPoint(ticks)` põe a régua no TC do clipe. Ticks: 254016000000 por segundo; `timebase` = ticks/quadro.
 - Quadro: `setPlayerPosition(String(k*timebase))` + QE `exportFramePNG(q.CTI.timecode, caminho)` (acrescenta `.png`).

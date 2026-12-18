@@ -107,6 +107,9 @@ Regras: [README.md](README.md) (o que é o banco) · [CONVENCOES.md](CONVENCOES.
 ### [Baselight (FilmLight) — projetos, mídia, conform e a FLAPI](plugins/baselight/) · maturidade: **baixa (doc oficial lida, nada medido)**
 - [plugins/baselight/README.md](plugins/baselight/README.md) — Baselight (FilmLight) — projetos, mídia, conform e a FLAPI
 
+### [Final Cut Pro — como se fala com ele por fora](plugins/final-cut/)
+- [plugins/final-cut/README.md](plugins/final-cut/README.md) — Final Cut Pro — como se fala com ele por fora
+
 ### [Plugins — Premiere Pro (CEP)](plugins/premiere-cep/) · maturidade: **alta (painel validado)**
 - dados (para os apps): [api-metodos.json](plugins/premiere-cep/dados/api-metodos.json) · [avisos-de-abertura](plugins/premiere-cep/dados/avisos-de-abertura) · [chat-video-pro.json](plugins/premiere-cep/dados/chat-video-pro.json) · [chopchop.json](plugins/premiere-cep/dados/chopchop.json) · [distribuicao.json](plugins/premiere-cep/dados/distribuicao.json) · [eddie-ai.json](plugins/premiere-cep/dados/eddie-ai.json) · [premiere-copilot.json](plugins/premiere-cep/dados/premiere-copilot.json) · [quatro-paineis.json](plugins/premiere-cep/dados/quatro-paineis.json) · [selector.json](plugins/premiere-cep/dados/selector.json)
 - [plugins/premiere-cep/README.md](plugins/premiere-cep/README.md) — Plugins — Premiere Pro (CEP)

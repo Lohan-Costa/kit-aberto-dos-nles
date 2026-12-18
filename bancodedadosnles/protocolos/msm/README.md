@@ -97,6 +97,10 @@ geração de AMA-link em lote (já que a parte `.aaf` é território conhecido).
   até REINICIAR o MC; depois de reiniciar, export e DRT acharam a mídia na pasta nova. ⇒ mover mídia já usada = reiniciar.
   ⛔ **Terceira vez (2026-10-31):** o Ciclo Assist propôs `MXF\9999_CICLO_SPIKE` sem consultar esta linha. Quem vai
   criar pasta na `Avid MediaFiles`: **só dígitos, sempre**.
+- 🆕 Relato de colaborador (PR #13 do kit, MC **2026.8 macOS**, `inferido`; `contribuicoes/2026-12-09-resolve-para-media-composer-aaf-do-render/`): a subpasta de `MXF/` com
+  letras e sublinhado ficou sem `msmMMOB.mdb`/`msmFMID.pmr` com o MC rodando; renomeada só com números, indexou. E,
+  deduzido de uma árvore existente (não testado à parte): a raiz renomeada com sufixo (`Avid MediaFiles#<projeto>`) fica
+  desativada — só vale a pasta chamada exatamente `Avid MediaFiles`.
 - ⭐ **A convenção do autor para a diária** (2026-10-31, prática da casa, não regra do MC): o número da pasta sai da
   **data de gravação** (do caminho onde a mídia vive); a diária de VÍDEO termina em **0** e a de ÁUDIO, com o mesmo
   número, em **1** (ex. ilustrativo: `202610290` vídeo, `202610291` áudio — o formato da data é do editor). Alternativa: o áudio na MESMA pasta do vídeo — aí

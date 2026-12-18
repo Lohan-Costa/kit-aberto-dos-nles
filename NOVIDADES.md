@@ -4,6 +4,19 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-18 — os quatro relatos de 16/12 entram no banco, e o Final Cut ganha a sua pasta
+
+- **Adicionado ao banco (relatos de colaboradores, ainda não repetidos no laboratório):**
+  - **Resolve → Media Composer:** o AAF exportado da timeline deixa a imagem offline; o AAF gerado junto com o render
+    deixa tudo online. A caixa "Use unique filenames" é a que põe o `V1-0001_` no nome. Crédito: @sergioazev.
+  - **Windows 11:** o Python 3.14 derruba a API do Resolve (use o 3.13), e a queda do B06 acontece também no Windows.
+    O Media Composer 2024.12.7 importa pela API mantendo L/R separados, onde o Premiere e o Resolve juntam. Crédito: @marcelodaros.
+  - **Final Cut Pro 13:** nova pasta `plugins/final-cut/`, a primeira de um programa sem API de edição. Ele é usado por
+    fora, por FCPXML. Crédito: @alfbarros.
+  - **Media Composer 2024.12.7:** export H.264 pela API; o alpha do PNG tem de entrar invertido no Matte Key; e o
+    `SetPosition` só anda pelo número do quadro. Crédito: @marcelodaros.
+- **Corrigido:** as duas imagens da nota dos avisos de abertura do Premiere agora aparecem no kit público.
+
 ## 2026-12-16 — a arte com alpha montada por fora no Media Composer, e o merged em lote no Premiere
 
 - **Adicionado ao banco:** no **Media Composer 2021**, uma **promo montada por fora**, num `.avb` escrito sem abrir a

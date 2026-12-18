@@ -1168,3 +1168,39 @@ API. Aqui conta como `inferido` até o lab. Relato inteiro: `contribuicoes/2026-
   `ImportTimelineFromFile(drt, {})` — 382 clipes (só os usados) + a timeline, 0 offline; o IDT viaja no DRT.
 - Para o piloto: os campos desses diálogos REDESENHAM atrasado (esperar ~3 s e fotografar de novo antes de confirmar); o
   submenu Clip Operations muda de tamanho conforme a seleção (fotografar com o cursor SOBRE o item antes de clicar).
+
+## 🆕 Resolve → MC pelo AAF do RENDER; o Python 3.14 e a queda do B06 no Windows — relatos de colaboradores (PRs #13 e #14 do kit, 2026-12-09/11; NÃO reproduzidos no lab)
+
+### Studio 21.1 → Media Composer 2026.8 (macOS, Apple Silicon) — PR #13
+Medido pelo colaborador numa diária real (67 clipes XAVC 4K 23,976 → proxies DNxHR LB em OP-Atom, 201 MXF, 36 GB), cada
+proxy conferido contra o original. Aqui conta como `inferido` até o lab. Relato e o `aaf_nome_de_fita.py`: `contribuicoes/2026-12-09-resolve-para-media-composer-aaf-do-render/` no kit.
+- ⛔⛔ **AAF exportado da TIMELINE (API e menu) → no MC o som fica online e a imagem OFFLINE.** Os três MXF de um clipe
+  (`<clipe>.mxf`, `<clipe>_A01.mxf`, `<clipe>_A02.mxf`) compartilham UM UMID de material; no AAF da timeline o master de
+  som usa esse UMID e o de imagem usa um UMID próprio do Resolve.
+- ✅ **AAF gerado JUNTO com o render** (preset `AVID AAF`): imagem e som online, um master por clipe, UMID igual ao do
+  MXF em 67/67.
+- ⭐ **O prefixo `V1-0001_` do preset de fábrica** (tabela "Resolve → OP-Atom", acima) vem da caixa **"Use unique
+  filenames"**: desmarcada pela TELA, o nome sai `<clipe>.mxf`. Pela API não há chave, e recarregar o preset pela API
+  marca de novo (combina com o `UniqueFilenameStyle` aceito e ignorado, acima) ⇒ o preset NOSSO injetado segue o caminho.
+- ⛔ **A mob de fita sai com o nome VAZIO** nesse AAF (coluna Tape vazia no MC), e `SetClipProperty("Reel Name", …)`
+  devolve `True` sem gravar (21.1). Contorno do colaborador: uma CÓPIA do AAF com a fita preenchida pelo nome do clipe
+  (pyaaf2; 336 mobs antes e depois, mesmos ids, 67 nomes trocados) — com ela a coluna Tape mostra o nome.
+- Importar só o `.mdb` trouxe só o áudio. A API não expõe as opções de conform por reel (158 chaves do projeto lidas).
+- Repetiu o que o banco já tinha: o quadro inicial no nome do render sem preset (21.1 Mac) e a pasta não numérica sem
+  índice no MC 2026.8 Mac (`protocolos/msm/README.md`).
+
+### Studio 21.0.1.11 no Windows 11 (laboratório B01–B06) — PR #14
+Medido pelo colaborador com as bancadas do kit (1 rodada por caso). Aqui `inferido` até o lab. Relato e os JSON das
+bancadas: `contribuicoes/2026-12-11-windows-11-resolve-21.0.1-premiere-26.3-mc-24.12.7/` no kit.
+- ⛔⛔ **Python 3.14.6 derruba o processo ao importar o `DaVinciResolveScript`** (access violation em `load_dynamic`, ao
+  carregar o `fusionscript.dll`); o 3.13.5 conecta em ~0 s com o mesmo Resolve aberto. O `py` padrão da máquina era o
+  3.14. Mac: `pendente` (linha na `transversal/matriz-de-plataforma.md`).
+- ⛔⛔ **A queda do B06 (21.1 Mac, acima) se repete no Windows:** timeline vazia + `AppendToTimeline` da câmera +
+  `AddTrack("audio", "adaptive4")` → o Resolve.exe fecha (`0xc0000374`, corrupção de heap em `ntdll`) e deixa um dump de
+  ~1 GB em `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\logs\`. Só o `AutoSyncAudio` segue certo (offset 96000).
+- OP-Atom do B01 (V01 + A01 + A02) entrou como UM clipe de 2 canais (pool de 6, não 8) e o render mistura 1 e 2 — o
+  mesmo do relato `2026-11-25-resolve-21-1-1-opatom-agrupado-l-igual-r` (Mac 21.1.1).
+- `SetCurrentRenderFormatAndCodec("mov", "ProRes422")` + `AudioCodec: "lpcm"` renderiza COM som no 21.0.1 do Windows ⇒
+  a célula "Win 21" da linha do render na matriz.
+- ⚠️ Com a biblioteca de projetos ATUAL num PostgreSQL da rede, a bancada cria os projetos lá: trocar para o Local
+  Database antes (`ProjectManager`) e devolver depois.

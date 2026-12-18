@@ -432,7 +432,7 @@ dentro do `.avpi` seria pior: a pasta é `rwxrwxrwx`, então qualquer processo l
   sequência montada (o .prproj de 2023 do R04, 88 planos), com a sequência fora do Record; o `GetMarkers` devolve os
   28 com o comentário acentuado e o TC certo (`00:00:44:11` para o offset 1067 a 23,976).
 - **`SetPosition`** existe no 25.12 (no 25.6 Windows não): corpo `mob_id` + `offset` (ou `timecode`) — não há campo
-  `position`. Leva o Record ao quadro pedido (conferido pela foto do monitor).
+  `position`. (No 24.12.7 Windows ele existe, mas o `timecode` é IGNORADO e só o `offset` anda: relato do PR #16, no fim.) Leva o Record ao quadro pedido (conferido pela foto do monitor).
   ⛔⛔ **Mas pode TRAVAR o MC para sempre (2026-11-26, MC 25.12 Mac, `confirmado` uma vez):** com o List Tool aberto e
   logo depois de um `ExportFile`, um `SetPosition {mob_id, offset 144}` não respondeu, e dali em diante NADA respondeu
   (API, AppleEvent `activate`, cliques — o X do List Tool não fechava), com 0,2 % de CPU. A pilha (`sample`) é um
@@ -508,3 +508,43 @@ MC **24.12.6**, macOS 26 Intel, `confirmado` pelo colaborador em 1 caso; aqui `i
   `DEADLINE_EXCEEDED` com a porta aberta = olhar a TELA antes de concluir.
 - O menu do botão direito no Record monitor não lista as câmeras de um grupo (nem na edição nativa); a troca funciona pelo
   MultiCamera Mode, `Next/Previous in Group` e MultiCam 1–9.
+
+## 🆕 MC 24.12.7 (Windows): `ImportFile`, export H.264 e marca em Matte Key pela API — relatos de um colaborador (PRs #14 e #16 do kit, 2026-12-11/14; NÃO reproduzidos no lab)
+
+MC Ultimate **2024.12.7** (Panel SDK 26.7), Windows 11, 1 monitor, `[::1]:9100` pelo `cicloassist.avid.mcapi`; cada item
+medido 1× a 3× num projeto 1080p/24 real ou com a mídia do laboratório, conferido por ffprobe e pela foto. Aqui
+`inferido` até o lab. Relatos: `contribuicoes/2026-12-14-avid-24127-export-h264-e-marca-pela-api/` e `contribuicoes/2026-12-11-windows-11-resolve-21.0.1-premiere-26.3-mc-24.12.7/` no kit.
+- ⭐ **`SetPosition`: o campo `timecode` é IGNORADO** (`Completed` e a agulha parada, 2×); `offset` (quadros desde o
+  início da sequência, base 0) leva ao quadro exato, 6/6. Último quadro: `Go to End` (6103) para UM depois do último;
+  `Step Backward` (6208) e então `Mark OUT` (6210).
+- ⛔ **Matte Key de PNG RGBA comum: o alpha tem de entrar INVERTIDO.** Com `iInvertAlpha FALSE` e
+  `_ATN_IMPORT_IM_INVERT_ALPHA 0` o export sai com a tela TODA BRANCA e o texto vazado (o Source mostra o matte sobre
+  branco); com os dois ligados (o padrão do preset "Untitled") sai certo. Sinal no export: o bitrate do H.264 despenca
+  (7,9 → 0,8 Mbps). Medido nos dois sentidos. (As artes da promo no MC 2021 também entram como Matte Key: `aro-windows.md`.)
+- **Duração do still importado:** manda o atributo `_ATN_IMPORT_IM_SFI_DURATION` (segundos, no `attrList`); trocar só
+  `iDuration` é ignorado. ⭐ `LoadSetting` de preset de IMPORT (bloco `IMst`, envelope `<AvClass id="SETG"/>`) funciona
+  como o de export.
+- ⛔ **Primeiro still num projeto HD: o modal "NTSC & PAL"** ("This operation requires you to select a SD format…",
+  janela "Avid Media Composer" 424×143). Decisão PERMANENTE do projeto: enquanto aberto o `ImportFile` não volta (120 s) e
+  a API fica muda. Para o catálogo de avisos, como `decisao` (o piloto não responde sozinho).
+- **Export MP4/H.264 por `LoadSetting`** (bloco `EXst` de um preset do perfil): descritor ativo = índice `AMAFI_EXPORT`,
+  `avcaveragebitrate` 8000000 (CBR), AAC 2 canais 320000. Trocando `"24000//1001"` por `"24//1"` numa sequência 24p o MP4
+  saiu a 24/1 exato (148.099 quadros, 7,68 Mbps, tag de TC = início da sequência; 1h42 em ~32 min). Fim do export = a
+  janela "AvidMediaComposer" (402×125) sumir e o arquivo parar de crescer. ⚠️ `iUseMarks` e `iUseEnabledTracks` TRUE:
+  exporta só entre as marcas e só as trilhas LIGADAS — religar todas antes (Ctrl+A com o foco na timeline).
+- **DoCommand que funcionaram:** 1802 New Video Track · 6102/6103 · 6208 · 6209/6210 (no monitor ativo;
+  `MakeViewerActive` funciona) · 6214 · 6216 Overwrite · 1030 Undo · 1808 Avid Titler+. Não há comando para ligar todas
+  as trilhas (725 na lista). `GetMobTrackInfo` → `track_info_list` lê `selected` e `monitored`.
+- Gestos do piloto: patch por arrasto do botão V1 do Source ao V9 do Record (2/2); ⚠️ o clique no quadradinho de
+  MONITOR ALTERNA (desligou a monitoração de todas as trilhas de vídeo) — conferir pela API; `DuplicateBinItems` só age
+  com `[mob_id]` (lista), e a cópia nasce "<nome>.Copy.0N".
+- **`ImportFile(import_settings_name="Untitled", destination_video_drive="<RÓTULO> (D:)", destination_audio_drive=idem,
+  destination_bin=<bin absoluta>)`** → `Completed` em ~2 s, master na bin em 5–11 s, mídia em `MXF\1\`. Conferido na
+  mídia gravada (B01/B02/B06 do lab): mov ProRes → DNxHD SQ com quadro, TC e canais exatos; MXF OP1a estéreo mantém
+  L/R SEPARADOS (o Premiere 26.3 e o Resolve 21.0.1 dão L = R); XDCAM HD 50 é MANTIDO (sem transcodificar) com 8 canais;
+  WAV BWF de 4 canais exato. ⚠️ Os arquivos de áudio de um WAV levam o nome do clipe truncado (`B06_SOM_WAA01…`), não
+  `A01…`: quem procura a mídia pelo prefixo `A0` não acha.
+- A API não apaga master nem mídia. Pelo piloto: no "Are you sure you want to delete media files?" o foco nasce no
+  Cancel (um Enter cancela).
+- Titler+ pela interface (`DoCommand 1808`): investigação aberta — o número digitado substitui o TEXTO se a janela
+  "Avid Titler+" não vier à frente antes do clique; "Align H./V." jogou o texto para fora do quadro.

@@ -83,6 +83,10 @@
      "*.csv"
     ],
     [
+     "binario",
+     "plugins/premiere-cep/dados/avisos-de-abertura/*.png"
+    ],
+    [
      "fica",
      "*/dados/*"
     ],
