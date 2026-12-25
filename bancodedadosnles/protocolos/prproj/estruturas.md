@@ -272,6 +272,18 @@ e o `__PRODUCAO_B_edit_PREMIERE25` (25.6.5). Leitura conferida pela imagem da p�
   de `MZ.Sequence.VideoTimeDisplayFormat`: 100 = 24 e 110 = 23,976 (vistos) batem com o enum TIMEDISPLAY_* da Adobe, de onde
   102 = 29,97 DF e 106 = 59,94 DF — `inferido` (2026-12-02; falta um projeto DF para medir).
 
+### 7c. "Que mídia este projeto usa?" — 2026-12-20 (Premiere 25.6.5 e 26.0.2, Windows)
+
+App **Mídia em Uso** (`1 IDEIAS/AGENTE GERENCIADOR DE MIDIA PREMIERE`, `extensao/nucleo/leitor.js`). `confirmado` na leitura dos arquivos.
+
+- ⛔ **Nem todo caminho do XML é uso.** No PRODUCAO_B 26.0.2: 811 mídias, mas ~2.500 caminhos absolutos. O resto é
+  `MediaFileHistory0`/`MediaFileHistory1` (803 e 707: onde a mídia ficava ANTES de ser religada), `ConformedAudioPath` e
+  `PeakFilePath` (1.667 cada: cache), `MZ.Sequence.PreviewRenderingPresetPath` e `project.settings.lastknowngoodprojectpath`.
+- **Em timeline × só no projeto:** seguir `*ClipTrackItem → SubClip → Clip → Source → Media` de TODAS as sequências (pega nest e
+  multicam) e somar o proxy (`Content/ProxyMedia`, `AudioProxies`). 25.6.5: 2.435 arquivos, 2.333 em timeline.
+- **Arquivo pela metade:** exigir o `</PremiereData>` e o objeto `Project`; sem isso, "não usa nada" é mentira.
+- Conferido por um 2º leitor (Python, só regex) em 1.420 projetos: nenhum arquivo dado como livre estava citado.
+
 ---
 
 ## Notas de versão

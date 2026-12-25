@@ -938,6 +938,19 @@
    "busca": "devolver_ao_terminal",
    "tratado": "piloto maos.devolver_ao_terminal()",
    "regra": "fim de toda tarefa pilotada devolve o foco ao terminal (skill piloto, autor 2026-10-29)"
+  },
+  "espaco_livre_do_disco": {
+   "categoria": "pastas",
+   "windows": "pendente: shutil.disk_usage usa GetDiskFreeSpaceExW (64 bits) — não medido em disco > 16 TB",
+   "macos": "⛔ shutil.disk_usage / os.statvfs ERRAM em disco grande: os contadores de bloco do statvfs são de 32 bits e dão a volta. DISCO-Q (exFAT 25 TB, cluster 1 MiB, f_frsize 512): 1,57 TB livre em vez de 14,4 TB (Python 3.9.6, macOS 15). O `df -k -P` lê pelo statfs (64 bits) e acerta",
+   "armadilha": "conta de 'cabe no disco?' recusa a cópia (ou o número parece plausível e ninguém desconfia). Vale para volume com mais de 2^32 blocos de 512 B livres (~2,2 TB)",
+   "confianca": "confirmado",
+   "fontes": [
+    "1 IDEIAS/GOOGLE DRIVE DOWNLOAD E COMPARADOR pastas.py espaco_livre (2026-12-19, Mac mini M4, macOS 15, DISCO-Q exFAT 25 TB: statvfs 1566 GB × df 14414 GB)"
+   ],
+   "busca": "disk_usage|statvfs",
+   "tratado": "pastas.py espaco_livre(): no Mac pelo df -k -P, reserva shutil.disk_usage",
+   "versao_do_fato": "Python 3.9.6 do sistema; Python 3.12 pendente"
   }
  }
 }

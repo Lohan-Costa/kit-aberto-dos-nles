@@ -2,6 +2,7 @@
 2026-11-23: anonimizar TUDO; história nova; o método num repositório, o Ciclo Assist noutro).
 
     python3 exportar_publico.py <pasta de saída>            # gera e escreve o RELATORIO.md (nada é publicado)
+    …  --so kit-aberto-dos-nles                             # só esse destino (no Windows, pasta de saída CURTA: 260 caracteres)
 
 O que faz, nesta ordem:
   1. lista os arquivos VERSIONADOS de cada repositório (`git ls-files`) — o que não está no Git não vai;
@@ -49,6 +50,22 @@ def _binario(caminho: str) -> bool:
 
 def _casa(rel: str, padrao: str) -> bool:
     return fnmatch.fnmatchcase(rel, padrao) or fnmatch.fnmatchcase(os.path.basename(rel), padrao)
+
+
+def segurar(texto: str, seguradas: list[str], secoes: list[str]) -> str:
+    """Tira da cópia as LINHAS que citam uma nota segurada (índice, fontes: seriam link quebrado e nome vazado) e as
+    SEÇÕES `## …` que começam como `secoes` (até a próxima `## ` ou a próxima tabela). Só texto `.md`."""
+    fora, dentro = [], False
+    for linha in texto.splitlines(keepends=True):
+        if any(linha.startswith(s) for s in secoes):
+            dentro = True
+            continue
+        if dentro and linha.startswith(("## ", "| ")):
+            dentro = False
+        if dentro or any(s in linha for s in seguradas):
+            continue
+        fora.append(linha)
+    return "".join(fora)
 
 
 def decidir(rel: str, regras: list[list[str]], binario: bool) -> tuple[bool, str]:
@@ -209,7 +226,7 @@ def varrer(texto: str, bloqueio: list[re.Pattern], revisar: list[re.Pattern]) ->
 
 
 # ── a exportação ─────────────────────────────────────────────────────────────────────────────────────────────────────
-def exportar(saida: str) -> dict:
+def exportar(saida: str, so: str = "") -> dict:
     fam = _familia()
     regras = json.load(open(os.path.join(AQUI, "regras.json"), encoding="utf-8"))
     priv = json.load(open(os.path.join(AQUI, "PRIVADO-apelidos.json"), encoding="utf-8"))
@@ -221,7 +238,10 @@ def exportar(saida: str) -> dict:
     for x in incoerentes(priv["apelidos"]):   # o nome do achado fica só no relatório, que é privado
         rel["achados"].append({"nivel": "bloqueia", "oque": "apelidos incoerentes para um mesmo nome",
                                "arquivo": "publicar/PRIVADO-apelidos.json", "linha": 0, "trecho": x})
+    segura = priv.get("segura", {})              # o que não vai, e o porquê, mora no arquivo PRIVADO (as regras são públicas)
     for alvo in regras["alvos"]:
+        if so and not alvo["destino"].startswith(so):
+            continue
         repo = os.path.join(fam, alvo["repo"])
         destino = os.path.join(saida, alvo["destino"])
         info = {"incluidos": 0, "excluidos": {}, "bytes": 0}
@@ -232,6 +252,8 @@ def exportar(saida: str) -> dict:
                 continue
             binario = _binario(orig)
             vai, motivo = decidir(arq, alvo["regras"], binario)
+            if arq in segura.get("arquivos", []):
+                vai, motivo = False, "segurado"
             if not vai:
                 info["excluidos"][motivo] = info["excluidos"].get(motivo, 0) + 1
                 excluidos.append(arq)
@@ -279,6 +301,8 @@ def exportar(saida: str) -> dict:
                         rel["achados"].append({"nivel": "bloqueia", "oque": "a troca quebrou o Python",
                                                "arquivo": f"{alvo['destino']}/{novo_rel}", "linha": 0, "trecho": erro})
                 else:
+                    if arq.endswith(".md"):
+                        texto = segurar(texto, segura.get("linhas", []), segura.get("secoes", []))
                     texto = trocar(texto, trocas, rel["trocas"])
                 with open(novo, "w", encoding="utf-8", newline="") as fh:
                     fh.write(texto)
@@ -368,10 +392,14 @@ def relatorio(rel: dict, saida: str) -> str:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    sys.stdout.reconfigure(encoding="utf-8")
+    so = sys.argv.pop(3) if len(sys.argv) == 4 and sys.argv[2] == "--so" else ""      # `--so kit-aberto-dos-nles`: um destino só
+    if so:
+        sys.argv.pop(2)
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
         raise SystemExit(__doc__)
     saida = os.path.abspath(sys.argv[1])
     if os.path.exists(saida) and os.listdir(saida):
         raise SystemExit(f"a pasta de saída não está vazia: {saida}")
     os.makedirs(saida, exist_ok=True)
-    print(relatorio(exportar(saida), saida)[:3000])
+    print(relatorio(exportar(saida, so), saida)[:3000])

@@ -4,6 +4,22 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-24 — o piloto confunde menos os avisos, e o que está escrito num aviso desconhecido
+
+- **Corrigido no piloto:** "Effect does not apply" passava por "Leave the application?" no Media Composer, porque as duas
+  janelas são escuras, pequenas e parecidas. Agora o piloto compara o **desenho** da janela, e não só a média da foto.
+- **Adicionado ao banco:** como **ler o texto de uma janela sem modelo nenhum**, com o leitor do próprio Windows ou do
+  macOS: quanto demora, por que ampliar a foto 2× antes, e os enganos de cada um ("OK" lido como "0K"). Serve para dizer
+  ao editor o que está escrito num aviso que ninguém conhece; para clicar, a foto da janela continua melhor.
+- **Adicionado ao banco (Media Composer, Windows):** a pasta que a tela **Select Project** mostra mora no registro do
+  Windows; abrir pelo `.avp` não pula essa tela; fechar a tela equivale ao Quit; e, no 21.12, a barra de carregar pode
+  ficar na tela com o projeto já aberto.
+- **Adicionado ao banco (Premiere):** **que mídia um projeto usa de verdade** — a maior parte dos caminhos dentro do
+  `.prproj` é histórico e cache, não uso. E, por script, nunca esvaziar a sequência ativa supondo que é a recém-criada.
+- **Adicionado à matriz Windows × macOS:** o `rclone` baixando do Google Drive **perde arquivos de nome repetido sem
+  avisar**; o espaço livre lido errado no Mac em disco muito grande; trocar um arquivo que outra parte do programa está
+  lendo falha no Windows; um caminho de rede só "consultado" já procura o servidor; porta local fechada leva 2 s para recusar.
+
 ## 2026-12-18 — os quatro relatos de 16/12 entram no banco, e o Final Cut ganha a sua pasta
 
 - **Adicionado ao banco (relatos de colaboradores, ainda não repetidos no laboratório):**

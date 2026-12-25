@@ -163,6 +163,7 @@ Regras: [README.md](README.md) (o que é o banco) · [CONVENCOES.md](CONVENCOES.
 - [transversal/modelo-de-execucao-de-agente.md](transversal/modelo-de-execucao-de-agente.md) · [.json](transversal/modelo-de-execucao-de-agente.json) — Modelo de execução: como a decisão de um agente chega na timeline
 - [transversal/modelo-neutro-efeitos.md](transversal/modelo-neutro-efeitos.md) · [.json](transversal/modelo-neutro-efeitos.json) — Modelo neutro de efeitos — a "pedra de Roseta" entre NLEs
 - [transversal/nomes-por-padrao-wildcard.md](transversal/nomes-por-padrao-wildcard.md) — Nomes por padrão: a gramática de wildcard, e as armadilhas dela
+- [transversal/olho-continuo-sem-token.md](transversal/olho-continuo-sem-token.md) — O olho contínuo do piloto: captura, mudança e OCR do sistema, sem token
 - [transversal/operacoes-de-nle.md](transversal/operacoes-de-nle.md) — Operações de NLE — o mapa por MECÂNICA, não por produto
 - [transversal/operacoes.md](transversal/operacoes.md) — Operações conhecidas: o que o banco já sabe ANTES de você chamar
 - [transversal/orquestracao-fora-do-nle.md](transversal/orquestracao-fora-do-nle.md) — Orquestrar fluxos FORA do NLE: Griptape, MCP nos dois sentidos, central com avisos e porteiro

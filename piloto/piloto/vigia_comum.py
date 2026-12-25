@@ -11,7 +11,7 @@ Duas regras do autor (2026-10-11) moram aqui:
 
 O diálogo Qt (MC, Resolve) não expõe texto nem botões e o título pode ser genérico: o conhecido é reconhecido pela
 FOTO — mesma proporção (± 3 %), levada à escala da referência, diferença média < `limite` (12/255) sem a barra de
-título. Tolera a escala da tela (o mesmo diálogo sai com 581 px a 125 % e 465 a 100 %).
+título, E o mesmo DESENHO (`_semelhanca` das letras e botões ≥ `traco`, 0,85) quando a entrada age. Tolera a escala da tela (o mesmo diálogo sai com 581 px a 125 % e 465 a 100 %).
 """
 from __future__ import annotations
 
@@ -56,6 +56,26 @@ def carregar_catalogo(pasta: str) -> list[dict]:
     return itens
 
 
+TRACO = 0.85
+
+
+def _semelhanca(a, b) -> float:
+    """Correlação (−1 a 1) só do DESENHO de duas fotos do mesmo tamanho: letras, ícones e botões, sem o fundo.
+    ⛔ A diferença média sozinha engana entre diálogos escuros e pequenos, quase todos fundo: "Effect does not apply" passou
+    por "Leave the application?" com 10,8 (2026-12-24). MEDIDO em 619 fotos reais (MC e Premiere): o mesmo aviso dá 0,97–1,00,
+    inclusive a 80 % e 125 %; aquele engano, 0,63; os outros pares, até 0,32."""
+    from PIL import ImageChops, ImageFilter
+    def traco(im):
+        return ImageChops.difference(im, im.filter(ImageFilter.BoxBlur(12))).filter(ImageFilter.BoxBlur(2)).tobytes()
+    x, y = traco(a), traco(b)
+    n = len(x)
+    mx, my = sum(x) / n, sum(y) / n
+    vx, vy = sum(i * i for i in x) / n - mx * mx, sum(i * i for i in y) / n - my * my
+    if vx <= 0 or vy <= 0:
+        return 0.0
+    return (sum(i * j for i, j in zip(x, y)) / n - mx * my) / (vx * vy) ** 0.5
+
+
 def reconhecer(foto: str, catalogo: list[dict]) -> dict | None:
     """A entrada do catálogo que bate com a foto do diálogo, ou None. A devolvida leva `_escala` (para o clique)."""
     from PIL import Image, ImageChops, ImageStat
@@ -78,9 +98,11 @@ def reconhecer(foto: str, catalogo: list[dict]) -> dict | None:
             continue
         a2 = a.resize((b.width, b.height)) if (a.width, a.height) != (b.width, b.height) else a
         corte = 24                                                  # a barra de título, na escala da referência
-        dif = ImageStat.Stat(ImageChops.difference(a2.crop((0, corte, b.width, b.height)),
-                                                   b.crop((0, corte, b.width, b.height)))).mean[0]
-        if dif < it.get("limite", 12):
+        pa, pb = a2.crop((0, corte, b.width, b.height)), b.crop((0, corte, b.width, b.height))
+        if ImageStat.Stat(ImageChops.difference(pa, pb)).mean[0] < it.get("limite", 12):
+            # quem só ESPERA (progresso, abertura) tem texto que muda e não clica: vale a diferença média
+            if not it.get("esperar") and _semelhanca(pa, pb) < it.get("traco", TRACO):
+                continue
             return dict(it, _escala=(sx, sy))
     return None
 

@@ -912,6 +912,17 @@ tela). A API descreve o projeto 50p como `type: "Custom"`. Causa `pendente`. Con
   mostra. `confirmado`. Quem decide "o projeto existe?" olhando só `Documents\Avid Projects` erra quando o editor mudou
   a Location — o Ciclo Assist pedia formato para CRIAR um projeto que estava na lista (`avid/abrir._location_do_mcstate`).
   ⚠️ Encerrar o MC à força NÃO atualiza o `MCState` (ficou o projeto anterior). Mac: `pendente`.
+- ⛔ **Abrir pelo `.avp` (duplo clique, `explorer.exe X.avp`) NÃO pula a Select Project** (2026-12-24, MC 24.6 Ultimate trial, Windows, 1 vez): o
+  tipo está registrado com `%1`, mas o MC mostrou a lista da Location antiga. O que abre projeto de outra pasta: a lista **Location**
+  (ela guarda as pastas usadas e a `Avid Projects`), escolher, clicar na linha do projeto (o foco fica na Location; digitar ali não
+  busca na lista) e Enter. Trocar na tela não muda o `MCState` até um projeto abrir. ⚠️ A dica amarela da Location é uma janela
+  "AvidMediaComposer" pequena e habilitada, igual a um aviso.
+- ⭐⭐ **A Location que a Select Project MOSTRA mora no registro, não no `MCState`** (2026-12-24, MC 24.6, Windows, `confirmado`):
+  `HKCU\Software\Avid\MediaComposer\Select_Project_Window`, valor `_SELPROJ_DIR_HISTORY` (lista de textos, na ordem da lista suspensa; o 1º é a
+  atual). CORRIGE a nota de 2026-11-19: a pasta trocada na tela sobrevive ao fechamento sem abrir projeto, e o `MCState` fica com a do último
+  projeto. Ler o registro primeiro e o `MCState` como reserva. Outras versões e Mac: `pendente`.
+- ⭐ **`WM_CLOSE` na janela "Select Project" = o Quit** (2026-12-24, MC 24.6): a pergunta "Leave the application?" nasce em 0,1 s; ENTER, e o MC sai em
+  8 s. 2 de 2. Sem modelo e sem coordenada.
 
 
 ## 🆕 16. Os diálogos MODAIS do MC lidos POR DENTRO (Frida no Qt) — `confirmado` (2026-11-30, MC 2024.6 Ultimate, Windows 11)
@@ -1008,3 +1019,10 @@ escolhida a taxa, File TC/Start TC aparecem (ex. 09:59:26:00 (24)).
   em OK to All (fração 0,477 · 0,900). Resposta inteira em ~2,3 s; o `LinkFile` voltou em 4,5 s.
 - ⛔ A TAXA DO PROJETO tem de ser lida ANTES: com o aviso na tela a API está muda. Ciclo Assist `avid/avisos.py`
   (`_responder_start_time`, `taxa_da_lista`; a vigia lê `projeto()` ao começar).
+
+## A barra de carregar vazia fica na tela com o projeto já aberto (MC 21.12.10, Windows, 2026-12-24)
+
+`confirmado` (2 de 3 aberturas, layout com painéis soltos): a "AvidMediaComposer" de 402×125, sem texto e HABILITADA, ficou na
+tela por mais de 5 min numa abertura, com o projeto no título, o MC ocioso e a API respondendo. Na 3ª abertura ela sumiu sozinha.
+Causa: não medida. ⇒ "Sem barra na tela" não serve sozinho como prova de pronto: barra há mais de 30 s + principal habilitada +
+o projeto confirmado pela API = aberto (`cicloassist/avid/abrir.py`, `_barra_esquecida`). Outras versões e o Mac: `pendente`.

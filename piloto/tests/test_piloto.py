@@ -51,6 +51,34 @@ def test_foto_desconhecida_nao_e_reconhecida(tmp_path):
     assert vigia.reconhecer(str(estranha), cat) is None
 
 
+def test_aviso_parecido_nao_passa_por_leave():
+    """O "Effect does not apply. [OK]" (249×141) passava por "Leave the application?" (203×113) a 1,23: o fundo escuro
+    igual dava diferença média 10,8 (< 12) e o clique do Leave caía na beirada do OK (achado em 2026-12-24)."""
+    from piloto import vigia
+    cat = vigia.carregar_catalogo(apps.catalogo("avid"))
+    assert vigia.reconhecer(os.path.join(RAIZ, "tests", "fotos", "effect_does_not_apply.png"), cat) is None
+
+
+def test_aviso_conhecido_com_o_texto_variavel_trocado(tmp_path):
+    """O nome do clipe, os dias de trial e o log do AAF mudam de uma vez para a outra: o aviso continua conhecido."""
+    from PIL import Image, ImageDraw
+    from piloto import vigia
+    for app, nome, faixas in (("avid", "conflito de subclipe", [(60, 60, 430, 77)]),
+                              ("avid", "ativação / trial", [(30, 48, 370, 64)]),
+                              ("premiere", "AAF Export Log", [(30, 60, 400, 150), (30, 190, 410, 248)])):
+        cat = vigia.carregar_catalogo(apps.catalogo(app))
+        im = Image.open(next(c for c in cat if c["nome"] == nome)["_foto"]).convert("RGB")
+        for f in faixas:
+            fundo = im.getpixel(f[:2])
+            d = ImageDraw.Draw(im)
+            d.rectangle(f, fill=fundo)
+            d.text(f[:2], "outro texto qualquer 0412", fill=tuple(255 - c for c in fundo))
+        arq = tmp_path / "variavel.png"
+        im.save(arq)
+        achado = vigia.reconhecer(str(arq), cat)
+        assert achado is not None and achado["nome"] == nome, nome
+
+
 def test_freio_pelo_arquivo(tmp_path):
     from piloto import maos
     parar = tmp_path / "PARAR"

@@ -52,6 +52,10 @@ estão na bin:
   **2048×1080** no Premiere 23.6 (Ciclo Assist, arrasto da Carta, 2026-11-29); com o quadro do projeto, 1920×1080
   no 26.5.2 Windows (2026-11-30). `confirmado`.
   Funciona no 25.6.5.
+  ⛔ Nunca esvaziar `app.project.activeSequence` supondo que é a nova: compare os `sequenceID` de `app.project.sequences` antes e
+  depois (ou use o objeto devolvido). Se a criação falhar calada, a ativa é a do EDITOR, e a limpeza apaga os clipes dela.
+  `confirmado` (Premiere 27.0, Windows, 2026-12-24): a sequência nova aparece em `app.project.sequences` e fica ativa logo após
+  criar, com outra aberta e até com nome repetido. A criação que falha calada segue `hipótese` (só simulada).
 - **`videoTracks[i].overwriteClip(projectItem, tempoEmSegundos)`** — posiciona o item da BIN na
   track `i`, no tempo em **SEGUNDOS** (float; `frames/fps`). **Não reimporta.**
 - **Remover clipe:** `track.clips[j].remove(false, false)`. `track.clips.numItems` = quantos.
