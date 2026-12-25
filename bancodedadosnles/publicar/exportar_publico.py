@@ -117,7 +117,11 @@ def _na_caixa(achado: str, para: str) -> str:
 
 
 def trocar(texto: str, regras: list, contagem: dict, identificador: bool = False) -> str:
+    baixo = texto.lower()
     for rx, para, de in regras:
+        # filtro barato (2026-12-25): toda regra começa pela 1ª palavra do nome; sem ela no texto, a regex não casa
+        if de.split(" ")[0].lower() not in baixo:
+            continue
         if identificador:   # dentro de um nome do código: "LOCAL-2" quebraria o `def` (o hífen vira operador)
             para = _so_identificador(para)
         if rx.flags & re.IGNORECASE:
@@ -127,6 +131,7 @@ def trocar(texto: str, regras: list, contagem: dict, identificador: bool = False
         texto, n = rx.subn(troca, texto)   # a troca é LITERAL (o apelido pode ter "\\")
         if n:
             contagem[de] = contagem.get(de, 0) + n
+            baixo = texto.lower()
     return texto
 
 
@@ -252,7 +257,7 @@ def exportar(saida: str, so: str = "") -> dict:
                 continue
             binario = _binario(orig)
             vai, motivo = decidir(arq, alvo["regras"], binario)
-            if arq in segura.get("arquivos", []):
+            if any(_casa(arq, x) for x in segura.get("arquivos", [])):   # caminho exato ou padrão (docs/plano/x/*)
                 vai, motivo = False, "segurado"
             if not vai:
                 info["excluidos"][motivo] = info["excluidos"].get(motivo, 0) + 1

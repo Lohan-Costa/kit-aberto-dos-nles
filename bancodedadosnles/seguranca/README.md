@@ -614,8 +614,25 @@ pela forma, item 2c; `file:` nas ferramentas de mídia, item 5) estavam nos mód
   ANTES de mandar o token. Sem crate de HTTP no Rust: `sha2` já vem no lock do Tauri. Na transição, motor antigo sem a
   prova não é adotado — o aviso manda fechar ou reiniciar. Prova errada com o token lido: releia o arquivo uma vez (o
   serviço que reiniciou), e "ninguém atendeu" é outro estado (o pedido falha sozinho, sem entregar nada).
+  ⚠️ CORRIGE (2026-12-24): `sha256(token:desafio)` podia ser REPASSADA de um motor a outro; hoje leva a porta (§15).
 
 Relatório: `_CICLO ASSIST/docs/seguranca/2026-12-12-vermelho-azul-ilhas.md`.
+
+## 15. Prova de identidade, cartão de aprovação e trava entre threads (Ciclo Assist, 2026-12-24)
+
+Confiança: `confirmado` (código real, NLE simulado, macOS); Windows `pendente`.
+
+- **Prova por desafio tem de dizer QUEM responde.** `sha256(token:desafio)` igual em três motores é um oráculo: o impostor numa porta
+  repassa o desafio ao motor verdadeiro de outra e é aceito. Pôr a porta de quem responde (a do socket, nunca a do `Host`) no hash.
+- **Todo cliente entra na prova**, inclusive a ponte CEP: ela navegava e passava ao `evalScript` o que a porta respondesse.
+- **O cartão mostra tudo o que vai rodar.** Dois argumentos que dizem a mesma coisa (`plano` e `receita`): recusar juntos, porque a tela
+  lê um e a ferramenta o outro. Objeto aninhado, condição e argumento trocado por conselho aparecem por extenso.
+- **Caminho UNC se recusa no TEXTO**, antes de `Path.exists/resolve/is_dir`, também nas ferramentas de leitura do modelo.
+- **Cadeado em disco separa máquinas, não threads**: num serviço com uma thread por pedido, ler-e-gravar pede também trava no processo.
+- **Estado "executando" vai ao disco antes da ação**; achado no arranque, vira "interrompida" e nunca roda de novo sozinho.
+- **Trava pelo texto roda de novo DEPOIS de resolver referências** (Windows, testado): `"/{p}"` com `p="/host/x"` passa no plano e vira UNC ao rodar.
+- **Rota "de leitura" não move arquivo por causa de um parâmetro** (`abrindo: true` punha soltos em quarentena sem cartão).
+Relatório: `_CICLO ASSIST/docs/seguranca/2026-12-24-vermelho-azul.md`.
 
 ## Como auditar um app novo — a ordem que funcionou
 

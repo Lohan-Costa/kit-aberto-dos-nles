@@ -4,6 +4,24 @@ O que mudou no kit, do mais novo para o mais antigo, em linguagem de quem edita.
 arquivo para resumir à pessoa o que chegou desde a última vez. O histórico completo está nos envios do GitHub (cada um
 começa por `adicionado:`, `corrigido:` ou `mudado:`) e na seção "Últimas atualizações" da página.
 
+## 2026-12-25 — o Ciclo Assist atualizado, com consertos de segurança: atualize
+
+Vale para quem usa o app (`ciclo-assist-kit-nle`): entre na pasta dele e rode `git pull`; depois abra o app de novo e
+refaça a ponte do Premiere em ⚙ › Integrações.
+
+- **Segurança:** cada parte do app prova quem é antes de receber a senha interna, e a ponte do Premiere também confere;
+  caminho de rede escrito por outra pessoa numa Carta é recusado antes de ser tocado; o cartão de aprovação mostra tudo
+  o que vai rodar; os ambientes dos módulos só instalam pacotes conferidos. O que se aprendeu está na seção 15 de
+  `bancodedadosnles/seguranca/README.md`.
+- **Adicionado à Carta:** a transcrição e a análise visual de cada clipe, e a **busca** pelo que foi dito, por palavra e
+  por frase na imagem; a Carta montada a partir dos **arquivos brutos** da produção; a **timeline do Premiere**; e a
+  mídia preferida (convertidos ou originais) por programa.
+- **Adicionado:** o **Media Composer 2021** na Carta e na receita de preparar a diária; abrir e fechar o Media Composer e
+  o Premiere pelo app no Mac; e, no Windows, a frase escrita num aviso que o app não conhece.
+- **Corrigido:** a aba Conformar que abria bloqueada; o Sincronizar que podia montar em outro projeto; clipes de câmera
+  um por baixo do outro no Premiere; e fechar o app com um trabalho em andamento, que agora avisa e deixa escolher.
+- **Ainda sem prova ao vivo:** a frase do aviso desconhecido e o cancelamento da pesquisa da Adobe no Premiere.
+
 ## 2026-12-24 — o piloto confunde menos os avisos, e o que está escrito num aviso desconhecido
 
 - **Corrigido no piloto:** "Effect does not apply" passava por "Leave the application?" no Media Composer, porque as duas
